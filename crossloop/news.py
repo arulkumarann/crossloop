@@ -47,6 +47,7 @@ def select(results: list, date: str) -> list:
                 and r["webPublicationDate"][:10] == date
                 and len(r.get("fields", {}).get("bodyText", "")) > 1200
                 and not GRIM.search(r["webTitle"])
+                and len(GRIM.findall(r["fields"]["bodyText"][:MAX_CHARS])) <= 2
             ])
         chosen = []
         while any(queues) and len(chosen) < PER_TOPIC:

@@ -60,7 +60,7 @@ def ask(model: str, prompt: str, schema: dict, temperature: float = 0.7, salt: s
             if e.code not in (429, 500, 502, 503, 504):
                 raise RuntimeError(f"Gemini {model}: {error}")
             hint = re.search(r'"retryDelay":\s*"([\d.]+)s"', detail)
-            time.sleep(min(90, float(hint.group(1)) + 1 if hint else 5 * 2 ** attempt))
+            time.sleep(min(65, float(hint.group(1)) + 1) if hint else min(20, 3 * 2 ** attempt))
         except (KeyError, IndexError, ValueError, TimeoutError, urllib.error.URLError) as e:
             error = f"{type(e).__name__}: {e}"
             time.sleep(2 * (attempt + 1))

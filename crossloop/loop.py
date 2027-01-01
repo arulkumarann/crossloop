@@ -28,9 +28,9 @@ def on_target(result: dict) -> int:
     return sum(TARGET[0] <= n <= TARGET[1] for n in result.values())
 
 
-def make_and_play(date: str, policy: Policy, puzzle_id: str, salt: str):
+def make_and_play(date: str, policy: Policy, puzzle_id: str, salt: str, learning: bool = False):
     articles = load_day(date)
-    puzzle, plan = creator.create(articles, policy, puzzle_id, date, salt)
+    puzzle, plan = creator.create(articles, policy, puzzle_id, date, salt, learning)
     puzzle["plays"] = player.play_all(puzzle, articles, salt)
     problems = check(puzzle)
     if problems:
@@ -40,7 +40,8 @@ def make_and_play(date: str, policy: Policy, puzzle_id: str, salt: str):
 
 def mix(words: list) -> dict:
     return {"headline_words": sum(w["depth"] == "headline" for w in words),
-            "article_only_words": sum(w["depth"] == "body" for w in words),
+            "ordinary_article_words": sum(w["depth"] == "body" and not w["name"] for w in words),
+            "article_names": sum(w["depth"] == "body" and w["name"] for w in words),
             "clue_levels": [w["level"] for w in words]}
 
 
@@ -50,9 +51,8 @@ def changes(before: Policy, after: Policy, top: int = 5) -> list:
     moved = sorted(new, key=lambda k: -abs(new[k] - old[k]))[:top]
     lines = []
     for key in moved:
-        who, topic, depth = key.split(" / ")
-        kind = "in the headline" if depth == "headline" else "only in the article"
-        lines.append(f"{NAMES[who]}, {topic.replace('_', ' ')} word {kind}: "
+        who, topic, kind = key.split(" / ")
+        lines.append(f"{NAMES[who]}, {topic.replace('_', ' ')}, {kind}: "
                      f"{old[key]:.0%} -> {new[key]:.0%} chance of solving")
     a, b = level_effect(before.weights), level_effect(after.weights)
     lines.append(f"Tricky clues instead of direct ones change the chance from {b[0]:.0%} to {b[2]:.0%} "
@@ -71,7 +71,8 @@ def write_log(folder, entries: list):
     for e in entries:
         m = e["puzzle_mix"]
         out += ["", f"## Round {e['round']}: {e['news_date']}", "",
-                f"**Puzzle:** {m['headline_words']} headline words, {m['article_only_words']} article-only words, "
+                f"**Puzzle:** {m['headline_words']} headline words, "
+                f"{m['ordinary_article_words']} ordinary article words, {m['article_names']} article names, "
                 f"clue levels {m['clue_levels']}", "",
                 "**Solved:** " + ", ".join(f"{NAMES[p]} {n}/8 (creator expected {e['creator_expected'][p]})"
                                            for p, n in e["words_solved"].items()), "",
@@ -79,6 +80,8 @@ def write_log(folder, entries: list):
                 "**What the creator changed about word choice and difficulty:**", ""]
         out += [f"- {c}" for c in e["belief_changes"]]
         out += ["", "**Clue rules for the next puzzle:**", ""] + [f"- {r}" for r in e["rules_after"]]
+        changed = [f"- {v}" for k, v in e["guides_after"].items() if v != e["guides_before"][k]]
+        out += ["", "**Difficulty guides it rewrote:**", ""] + (changed or ["- None"])
     save(folder / "improvement_log.md", "\n".join(out))
 
 
@@ -87,13 +90,14 @@ def learn(days=None, folder=RUNS / "learning", salt="learn"):
     policy, entries = Policy(), []
     save(folder / "policy_round_0.json", policy.dump())
     for n, date in enumerate(days or LEARNING_DAYS, 1):
-        puzzle, plan = make_and_play(date, policy, f"round-{n}", salt)
+        puzzle, plan = make_and_play(date, policy, f"round-{n}", salt, learning=True)
         result = scores(puzzle["plays"])
         after, diagnosis = creator.learn(policy, puzzle, plan, puzzle["plays"], salt)
         entries.append({
             "round": n, "news_date": date, "words_solved": result, "personas_on_target": on_target(result),
             "puzzle_mix": mix(plan["words"]), "creator_expected": plan["forecast"], "diagnosis": diagnosis,
-            "belief_changes": changes(policy, after), "rules_before": policy.rules, "rules_after": after.rules})
+            "belief_changes": changes(policy, after), "rules_before": policy.rules, "rules_after": after.rules,
+            "guides_before": policy.guides, "guides_after": after.guides})
         save(folder / f"puzzle_round_{n}.json", puzzle)
         save(folder / f"policy_round_{n}.json", after.dump())
         write_log(folder, entries)

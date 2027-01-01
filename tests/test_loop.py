@@ -25,7 +25,8 @@ def fake_ask(model, prompt, schema, temperature=0, salt=""):
     if schema is creator.CRITIC_SCHEMA:
         return [{"answer": a, "ok": True, "problem": ""} for a in re.findall(r"ANSWER: (\w+)", prompt)]
     if schema is creator.LESSON_SCHEMA:
-        return {"diagnosis": "Too hard.", "rules": ["Be more direct.", "Mention the ALBUM BUDGET TRAILER WICKET."]}
+        return {"diagnosis": "Too hard.", "rules": ["Be fair.", "Say ALBUM BUDGET."],
+                "direct": "Plain.", "balanced": "Hint.", "tricky": "Oblique."}
     if schema is player.NOTES_SCHEMA:
         return []
     fit = []
@@ -40,7 +41,7 @@ def stand_ins(monkeypatch):
     monkeypatch.setattr(creator, "ask", fake_ask)
     monkeypatch.setattr(player, "ask", fake_ask)
     monkeypatch.setattr(loop, "load_day", fake_day)
-    monkeypatch.setattr(creator.arrange, "__defaults__", (250,))  # a smaller grid search keeps the test quick
+    monkeypatch.setattr(creator.arrange, "__defaults__", (250, False))  # a smaller grid search keeps the test quick
 
 
 def test_five_rounds_run_in_one_go_and_are_logged(stand_ins, tmp_path):

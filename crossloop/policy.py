@@ -12,13 +12,21 @@ from .config import PERSONAS, TARGET, TOPICS
 START = 0.6          # a naive 65% chance that anyone solves anything
 DECAY = 0.85         # older rounds count a little less, because the clue rules keep changing
 # How far each kind of weight may move from zero. Chosen on simulated players, never on real runs.
-SPREAD = {"fan": 1.4, "topic": 1.8, "body": 1.8, "body_topic": 1.8, "level": 1.8, "cross": 0.8}
+SPREAD = {"fan": 1.4, "topic": 1.8, "body": 1.8, "body_topic": 1.8, "level": 1.8, "cross": 0.8,
+          "name": 1.8, "body_name": 1.8}
+CURIOSITY = 0.3      # how much the creator values trying kinds of word it knows little about; fades each round
 FIRST_RULES = ["Keep clues short and lively."]
+FIRST_GUIDES = {
+    "1": "direct: a plain definition plus the main fact of the story",
+    "2": "balanced: the news fact with a light hint at the meaning",
+    "3": "tricky: an oblique angle, wordplay or a smaller detail, but still fair",
+}
 
 
 @dataclass
 class Policy:
     rules: list = field(default_factory=lambda: list(FIRST_RULES))
+    guides: dict = field(default_factory=lambda: dict(FIRST_GUIDES))  # what each difficulty level means
     weights: dict = field(default_factory=dict)
     seen: list = field(default_factory=list)  # every (persona, word features, solved) so far
     rounds: int = 0
@@ -32,10 +40,14 @@ class Policy:
 
 
 def features(persona: str, word: dict) -> dict:
-    """`word` needs topic, depth ("headline" or "body"), level (1-3) and crossings."""
+    """`word` needs topic, depth ("headline" or "body"), name (True/False), level (1-3) and crossings."""
     body = word["depth"] == "body"
     found = {f"fan|{persona}": 1.0, f"topic|{persona}|{word['topic']}": 1.0,
              "level|": word["level"] - 2.0, "cross|": (word["crossings"] - 2) / 2}
+    if word.get("name"):
+        found["name|"] = 1.0
+        if body:
+            found["body_name|"] = 1.0
     if body:
         found["body|"] = 1.0
         found[f"body_topic|{persona}|{word['topic']}"] = 1.0
@@ -84,10 +96,28 @@ def forecast(weights: dict, words: list) -> dict:
     return {p: round(sum(chance(weights, p, w) for w in words), 1) for p in PERSONAS}
 
 
+def curiosity(seen: list, words: list) -> float:
+    """From 0 to 1: how much this puzzle would teach. Kinds of word rarely tried before are worth more."""
+    def value(kinds, tried, most):
+        gain = sum(math.log((1 + tried.count(k) + kinds.count(k)) / (1 + tried.count(k))) for k in set(kinds))
+        return gain / most
+    first = next(iter(PERSONAS))
+    past = [o for o in seen if o["persona"] == first]  # one row per word
+    kind = lambda w: (w["depth"], bool(w.get("name")))
+    level = lambda w: w["level"]
+    return (value([kind(w) for w in words], [kind(w) for w in past], 4 * math.log(3))
+            + value([level(w) for w in words], [level(w) for w in past], 3 * math.log(11 / 3))) / 2
+
+
+KINDS = {"headline word": ("headline", False), "ordinary word from inside the article": ("body", False),
+         "name from inside the article": ("body", True)}
+
+
 def beliefs(weights: dict) -> dict:
     """Readable view of the model: chance of solving a typical word of each kind."""
-    return {f"{p} / {t} / {d}": round(chance(weights, p, {"topic": t, "depth": d, "level": 2, "crossings": 2}), 2)
-            for p in PERSONAS for t in TOPICS for d in ("headline", "body")}
+    return {f"{p} / {t} / {kind}": round(chance(weights, p, {
+        "topic": t, "depth": depth, "name": name, "level": 2, "crossings": 2}), 2)
+        for p in PERSONAS for t in TOPICS for kind, (depth, name) in KINDS.items()}
 
 
 def level_effect(weights: dict) -> list:

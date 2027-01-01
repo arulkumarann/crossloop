@@ -5,13 +5,10 @@ import re
 from . import grid, policy as pol
 from .config import CREATOR_MODEL, TOPICS, WORDS
 from .llm import ask
+from .news import GRIM
 
 GRID_TRIES = 1500
-LEVELS = {
-    1: "direct: a plain definition plus the main fact of the story",
-    2: "balanced: the news fact with a light hint at the meaning",
-    3: "tricky: an oblique angle, wordplay or a smaller detail, but still fair",
-}
+LEVELS = (1, 2, 3)
 DULL = set("THE AND FOR WITH THAT THIS FROM HAVE WILL SAYS SAID OVER AFTER MORE INTO YEAR YEARS WEEK NEWS LIVE "
            "GUARDIAN PEOPLE THING THINGS REVIEW".split())
 
@@ -21,12 +18,21 @@ CLUE_SCHEMA = {"type": "ARRAY", "items": {"type": "OBJECT", "required": ["answer
     "answer": {"type": "STRING"}, "clue": {"type": "STRING"}}}}
 CRITIC_SCHEMA = {"type": "ARRAY", "items": {"type": "OBJECT", "required": ["answer", "ok", "problem"], "properties": {
     "answer": {"type": "STRING"}, "ok": {"type": "BOOLEAN"}, "problem": {"type": "STRING"}}}}
-LESSON_SCHEMA = {"type": "OBJECT", "required": ["diagnosis", "rules"], "properties": {
-    "diagnosis": {"type": "STRING"}, "rules": {"type": "ARRAY", "items": {"type": "STRING"}}}}
+LESSON_SCHEMA = {"type": "OBJECT", "required": ["diagnosis", "rules", "direct", "balanced", "tricky"],
+                 "properties": {"diagnosis": {"type": "STRING"}, "rules": {"type": "ARRAY", "items": {"type": "STRING"}},
+                                "direct": {"type": "STRING"}, "balanced": {"type": "STRING"},
+                                "tricky": {"type": "STRING"}}}
 
 
 def appears(answer: str, text: str) -> bool:
     return re.search(rf"(?<![A-Za-z]){answer}(?![A-Za-z])", text, re.I) is not None
+
+
+def is_name(answer: str, text: str) -> bool:
+    """True if the word is always capitalised, including in the middle of sentences."""
+    if re.search(rf"(?<![A-Za-z]){answer.lower()}(?![A-Za-z])", text):
+        return False
+    return re.search(rf"[a-z,] {answer.capitalize()}(?![A-Za-z])", text) is not None
 
 
 def _related(a: str, b: str) -> bool:
@@ -35,7 +41,7 @@ def _related(a: str, b: str) -> bool:
     return long.startswith(short[:max(4, len(short) - 2)]) if len(short) >= 4 else long.startswith(short)
 
 
-def propose(articles: list, rules: list, salt: str) -> list:
+def propose(articles: list, salt: str) -> list:
     """Ask for candidate answers, then keep only those that really are in the article."""
     kept, by_id = {}, {a.id: a for a in articles}
     for topic in TOPICS:
@@ -43,7 +49,7 @@ def propose(articles: list, rules: list, salt: str) -> list:
         reply = ask(CREATOR_MODEL, f"""You choose answers for a friendly daily news crossword.
 For every article below give 6 possible answers: 3 words that appear in its headline and 3 that appear only in its text.
 Each answer must be one word of 3 to 9 letters, copied exactly as it appears, with no spaces, digits or hyphens.
-Pick words that are central to the story and fun to solve: well-known names, places, objects, actions.
+Pick words that are central to the story and fun to solve. Mix well-known names and places with ordinary words.
 Avoid filler words, obscure surnames, abbreviations, and anything about violence, illness or tragedy.
 
 {text}""", WORD_SCHEMA, 0.7, salt)
@@ -52,49 +58,55 @@ Avoid filler words, obscure surnames, abbreviations, and anything about violence
             if (article and article.topic == topic and re.fullmatch(r"[A-Z]{3,9}", answer) and answer not in DULL
                     and answer not in kept and appears(answer, article.title + " " + article.body)):
                 depth = "headline" if appears(answer, article.title) else "body"
-                kept[answer] = {"answer": answer, "article": article.id, "topic": topic, "depth": depth}
+                kept[answer] = {"answer": answer, "article": article.id, "topic": topic, "depth": depth,
+                                "name": is_name(answer, article.title + " " + article.body)}
     return list(kept.values())
 
 
-def arrange(candidates: list, weights: dict, seed: str, tries: int = GRID_TRIES):
-    """Build many valid grids and keep the one the learned model likes best, choosing clue levels too."""
+def arrange(candidates: list, policy: pol.Policy, seed: str, tries: int = GRID_TRIES, learning: bool = False):
+    """Build many valid grids and keep the best. While learning, trying new kinds of word also counts."""
     rng, info = random.Random(seed), {c["answer"]: c for c in candidates}
+    explore = pol.CURIOSITY / (1 + policy.rounds) if learning else 0.0
 
     def conflicts(word, placed):
         mine = info[word]
         return (any(info[w]["article"] == mine["article"] or _related(w, word) for w in placed)
                 or sum(info[w]["topic"] == mine["topic"] for w in placed) >= 4)
 
-    best, best_score, built = None, -1.0, 0
+    def value(words):
+        return (pol.score(policy.weights, words) + explore * pol.curiosity(policy.seen, words)
+                + 0.002 * sum(w["crossings"] for w in words))
+
+    options = []
     for _ in range(tries):
         placed = grid.build(list(info), rng, conflicts)
         if not placed:
             continue
-        built += 1
         numbered = grid.number(placed)
         links = grid.crossing_map(numbered)
-        words = [{**info[p.word], "id": k, "crossings": len(links[k]), "level": rng.randint(1, 3)}
+        words = [{**info[p.word], "id": k, "crossings": len(links[k]), "level": rng.choice(LEVELS)}
                  for k, p in numbered.items()]
-        if any(sum(w["topic"] == t for w in words) < 2 for t in TOPICS):
-            continue
-        value = pol.score(weights, words)
-        improved = bool(weights)
+        if all(sum(w["topic"] == t for w in words) >= 2 for t in TOPICS):
+            options.append((value(words), len(options), placed, words))
+    if not options:
+        raise RuntimeError("No valid grid found. Try another day or more candidates.")
+
+    best = None
+    for total, _, placed, words in sorted(options, key=lambda o: -o[0])[:60]:
+        improved = policy.rounds > 0  # an untrained creator has no reason to prefer any difficulty
         while improved:
             improved = False
             for w in words:
                 for level in LEVELS:
                     old, w["level"] = w["level"], level
-                    new = pol.score(weights, words)
-                    if new > value + 1e-4:
-                        value, improved = new, True
+                    new = value(words)
+                    if new > total + 1e-5:
+                        total, improved = new, True
                     else:
                         w["level"] = old
-        total = value + 0.002 * sum(w["crossings"] for w in words)
-        if total > best_score:
-            best, best_score = (placed, words), total
-    if not best:
-        raise RuntimeError("No valid grid found. Try another day or more candidates.")
-    return best[0], best[1], built
+        if best is None or total > best[0]:
+            best = (total, placed, words)
+    return best[1], best[2], len(options)
 
 
 def clue_problem(answer: str, clue: str) -> str:
@@ -106,14 +118,16 @@ def clue_problem(answer: str, clue: str) -> str:
         return "it contains a word from the same family as the answer"
     if not 12 <= len(clue) <= 110:
         return "it must be 12 to 110 characters long"
-    if re.search(r"\b(article|headline|letters?|guardian|(this|the) (text|story|passage))\b", clue, re.I):
+    if re.search(r"\b(article|headline|letters?|guardian|(this|the) (text|story|passage|piece)|(story|piece)'s title)\b", clue, re.I):
         return "it must not mention the article, the newspaper or letter counts"
     if re.search(r"[A-Za-z]\d+[a-z]{2}|\ufffd", clue):
         return "it contains garbled text"
+    if GRIM.search(clue):
+        return "it is about violence or tragedy, which does not suit a fun puzzle"
     return ""
 
 
-def write_clues(words: list, articles: list, rules: list, salt: str) -> dict:
+def write_clues(words: list, articles: list, policy: pol.Policy, salt: str) -> dict:
     """Write, check and, where needed, rewrite clues."""
     by_id, clues, todo = {a.id: a for a in articles}, {}, {w["answer"]: "" for w in words}
     info = {w["answer"]: w for w in words}
@@ -122,13 +136,13 @@ def write_clues(words: list, articles: list, rules: list, salt: str) -> dict:
         for answer, problem in todo.items():
             w, a = info[answer], by_id[info[answer]["article"]]
             fix = f"\nYour last clue was rejected because {problem}. It was: {clues.get(answer, '')}" if problem else ""
-            blocks.append(f"ANSWER: {answer}\nDIFFICULTY: {LEVELS[w['level']]}{fix}\nSTORY: {a.title}\n{a.body[:2500]}")
+            blocks.append(f"ANSWER: {answer}\nDIFFICULTY: {policy.guides[str(w['level'])]}{fix}\nSTORY: {a.title}\n{a.body[:2500]}")
         reply = ask(CREATOR_MODEL, f"""Write one crossword clue for each answer, based on its news story.
 The clue must be true according to the story, lead to that exact answer, and match its grammar and number.
 Never use the answer, or a word from the same family, in the clue. Use at most 14 words.
 Do not mention an article, a headline or a newspaper. Make it enjoyable to solve.
 House rules:
-{chr(10).join('- ' + r for r in rules)}
+{chr(10).join('- ' + r for r in policy.rules)}
 
 """ + "\n\n---\n".join(blocks), CLUE_SCHEMA, 0.8, f"{salt}/{attempt}")
         for item in reply:
@@ -152,11 +166,11 @@ even someone who remembers the story well could not tell which word is wanted. B
     raise RuntimeError(f"Could not write valid clues for {todo}")
 
 
-def create(articles: list, policy: pol.Policy, puzzle_id: str, date: str, salt: str):
+def create(articles: list, policy: pol.Policy, puzzle_id: str, date: str, salt: str, learning: bool = False):
     """Returns (puzzle without plays, per-word notes the creator learns from)."""
-    candidates = propose(articles, policy.rules, salt)
-    placed, words, built = arrange(candidates, policy.weights, f"{salt}/{date}")
-    clues = write_clues(words, articles, policy.rules, salt)
+    candidates = propose(articles, salt)
+    placed, words, built = arrange(candidates, policy, f"{salt}/{date}", learning=learning)
+    clues = write_clues(words, articles, policy, salt)
     by_id, numbered = {a.id: a for a in articles}, grid.number(placed)
     puzzle = {"puzzle_id": puzzle_id, "news_date": date, "grid": grid.rows(placed), "words": [{
         "id": w["id"], "direction": "down" if numbered[w["id"]].down else "across",
@@ -177,7 +191,8 @@ def learn(policy: pol.Policy, puzzle: dict, plan: dict, plays: list, salt: str):
                              if a["guess"] == next(w["answer"] for w in puzzle["words"] if w["id"] == a["word"])}
               for p in plays}
     seen = policy.seen + [
-        {"round": latest, "persona": who, "topic": w["topic"], "depth": w["depth"], "level": w["level"],
+        {"round": latest, "persona": who, "topic": w["topic"], "depth": w["depth"], "name": w["name"],
+         "level": w["level"],
          "crossings": w["crossings"], "solved": w["id"] in done}
         for who, done in solved.items() for w in plan["words"]]
     lines = []
@@ -197,14 +212,22 @@ Scores this round: {', '.join(f"{p['persona']} {p['words_solved']}/8" for p in p
 
 {chr(10).join(lines)}
 
-Your current clue-writing rules:
+Your current clue-writing rules, used for every clue:
 {chr(10).join('- ' + r for r in policy.rules)}
+Your current difficulty guides:
+{chr(10).join(f"{k}. {v}" for k, v in policy.guides.items())}
 
-Explain in at most two sentences what made clues too easy, too hard or misleading. Then give the full new list
-of 2 to 5 clue-writing rules, each under 25 words. Keep rules that work, change those that do not.
-Rules must apply to any day's news: never mention this puzzle's answers or stories. Word choice and
-difficulty levels are handled separately, so write only about how clues are worded.""", LESSON_SCHEMA, 0.4, salt)
-    rules = [r.strip() for r in lesson["rules"] if 0 < len(r.split()) <= 30
-             and not any(appears(a, r) for a in answers)][:5]
-    new = pol.Policy(rules or policy.rules, pol.fit(seen, latest), seen, latest)
+Explain in at most two sentences what made clues too easy, too hard or misleading. Then give:
+- rules: the full new list of 2 to 5 rules for good clues at any difficulty, each under 25 words. They are about
+  fairness, accuracy and fun only. Never ask for harder or easier clues here.
+- direct, balanced, tricky: the new guide for each difficulty, each under 30 words. Change a guide only if this
+  round shows clues at that difficulty were solved too easily, missed by everyone, or unfair.
+Everything must apply to any day's news: never mention this puzzle's answers or stories.
+Which words are chosen is handled separately, so write only about how clues are worded.""", LESSON_SCHEMA, 0.4, salt)
+    def usable(text):
+        return 0 < len(text.split()) <= 35 and not any(appears(a, text) for a in answers)
+    rules = [r.strip() for r in lesson["rules"] if usable(r)][:5]
+    guides = {k: lesson[name].strip() if usable(lesson[name]) else policy.guides[k]
+              for k, name in (("1", "direct"), ("2", "balanced"), ("3", "tricky"))}
+    new = pol.Policy(rules or policy.rules, guides, pol.fit(seen, latest), seen, latest)
     return new, lesson["diagnosis"]
