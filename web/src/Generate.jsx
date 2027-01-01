@@ -19,12 +19,18 @@ async function call(path, options) {
   return body;
 }
 
+const ask = (day) => ({
+  method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ date: day }) });
+
+const RESCUE_TRIES = 36; // every 5 seconds, so 3 minutes
+
 export default function Generate({ onPuzzle }) {
   const [info, setInfo] = useState(null);
   const [date, setDate] = useState("");
   const [job, setJob] = useState(null);
   const [error, setError] = useState("");
   const [waking, setWaking] = useState(false);
+  const [lost, setLost] = useState(false);
   const timer = useRef();
 
   const connect = async () => {
@@ -43,17 +49,37 @@ export default function Generate({ onPuzzle }) {
   };
   useEffect(() => { if (API) connect(); return () => clearTimeout(timer.current); }, []);
 
-  const follow = (id, misses = 0) => {
+  // A server restart forgets the job, but the puzzle may still be finished and saved. Wait for it before giving up.
+  const rescue = (day, message, tries = 0) => {
+    timer.current = setTimeout(async () => {
+      try {
+        const found = await call("/api/days");
+        setInfo(found);
+        if (found.days.some((d) => d.date === day && d.ready)) {
+          const made = await call("/api/puzzles", ask(day));
+          setLost(false);
+          setJob(made);
+          if (made.status === "done") onPuzzle(made.puzzle);
+          else follow(made.id, day);
+          return;
+        }
+      } catch { /* still restarting */ }
+      if (tries < RESCUE_TRIES) rescue(day, message, tries + 1);
+      else { setLost(false); setJob(null); setError(message); }
+    }, 5000);
+  };
+
+  const follow = (id, day, misses = 0) => {
     timer.current = setTimeout(async () => {
       try {
         const next = await call(`/api/jobs/${id}`);
         setJob(next);
         if (next.status === "done") { onPuzzle(next.puzzle); connect(); }
         else if (next.status === "failed") { await connect(); setError(next.message); }
-        else follow(id);
+        else follow(id, day);
       } catch (e) {
-        if (misses < 4) follow(id, misses + 1);
-        else { setJob(null); setError(e.message); }
+        if (misses < 4) follow(id, day, misses + 1);
+        else { setLost(true); rescue(day, e.message); }
       }
     }, 1500);
   };
@@ -61,11 +87,10 @@ export default function Generate({ onPuzzle }) {
   const start = async () => {
     setError("");
     try {
-      const made = await call("/api/puzzles", {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ date }) });
+      const made = await call("/api/puzzles", ask(date));
       setJob(made);
       if (made.status === "done") onPuzzle(made.puzzle);
-      else follow(made.id);
+      else follow(made.id, date);
     } catch (e) { setError(e.message); }
   };
 
@@ -85,6 +110,7 @@ export default function Generate({ onPuzzle }) {
         <button className="btn" disabled={!info || busy} onClick={start}>{busy ? "Working on it…" : chosen?.ready ? "Open this puzzle" : "Make a puzzle"}</button>
         {info && <p className="fine">{info.left_for_you} new {info.left_for_you === 1 ? "puzzle" : "puzzles"} left for you today, {info.left_today} for everyone.</p>}
         {waking && <p className="fine" role="status">Waking the server up. This can take a minute.</p>}
+        {lost && <p className="fine" role="status">Lost touch with the server. Checking whether your puzzle was finished.</p>}
         {error && <p className="error" role="alert">{error} {!info && <button className="link" onClick={connect}>Try again</button>}</p>}
       </div>
       <ol className="steps" aria-live="polite">
