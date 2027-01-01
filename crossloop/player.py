@@ -107,6 +107,9 @@ def play(persona: str, words: dict, memory: str, referee: Referee, salt: str) ->
     return {"persona": persona, "attempts": attempts, "gave_up": streak >= limit, "words_solved": solved}
 
 
-def play_all(puzzle: dict, articles: list, salt: str) -> list:
-    words, referee = view(puzzle), Referee(puzzle)
-    return [play(p, words, read_news(p, articles), referee, salt) for p in PERSONAS]
+def play_all(puzzle: dict, articles: list, salt: str, progress=lambda stage: None) -> list:
+    words, referee, plays = view(puzzle), Referee(puzzle), []
+    for persona in PERSONAS:
+        progress(persona)
+        plays.append(play(persona, words, read_news(persona, articles), referee, salt))
+    return plays

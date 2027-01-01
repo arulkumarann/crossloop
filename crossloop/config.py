@@ -1,4 +1,5 @@
 """Fixed settings. Nothing in here changes between rounds."""
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,7 +21,10 @@ PLAYER_MODEL = "gemini-3.1-flash-lite"  # a different model, so the creator cann
 
 
 def secret(name: str) -> str:
-    """Read a key from .env only, so a stale system-wide key is never used by accident."""
+    """Read a key from .env, so a stale system-wide key is never used by accident. Render has no .env file,
+    so there, and only there, keys come from its environment settings."""
+    if os.environ.get("RENDER") and os.environ.get(name):
+        return os.environ[name]
     path = ROOT / ".env"
     if path.exists():
         for line in path.read_text(encoding="utf-8-sig").splitlines():

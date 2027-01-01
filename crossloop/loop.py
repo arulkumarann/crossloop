@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from check_puzzle import check
 
 from . import creator, llm, player
-from .config import LEARNING_DAYS, PERSONAS, RUNS, TARGET
+from .config import LEARNING_DAYS, PERSONAS, ROOT, RUNS, TARGET
 from .news import load_day
 from .policy import Policy, beliefs, forecast, level_effect
 
@@ -28,10 +28,12 @@ def on_target(result: dict) -> int:
     return sum(TARGET[0] <= n <= TARGET[1] for n in result.values())
 
 
-def make_and_play(date: str, policy: Policy, puzzle_id: str, salt: str, learning: bool = False):
+def make_and_play(date: str, policy: Policy, puzzle_id: str, salt: str, learning: bool = False,
+                  progress=lambda stage: None):
+    progress("news")
     articles = load_day(date)
-    puzzle, plan = creator.create(articles, policy, puzzle_id, date, salt, learning)
-    puzzle["plays"] = player.play_all(puzzle, articles, salt)
+    puzzle, plan = creator.create(articles, policy, puzzle_id, date, salt, learning, progress)
+    puzzle["plays"] = player.play_all(puzzle, articles, salt, progress)
     problems = check(puzzle)
     if problems:
         raise RuntimeError(f"{puzzle_id} fails check_puzzle.py: {problems}")
@@ -154,6 +156,20 @@ def final(days: list, folder=RUNS / "final"):
         print(f"final-{n} {date}: {scores(puzzle['plays'])}", flush=True)
 
 
+def export(out=ROOT / "web" / "public" / "data" / "site.json"):
+    """Collect everything the website shows into one file."""
+    def read(path):
+        return json.loads(path.read_text(encoding="utf-8"))
+    finals = [read(p) for p in sorted((RUNS / "final").glob("final-*.json"), reverse=True)]
+    rounds = [read(p) for p in sorted((RUNS / "learning").glob("puzzle_round_*.json"), reverse=True)]
+    comparison = RUNS / "comparison" / "comparison.json"
+    data = {"puzzles": finals + rounds, "log": read(RUNS / "learning" / "improvement_log.json"), "comparison": None}
+    if comparison.exists():
+        data["comparison"] = {k: v for k, v in read(comparison).items() if k != "results"}
+    save(out, json.dumps(data, ensure_ascii=False))
+    print(f"Wrote {len(data['puzzles'])} puzzles to {out.relative_to(ROOT)}")
+
+
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
     command, rest = (args[0], args[1:]) if args else ("help", [])
@@ -164,9 +180,12 @@ def main(argv=None):
             compare(rest)
         elif command == "final" and rest:
             final(rest)
+        elif command == "export":
+            export()
         else:
             raise SystemExit("Usage:\n  python -m crossloop learn\n  python -m crossloop compare DATE [DATE ...]\n"
-                             "  python -m crossloop final DATE DATE DATE")
+                             "  python -m crossloop final DATE DATE DATE\n"
+                             "  python -m crossloop export")
     except llm.QuotaExhausted as e:
         raise SystemExit(str(e))
     print("Gemini calls:", llm.calls)

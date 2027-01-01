@@ -166,10 +166,14 @@ even someone who remembers the story well could not tell which word is wanted. B
     raise RuntimeError(f"Could not write valid clues for {todo}")
 
 
-def create(articles: list, policy: pol.Policy, puzzle_id: str, date: str, salt: str, learning: bool = False):
+def create(articles: list, policy: pol.Policy, puzzle_id: str, date: str, salt: str, learning: bool = False,
+           progress=lambda stage: None):
     """Returns (puzzle without plays, per-word notes the creator learns from)."""
+    progress("words")
     candidates = propose(articles, salt)
+    progress("grid")
     placed, words, built = arrange(candidates, policy, f"{salt}/{date}", learning=learning)
+    progress("clues")
     clues = write_clues(words, articles, policy, salt)
     by_id, numbered = {a.id: a for a in articles}, grid.number(placed)
     puzzle = {"puzzle_id": puzzle_id, "news_date": date, "grid": grid.rows(placed), "words": [{
