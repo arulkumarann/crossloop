@@ -143,5 +143,11 @@ def test_only_listed_days_are_accepted(client, day):
     assert ask(client(), day).status_code == 422
 
 
+def test_days_reach_back_exactly_as_far_as_promised(client):
+    c, day = client(), lambda n: (server.today() - timedelta(days=n)).isoformat()
+    assert finish(c, ask(c, day(server.DAYS_BACK)).json())["status"] == "done"
+    assert ask(c, day(server.DAYS_BACK + 1)).status_code == ask(c, day(0)).status_code == 422
+
+
 def test_unknown_job(client):
     assert client().get("/api/jobs/nope").status_code == 404

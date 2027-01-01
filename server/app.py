@@ -27,7 +27,7 @@ from .store import Store
 log = logging.getLogger("crossloop")
 PER_VISITOR = int(os.environ.get("PER_VISITOR", 2))
 PER_DAY = int(os.environ.get("PER_DAY", 10))
-DAYS_BACK = 14
+DAYS_BACK = 90
 MAX_JOBS_KEPT = 200
 
 

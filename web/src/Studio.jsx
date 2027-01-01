@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon, Infinity } from "./Bits.jsx";
+import { Calendar } from "./Calendar.jsx";
 import { LIVE } from "./live.js";
 import { PERSONAS, cellsOf, niceDate } from "./puzzle.js";
 import { STAGES, at, hold, isFan, narrate, stageStarts } from "./run.js";
@@ -282,22 +283,20 @@ function Agents({ s, live, kept }) {
   );
 }
 
-function NewRun({ live, onLive }) {
+function NewRun({ live, puzzles, onLive }) {
   const { info, error, busy, waking, connect } = live;
   const [date, setDate] = useState("");
-  const picked = date || info?.days.find((d) => !d.ready)?.date || info?.days[0]?.date || "";
-  const ready = info?.days.find((d) => d.date === picked)?.ready;
-  if (!LIVE) return <p className="soft">Live runs are switched off on this copy of the site.</p>;
+  const days = { ...Object.fromEntries((info?.days || []).map((d) => [d.date, d.ready])), ...Object.fromEntries(puzzles.map((p) => [p.news_date, true])) };
+  const picked = date || info?.days.find((d) => !d.ready)?.date || puzzles[0].news_date;
+  const ready = days[picked];
   return (
     <div className="newrun">
-      <label htmlFor="day">News day</label>
-      <select id="day" value={picked} disabled={!info || busy} onChange={(e) => setDate(e.target.value)}>
-        {info ? info.days.map((d) => <option key={d.date} value={d.date}>{niceDate(d.date, { weekday: "short", day: "numeric", month: "short" })}{d.ready ? ", already made" : ""}</option>) : <option>Connecting…</option>}
-      </select>
-      <button className="btn" disabled={!info || busy || (!ready && !info.left_for_you)} onClick={() => onLive(picked)}>{busy ? "Agents at work" : ready ? "Open this run" : "Start the agents"}</button>
-      {error ? <p className="error" role="alert">{error} {!info && <button className="text" onClick={connect}>Try again</button>}</p>
-        : waking ? <p className="soft" role="status">Waking the server up. This can take a minute.</p>
-          : info && <p className="soft">{info.left_for_you} new {info.left_for_you === 1 ? "run" : "runs"} left for you today</p>}
+      <Calendar days={days} value={picked} onPick={setDate} disabled={busy} />
+      <button className="btn" disabled={busy || (!ready && !info?.left_for_you)} onClick={() => onLive(picked)}>{busy ? "Agents at work" : ready ? "Open this run" : "Start the agents"}</button>
+      {!LIVE ? <p className="soft">Live runs are switched off on this copy of the site.</p>
+        : error ? <p className="error" role="alert">{error} {!info && <button className="text" onClick={connect}>Try again</button>}</p>
+          : waking ? <p className="soft" role="status">Waking the server up. This can take a minute.</p>
+            : <p className="soft">{!info ? "Connecting to the live agents" : info.left_for_you ? `${info.left_for_you} new ${info.left_for_you === 1 ? "run" : "runs"} left for you today` : "No new runs left today. Days with a red dot still open."}</p>}
     </div>
   );
 }
@@ -314,7 +313,7 @@ export default function Studio({ puzzles, chosen, recordings, live, liveOn, onPi
       <div className="runbar">
         <div><h1>{niceDate(date, { weekday: "long", day: "numeric", month: "long" })}</h1>
           <p className="mode">{liveOn ? <><i className="beat" />{live.run.status === "done" ? "Live run, just finished" : "Live, as it happens"}</> : "Recorded run, every step as it really happened"}</p></div>
-        <NewRun live={live} onLive={onLive} />
+        <NewRun live={live} puzzles={puzzles} onLive={onLive} />
       </div>
       <nav className="runs" aria-label="Runs">
         {live.run && <button aria-pressed={liveOn || puzzle.news_date === live.run.date} onClick={() => onPick("live")}><i className="beat" />Live<small>{niceDate(live.run.date)}</small></button>}

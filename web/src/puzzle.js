@@ -36,3 +36,16 @@ export function wordState(word, letters) {
 
 export const niceDate = (iso, options = { day: "numeric", month: "short" }) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { ...options, timeZone: "UTC" });
+
+const pad = (n) => String(n).padStart(2, "0");
+export const nextMonth = (ym, by) => {
+  const d = new Date(Date.UTC(Number(ym.slice(0, 4)), Number(ym.slice(5)) - 1 + by, 1));
+  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}`;
+};
+// The month's dates, with nulls in front so the first one lands on its weekday (Monday first).
+export const month = (ym) => {
+  const [year, m] = ym.split("-").map(Number);
+  const blanks = (new Date(Date.UTC(year, m - 1, 1)).getUTCDay() + 6) % 7;
+  const count = new Date(Date.UTC(year, m, 0)).getUTCDate();
+  return [...Array(blanks).fill(null), ...Array.from({ length: count }, (_, i) => `${ym}-${pad(i + 1)}`)];
+};

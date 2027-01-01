@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Wordmark } from "./Bits.jsx";
+import { Icon, Wordmark } from "./Bits.jsx";
 import Crossword from "./Crossword.jsx";
 import Learning from "./Learning.jsx";
 import Orbit from "./Orbit.jsx";
@@ -67,13 +67,18 @@ export default function App() {
   }, [need]);
 
   if (!data) return <main className="loading"><Wordmark />{failed && <p>The puzzles did not load. <button className="text" onClick={load}>Try again</button></p>}</main>;
-  const startLive = (date) => { live.begin(date); if (!live.info.days.find((d) => d.date === date)?.ready) location.hash = "#/agents/live"; };
+  const startLive = (date) => {
+    const saved = puzzles.find((p) => p.news_date === date);
+    if (saved) { location.hash = `#/agents/${saved.puzzle_id}`; return; }
+    live.begin(date); if (!live.info.days.find((d) => d.date === date)?.ready) location.hash = "#/agents/live";
+  };
 
   return (
     <>
       <header className="nav">
         <a href="#/" className="home"><Wordmark /></a>
-        <nav aria-label="Main">{[["agents", "Agents"], ["play", "Play"], ["learning", "Learning"]].map(([id, name]) => <a key={id} href={`#/${id}`} aria-current={at.page === id ? "page" : undefined}>{name}{id === "agents" && live.busy && <i className="beat" />}</a>)}</nav>
+        <nav aria-label="Main">{[["agents", "Agents"], ["play", "Play"], ["learning", "Learning"]].map(([id, name]) => <a key={id} href={`#/${id}`} aria-current={at.page === id ? "page" : undefined}>{name}{id === "agents" && live.busy && <i className="beat" />}</a>)}
+          <a className="github" href="https://github.com/arulkumarann/crossloop" target="_blank" rel="noreferrer" aria-label="Code on GitHub" title="Code on GitHub"><Icon name="github" /></a></nav>
       </header>
       <main key={at.page} className={`page on-${at.page}`}>
         {at.page === "home" && <Home summary={data.comparison.summary} />}
@@ -90,7 +95,7 @@ export default function App() {
       </main>
       <footer>
         <p>News from <a href="https://open-platform.theguardian.com/" target="_blank" rel="noreferrer">The Guardian Open Platform</a></p>
-        <p><a href="https://github.com/arulkumarann/crossloop" target="_blank" rel="noreferrer">Code on GitHub</a></p>
+        <a className="by" href="https://arulkumaran.me" target="_blank" rel="noreferrer">Built by Arul</a>
       </footer>
     </>
   );
