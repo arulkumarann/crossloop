@@ -1,0 +1,13 @@
+{
+  "rules": [
+    "Keep clues short and lively."
+  ],
+  "guides": {
+    "1": "direct: a plain definition plus the main fact of the story",
+    "2": "balanced: the news fact with a light hint at the meaning",
+    "3": "tricky: an oblique angle, wordplay or a smaller detail, but still fair"
+  },
+  "weights": {},
+  "seen": [],
+  "rounds": 0
+}

@@ -1,0 +1,244 @@
+{
+  "puzzle_id": "round-2",
+  "news_date": "2026-12-27",
+  "grid": [
+    "C#####G##",
+    "AVIATION#",
+    "M#####L#C",
+    "ENGLAND#O",
+    "R###L#F#M",
+    "APOLOGISE",
+    "S###N#E#D",
+    "####S#L#Y",
+    "#RECORDS#"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "CAMERAS",
+      "clue": "Premier League manager calls for more of these to check a controversial handball",
+      "topic": "sports",
+      "source": {
+        "title": "Mikel Arteta says Arsenal ‘need to look in the mirror’ after Crystal Palace draw",
+        "url": "https://www.theguardian.com/football/2026/dec/27/mikel-arteta-thomas-frank-crystal-palace-arsenal-premier-league",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "GOLDFIELD",
+      "clue": "Regional council report warns of steep subsidies threatening pools in these historic communities",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Up to $88 a swim: Victorian council latest to consider closing or scaling back public pools over cost",
+        "url": "https://www.theguardian.com/australia-news/2026/dec/27/up-to-88-per-swim-victorian-council-latest-to-consider-closing-or-scaling-back-public-pools-over-cost",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "AVIATION",
+      "clue": "Nats chief executive insists this transport sector works safely despite system failures",
+      "topic": "current_affairs",
+      "source": {
+        "title": "UK air traffic control boss: ‘99.9% of the time it doesn’t go wrong’",
+        "url": "https://www.theguardian.com/world/2026/dec/27/uk-air-traffic-control-nats-bosscalls-to-quit-martin-rolfe-caa",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "COMEDY",
+      "clue": "Larry David's historical sketch show disappoints with its Curb-like aesthetic",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘The ick to end all icks!’ It’s the TV letdowns of the year",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/27/tv-letdowns-flops-2026",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "ENGLAND",
+      "clue": "Gus Atkinson top-scores with 75 to rescue this Test team from a perilous position",
+      "topic": "sports",
+      "source": {
+        "title": "Gus Atkinson rescues England with bat in second Test before South Africa dig in",
+        "url": "https://www.theguardian.com/sport/2026/dec/27/south-africa-england-second-test-day-two-match-report-cricket",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 4,
+      "col": 5,
+      "answer": "ALONSO",
+      "clue": "Chelsea manager praised João Pedro after his hat-trick and subsequent knee injury",
+      "topic": "sports",
+      "source": {
+        "title": "João Pedro hits hat-trick but succumbs to injury again as Chelsea beat Coventry",
+        "url": "https://www.theguardian.com/football/2026/dec/27/coventry-chelsea-premier-league-match-report",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "APOLOGISE",
+      "clue": "Cricket South Africa says sorry after Aiden Markram's flying bat strikes a spectator",
+      "topic": "sports",
+      "source": {
+        "title": "South Africa apologise after Aiden Markram’s bat hits fan in ‘freakish accident’",
+        "url": "https://www.theguardian.com/sport/2026/dec/27/south-africa-apologise-aiden-markram-bat-hits-england-fan-second-test-day-two-cricket",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "RECORDS",
+      "clue": "Vinyl format sales near two decades of consecutive growth to potentially outsell CDs",
+      "topic": "entertainment",
+      "source": {
+        "title": "Vinyl revival: UK record sales on track to have risen by up to 10% this year",
+        "url": "https://www.theguardian.com/music/2026/dec/27/vinyl-revival-uk-record-sales-cds-music-format",
+        "published_date": "2026-12-27"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "5A",
+          "guess": "ENGLAND"
+        },
+        {
+          "word": "3A",
+          "guess": "AVIATION"
+        },
+        {
+          "word": "8A",
+          "guess": "RECORDS"
+        },
+        {
+          "word": "7A",
+          "guess": "APOLOGISE"
+        },
+        {
+          "word": "6D",
+          "guess": "ALONSO"
+        },
+        {
+          "word": "4D",
+          "guess": "ICKEYS"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "5A",
+          "guess": "ENGLAND"
+        },
+        {
+          "word": "3A",
+          "guess": "AVIATION"
+        },
+        {
+          "word": "8A",
+          "guess": "RECORDS"
+        },
+        {
+          "word": "7A",
+          "guess": "ACCIDENTS"
+        },
+        {
+          "word": "4D",
+          "guess": "SKETCH"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 3
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "5A",
+          "guess": "ENGLAND"
+        },
+        {
+          "word": "7A",
+          "guess": "APOLOGISE"
+        },
+        {
+          "word": "3A",
+          "guess": "AVIATION"
+        },
+        {
+          "word": "8A",
+          "guess": "RECORDS"
+        },
+        {
+          "word": "4D",
+          "guess": "COMEDY"
+        },
+        {
+          "word": "1D",
+          "guess": "CAMERAS"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

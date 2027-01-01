@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-4",
+  "news_date": "2026-12-29",
+  "grid": [
+    "##THUMB##",
+    "#W#A#####",
+    "#E#CURRY#",
+    "#A#K####P",
+    "#TEENAGER",
+    "#H#R##A#I",
+    "#E####M#C",
+    "DRAMA#E#E",
+    "######R##"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 3,
+      "answer": "THUMB",
+      "clue": "NFL quarterback faces medical tests after hitting a helmet with his throwing digit",
+      "topic": "sports",
+      "source": {
+        "title": "JJ McCarthy set for tests on injured thumb after exiting Giants’ loss to Lions",
+        "url": "https://www.theguardian.com/sport/2026/dec/28/detroit-lions-new-york-giants-jahmyr-gibbs-monday-night-football",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "HACKER",
+      "clue": "Digital intruder exploits a credential to steal code for Google's AI models",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Cyber-attackers steal code linked to Google’s Gemini AI models",
+        "url": "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 2,
+      "answer": "WEATHER",
+      "clue": "Snow and ice warnings prompt transport disruption across Scotland",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Heavy snow and ice across Scotland forecast to cause travel disruption",
+        "url": "https://www.theguardian.com/uk-news/2026/dec/29/heavy-snow-ice-scotland-forecast-travel-disruption-uk-weather",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 4,
+      "answer": "CURRY",
+      "clue": "Star player whose greatness the Warriors hope to salvage with Anthony Davis",
+      "topic": "sports",
+      "source": {
+        "title": "Can Anthony Davis give Steph Curry and the Warriors one last shot at an NBA title?",
+        "url": "https://www.theguardian.com/sport/2026/dec/29/anthony-davis-trade-golden-state-warriors-steph-curry-draymond-green-nba-analysis",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 9,
+      "answer": "PRICE",
+      "clue": "Soprano who broke barriers on US television and turns 100 in February",
+      "topic": "entertainment",
+      "source": {
+        "title": "The spellbinding soprano who changed the world: Leontyne Price at 100",
+        "url": "https://www.theguardian.com/music/2026/dec/29/leontyne-price-at-100-the-spellbinding-soprano-who-changed-the-world",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "TEENAGER",
+      "clue": "Arsenal's precocious young talent drawing high praise from Mikel Arteta",
+      "topic": "sports",
+      "source": {
+        "title": "Premier League news: Arteta hints at playing Dowman more, Pochettino avoids the table",
+        "url": "https://www.theguardian.com/football/2026/dec/29/premier-league-news-mauricio-pochettino-premier-league-table-anoni-iraola-liverpool-finishing",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "7D",
+      "direction": "down",
+      "row": 5,
+      "col": 7,
+      "answer": "GAMER",
+      "clue": "Screen enthusiast enjoying a breakout year as cinema captures interactive control",
+      "topic": "entertainment",
+      "source": {
+        "title": "Why 2026 was the best year for gamer cinema yet",
+        "url": "https://www.theguardian.com/film/2026/dec/29/why-2026-was-the-best-year-for-gamer-cinema-yet",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "DRAMA",
+      "clue": "Touching Parkinson's TV story starring Rhys Ifans and Laura Linney",
+      "topic": "entertainment",
+      "source": {
+        "title": "TV tonight: Rhys Ifans and Laura Linney star in a deeply touching Parkinson’s story",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/29/tv-tonight-rhys-ifans-and-laura-linney-star-in-a-deeply-touching-parkinsons-story",
+        "published_date": "2026-12-29"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "4A",
+          "guess": "CURRY"
+        },
+        {
+          "word": "5D",
+          "guess": "PRICE"
+        },
+        {
+          "word": "2D",
+          "guess": "HACKER"
+        },
+        {
+          "word": "7D",
+          "guess": "GAMER"
+        },
+        {
+          "word": "3D",
+          "guess": "WEATHER"
+        },
+        {
+          "word": "1A",
+          "guess": "THUMB"
+        },
+        {
+          "word": "8A",
+          "guess": "ORSON"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "4A",
+          "guess": "CURRY"
+        },
+        {
+          "word": "5D",
+          "guess": "PRICE"
+        },
+        {
+          "word": "8A",
+          "guess": "ONWAR"
+        },
+        {
+          "word": "2D",
+          "guess": "HACKER"
+        },
+        {
+          "word": "7D",
+          "guess": "GAMER"
+        },
+        {
+          "word": "3D",
+          "guess": "WEATHER"
+        },
+        {
+          "word": "1A",
+          "guess": "THUMB"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "4A",
+          "guess": "CURRY"
+        },
+        {
+          "word": "5D",
+          "guess": "PRICE"
+        },
+        {
+          "word": "2D",
+          "guess": "HACKER"
+        },
+        {
+          "word": "7D",
+          "guess": "GAMER"
+        },
+        {
+          "word": "8A",
+          "guess": "SPARK"
+        },
+        {
+          "word": "3D",
+          "guess": "WEATHER"
+        },
+        {
+          "word": "1A",
+          "guess": "THUMB"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

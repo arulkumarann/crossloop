@@ -49,7 +49,7 @@ export default function Generate({ onPuzzle }) {
         const next = await call(`/api/jobs/${id}`);
         setJob(next);
         if (next.status === "done") { onPuzzle(next.puzzle); connect(); }
-        else if (next.status === "failed") setError(next.message);
+        else if (next.status === "failed") { await connect(); setError(next.message); }
         else follow(id);
       } catch (e) {
         if (misses < 4) follow(id, misses + 1);

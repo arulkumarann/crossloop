@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-3",
+  "news_date": "2026-12-28",
+  "grid": [
+    "T##A##W##",
+    "I#SINGING",
+    "R##R##L#O",
+    "E##L##D#A",
+    "DAVID#F#L",
+    "###N##I#S",
+    "##RECORD#",
+    "######E##",
+    "###FLASH#"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "TIRED",
+      "clue": "Worn out after throwing everything at the pitch, according to the assistant coach",
+      "topic": "sports",
+      "source": {
+        "title": "Bullish Trescothick feels England can still do ‘something special’ against South Africa",
+        "url": "https://www.theguardian.com/sport/2026/dec/28/marcus-trescothick-england-david-bedingham-south-africa-second-test-day-three-cricket",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "AIRLINE",
+      "clue": "New domestic carrier hoping to shake up flights in Australia",
+      "topic": "current_affairs",
+      "source": {
+        "title": "VietJet puts Qantas and Virgin on notice as it seeks to ‘shake up’ domestic flights in Australia",
+        "url": "https://www.theguardian.com/business/2026/dec/28/vietjet-australia-qantas-virgin-on-notice-domestic-flights",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "WILDFIRES",
+      "clue": "Blazes that could cause problems with heavy rain in regions previously burned",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Strong atmospheric rivers to pummel California with ‘relentless’ stormy weather",
+        "url": "https://www.theguardian.com/us-news/2026/dec/28/atmospheric-rivers-california-weather-storms",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 2,
+      "col": 3,
+      "answer": "SINGING",
+      "clue": "Joining in for the festive finale to perform Santa Claus Is Coming to Town",
+      "topic": "entertainment",
+      "source": {
+        "title": "TV tonight: Charlotte Church joins The Piano for a festive singalong",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/28/tv-tonight-charlotte-church-claudia-winkleman-the-piano",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "GOALS",
+      "clue": "Extraordinary strikes ranging from World Cup wonders to a 75-yard golazo",
+      "topic": "sports",
+      "source": {
+        "title": "Goals of the year 2026: mazy dribbles, World Cup wonders and a 75-yard golazo",
+        "url": "https://www.theguardian.com/football/2026/dec/28/goals-of-the-year-2026-mazy-dribbles-world-cup-wonders-and-a-75-yard-golazo",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "DAVID",
+      "clue": "Goalkeeper who felt the Premier League got harder after conceding late at Crystal Palace",
+      "topic": "sports",
+      "source": {
+        "title": "David Raya feels Premier League is harder after latest hit to Arsenal’s title defence",
+        "url": "https://www.theguardian.com/football/2026/dec/28/david-raya-feels-premier-league-harder-arsenal-title-defence",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 3,
+      "answer": "RECORD",
+      "clue": "Chart milestone broken by a festive compilation nearly 69 years later",
+      "topic": "entertainment",
+      "source": {
+        "title": "Bing Crosby has US No 1 album for first time in 69 years, breaking chart record",
+        "url": "https://www.theguardian.com/music/2026/dec/28/bing-crosby-us-no-1-album-ultimate-christmas-chart-record",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 4,
+      "answer": "FLASH",
+      "clue": "Bronx pioneer whose quick-mix theory and turntable skills made him hip-hop royalty",
+      "topic": "entertainment",
+      "source": {
+        "title": "Birth of a Culture by Grandmaster Flash and Scoop Jackson review – hip-hop’s origin story",
+        "url": "https://www.theguardian.com/books/2026/dec/28/birth-of-a-culture-by-grandmaster-flash-and-scoop-jackson-review-hip-hops-origin-story",
+        "published_date": "2026-12-28"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "VIETJET"
+        },
+        {
+          "word": "5D",
+          "guess": "GOALS"
+        },
+        {
+          "word": "8A",
+          "guess": "FLASH"
+        },
+        {
+          "word": "1D",
+          "guess": "TIRED"
+        },
+        {
+          "word": "7A",
+          "guess": "RECORD"
+        },
+        {
+          "word": "3D",
+          "guess": "WILDFIRES"
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "VIETJET"
+        },
+        {
+          "word": "5D",
+          "guess": "GOALS"
+        },
+        {
+          "word": "8A",
+          "guess": "FLASH"
+        },
+        {
+          "word": "7A",
+          "guess": "RECORD"
+        },
+        {
+          "word": "1D",
+          "guess": "TIRED"
+        },
+        {
+          "word": "3D",
+          "guess": "WILDFIRES"
+        },
+        {
+          "word": "6A",
+          "guess": "DAVID"
+        },
+        {
+          "word": "4A",
+          "guess": "SINGING"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "VIETJET"
+        },
+        {
+          "word": "8A",
+          "guess": "FLASH"
+        },
+        {
+          "word": "5D",
+          "guess": "GOALS"
+        },
+        {
+          "word": "7A",
+          "guess": "RECORD"
+        },
+        {
+          "word": "1D",
+          "guess": "TIRED"
+        },
+        {
+          "word": "3D",
+          "guess": "WILDFIRES"
+        },
+        {
+          "word": "4A",
+          "guess": "SINGING"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

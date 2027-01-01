@@ -1,0 +1,26 @@
+# Render blueprint for the live backend. Secrets are typed into Render, never stored here.
+services:
+  - type: web
+    name: crossloop-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r server/requirements.txt
+    startCommand: uvicorn server.app:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: GUARDIAN_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: VISITOR_SALT
+        generateValue: true
+      - key: PER_VISITOR
+        value: "2"
+      - key: PER_DAY
+        value: "10"

@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-1",
+  "news_date": "2026-12-26",
+  "grid": [
+    "#H###B#S#",
+    "#O#SEASON",
+    "#S#H#D#N#",
+    "#POOLE#G#",
+    "#I#W#N#S#",
+    "#T#S#O##S",
+    "#A###C##A",
+    "#L###HULL",
+    "########E"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "HOSPITAL",
+      "clue": "Where England's captain went for a scan after falling on a boundary stake",
+      "topic": "sports",
+      "source": {
+        "title": "Ground staff remove boundary stakes after injury to England captain Joe Root",
+        "url": "https://www.theguardian.com/sport/2026/dec/26/ground-staff-remove-boundary-stakes-injury-england-captain-joe-root-south-africa-cricket-second-test",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "BADENOCH",
+      "clue": "Politician featured in alternative awards",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Flounce of the year? Keir – it’s our 2026 alternative politics awards",
+        "url": "https://www.theguardian.com/politics/2026/dec/26/john-crace-2026-alternative-politics-awards",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "SONGS",
+      "clue": "Musical pieces like Busito Rojo and New Colours",
+      "topic": "entertainment",
+      "source": {
+        "title": "The best songs of 2026 … you might not have heard",
+        "url": "https://www.theguardian.com/culture/2026/dec/26/best-songs-2026-you-might-not-have-heard",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 2,
+      "col": 4,
+      "answer": "SEASON",
+      "clue": "Period of play during which Villa extended their unbeaten run",
+      "topic": "sports",
+      "source": {
+        "title": "Gruev’s comedy long-range own goal sinks Leeds as Aston Villa extend unbeaten run",
+        "url": "https://www.theguardian.com/football/2026/dec/26/aston-villa-leeds-premier-league-match-report",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "SHOWS",
+      "clue": "Broadcast productions and films to binge on",
+      "topic": "entertainment",
+      "source": {
+        "title": "The ultimate slobbing-out guide: 40 old and new films and TV shows to binge on",
+        "url": "https://www.theguardian.com/film/2026/dec/26/films-tv-for-christmas-holiday-best-2026-family-favourites-classics",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 2,
+      "answer": "POOLE",
+      "clue": "Constituency of a Labour MP concerned about trail hunting",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Labour MPs fear ministers running out of time to ban trail hunting",
+        "url": "https://www.theguardian.com/uk-news/2026/dec/26/labour-mps-fear-ministers-running-out-of-time-to-ban-trail-hunting",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 6,
+      "col": 9,
+      "answer": "SALE",
+      "clue": "Club that suffered two late red cards against Gloucester",
+      "topic": "sports",
+      "source": {
+        "title": "Gloucester roar into Prem top four after red mist descends on Sale",
+        "url": "https://www.theguardian.com/sport/2026/dec/26/sale-gloucester-prem-rugby-union-match-report",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 8,
+      "col": 6,
+      "answer": "HULL",
+      "clue": "East Yorkshire location where Liverpool failed to win",
+      "topic": "sports",
+      "source": {
+        "title": "Liverpool’s Iraola left fuming as Egan earns Hull point with controversial goal",
+        "url": "https://www.theguardian.com/football/2026/dec/26/hull-liverpool-premier-league-match-report",
+        "published_date": "2026-12-26"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "HOSPITAL"
+        },
+        {
+          "word": "4D",
+          "guess": "SHOWS"
+        },
+        {
+          "word": "6D",
+          "guess": "SALE"
+        },
+        {
+          "word": "7A",
+          "guess": "HULL"
+        },
+        {
+          "word": "3D",
+          "guess": "SONGS"
+        },
+        {
+          "word": "4A",
+          "guess": "SEASON"
+        },
+        {
+          "word": "5A",
+          "guess": "PROUD"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "6D",
+          "guess": "SALE"
+        },
+        {
+          "word": "7A",
+          "guess": "HULL"
+        },
+        {
+          "word": "4D",
+          "guess": "SHOWS"
+        },
+        {
+          "word": "1D",
+          "guess": "HOSPITAL"
+        },
+        {
+          "word": "3D",
+          "guess": "SONGS"
+        },
+        {
+          "word": "4A",
+          "guess": "SEASON"
+        },
+        {
+          "word": "5A",
+          "guess": "PROUD"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "7A",
+          "guess": "HULL"
+        },
+        {
+          "word": "6D",
+          "guess": "SALE"
+        },
+        {
+          "word": "4D",
+          "guess": "SHOWS"
+        },
+        {
+          "word": "1D",
+          "guess": "HOSPITAL"
+        },
+        {
+          "word": "4A",
+          "guess": "SEASON"
+        },
+        {
+          "word": "3D",
+          "guess": "SONGS"
+        },
+        {
+          "word": "5A",
+          "guess": "PROUD"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}
