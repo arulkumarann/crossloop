@@ -29,7 +29,7 @@ export function Rounds({ log }) {
         <div>
           <h4>What the creator noticed in round {entry.round}</h4>
           <p>{entry.diagnosis}</p>
-          <p className="fine">{entry.personas_on_target} of 3 players on target. This puzzle used {entry.puzzle_mix.headline_words} headline words, {entry.puzzle_mix.ordinary_article_words} ordinary words from inside articles and {entry.puzzle_mix.article_names} names from inside articles.</p>
+          <p className="fine">{entry.personas_on_target} of 3 players on target. Answers by type: {entry.puzzle_mix.headline_words} from headlines, {entry.puzzle_mix.ordinary_article_words} ordinary words from inside articles, {entry.puzzle_mix.article_names} names from inside articles.</p>
         </div>
         <div>
           <h4>What it changed</h4>
@@ -46,7 +46,7 @@ export function Comparison({ data }) {
   const { original, learned } = data.summary;
   const rows = [
     ["Plays that landed on 5 or 6 words", original.on_target, learned.on_target, pct],
-    ["Puzzles where all three landed on target", original.all_three_on_target, learned.all_three_on_target, pct],
+    ["Plays where all three landed on target", original.all_three_on_target, learned.all_three_on_target, pct],
   ];
   return (
     <div className="versus">
@@ -62,7 +62,7 @@ export function Comparison({ data }) {
           ))}
         </div>
       ))}
-      <p className="fine">Tested on {data.days.length} days neither creator had seen ({niceDate(data.days[0])} to {niceDate(data.days.at(-1))}). Each puzzle was played {data.plays_per_puzzle} times by all three players: {original.persona_plays} plays per creator. On average a play missed the target by {original.average_distance_from_target} words before, and {learned.average_distance_from_target} after.</p>
+      <p className="fine">Tested on {data.days.length} days neither creator had seen ({niceDate(data.days[0])} to {niceDate(data.days.at(-1))}). Each puzzle was played {data.plays_per_puzzle} times by all three players: {original.persona_plays} plays per creator. On average a play missed the target by {original.average_distance_from_target.toFixed(2)} words before, and {learned.average_distance_from_target.toFixed(2)} after.</p>
     </div>
   );
 }
