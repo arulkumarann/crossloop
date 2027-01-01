@@ -1,0 +1,1686 @@
+{
+  "days": [
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25"
+  ],
+  "plays_per_puzzle": 3,
+  "summary": {
+    "original": {
+      "persona_plays": 45,
+      "on_target": 0.089,
+      "all_three_on_target": 0.0,
+      "average_distance_from_target": 1.467,
+      "average_solved": {
+        "sports_fan": 5.67,
+        "entertainment_fan": 5.8,
+        "current_affairs_fan": 5.87
+      }
+    },
+    "learned": {
+      "persona_plays": 45,
+      "on_target": 0.378,
+      "all_three_on_target": 0.067,
+      "average_distance_from_target": 0.867,
+      "average_solved": {
+        "sports_fan": 6.47,
+        "entertainment_fan": 5.8,
+        "current_affairs_fan": 6.4
+      }
+    }
+  },
+  "results": [
+    {
+      "news_date": "2026-12-21",
+      "creator": "original",
+      "puzzle_mix": {
+        "headline_words": 5,
+        "ordinary_article_words": 2,
+        "article_names": 1,
+        "clue_levels": [
+          3,
+          2,
+          3,
+          2,
+          3,
+          2,
+          3,
+          3
+        ]
+      },
+      "runs": [
+        {
+          "sports_fan": 3,
+          "entertainment_fan": 3,
+          "current_affairs_fan": 3
+        },
+        {
+          "sports_fan": 3,
+          "entertainment_fan": 3,
+          "current_affairs_fan": 3
+        },
+        {
+          "sports_fan": 3,
+          "entertainment_fan": 3,
+          "current_affairs_fan": 3
+        }
+      ],
+      "puzzle": {
+        "puzzle_id": "original-2026-12-21",
+        "news_date": "2026-12-21",
+        "grid": [
+          "#######P#",
+          "#STRIKER#",
+          "###O###O#",
+          "PUTS#N#P#",
+          "###SHARES",
+          "###E#P#R#",
+          "#DETROIT#",
+          "###T#L#Y#",
+          "#CRISIS##"
+        ],
+        "words": [
+          {
+            "id": "1D",
+            "direction": "down",
+            "row": 1,
+            "col": 8,
+            "answer": "PROPERTY",
+            "clue": "Home Office offers a staircase challenge instead of a lift here",
+            "topic": "current_affairs",
+            "source": {
+              "title": "Paraplegic asylum seeker told she must take inaccessible ‘no-choice’ Home Office accommodation",
+              "url": "https://www.theguardian.com/uk-news/2026/dec/21/asylum-seeker-no-choice-inaccessible-home-office-accommodation",
+              "published_date": "2026-12-21"
+            }
+          },
+          {
+            "id": "2A",
+            "direction": "across",
+            "row": 2,
+            "col": 2,
+            "answer": "STRIKER",
+            "clue": "Nicolas Jackson hit a hat-trick for Villa before facing his old club",
+            "topic": "sports",
+            "source": {
+              "title": "Revitalised Nicolas Jackson ready for Stamford Bridge return with Aston Villa",
+              "url": "https://www.theguardian.com/football/2026/dec/21/premier-league-aston-villa-nicolas-jackson-unai-emery-chelsea",
+              "published_date": "2026-12-21"
+            }
+          },
+          {
+            "id": "3D",
+            "direction": "down",
+            "row": 2,
+            "col": 4,
+            "answer": "ROSSETTI",
+            "clue": "Masterpiece long mistaken for a copy turns out to be his own work",
+            "topic": "entertainment",
+            "source": {
+              "title": "Museum realises pre-Raphaelite ‘copy’ is an original Rossetti masterpiece",
+              "url": "https://www.theguardian.com/artanddesign/2026/dec/21/museum-realises-pre-raphaelite-copy-is-an-original-rossetti-masterpiece",
+              "published_date": "2026-12-21"
+            }
+          },
+          {
+            "id": "4A",
+            "direction": "across",
+            "row": 4,
+            "col": 1,
+            "answer": "PUTS",
+            "clue": "Economic pessimism in Britain places democratic stability at risk",
+            "topic": "current_affairs",
+            "source": {
+              "title": "Lack of economic hope in UK puts democracy at risk, study finds",
+              "url": "https://www.theguardian.com/politics/2026/dec/21/lack-of-economic-hope-uk-democracy-risk-study",
+              "published_date": "2026-12-21"
+            }
+          },
+          {
+            "id": "5D",
+            "direction": "down",
+            "row": 4,
+            "col": 6,
+            "answer": "NAPOLI",
+            "clue": "Club owner makes an angry mid-flight phone call to a TV studio",
+            "topic": "sports",
+            "source": {
+              "title": "Napoli embroiled in blame game as De Laurentiis refuses to mince his words",
+              "url": "https://www.theguardian.com/football/2026/dec/21/napoli-aurelio-de-laurentiis-massimiliano-allegri-rafa-marin-noa-lang-serie-a",
+              "published_date": "2026-12-21"
+            }
+          },
+          {
+            "id": "6A",
+            "direction": "across",
+            "row": 5,
+            "col": 4,
+            "answer": "SHARES",
+            "clue": "Rocket giant donates billions in equities to children's accounts",
+            "topic": "current_affairs",
+            "source": {
+              "title": "Elon Musk and SpaceX donate shares worth billions to ‘Trump accounts’ for children",
+              "url": "https://www.theguardian.com/us-news/2026/dec/21/spacex-elon-musk-trump-accounts-share-donation",
+              "published_date": "2026-12-21"
+            }
+          },
+          {
+            "id": "7A",
+            "direction": "across",
+            "row": 7,
+            "col": 2,
+            "answer": "DETROIT",
+            "clue": "Home city of the NFL team whose linebacker recovered from a neck injury",
+            "topic": "sports",
+            "source": {
+              "title": "Lions’ Jack Campbell out of hospital and ‘making progress’ weeks after serious neck injury",
+              "url": "https://www.theguardian.com/sport/2026/dec/21/jack-campbell-lions-neck-injury-update",
+              "published_date": "2026-12-21"
+            }
+          },
+          {
+            "id": "8A",
+            "direction": "across",
+            "row": 9,
+            "col": 2,
+            "answer": "CRISIS",
+            "clue": "Animated avian film awkwardly tackles global heating",
+            "topic": "entertainment",
+            "source": {
+              "title": "The Angry Birds Movie 3 review – phone game spinoff runs out of gas as it birdsplains climate crisis",
+              "url": "https://www.theguardian.com/film/2026/dec/21/angry-birds-movie-3-review-jason-sudeikis-animation",
+              "published_date": "2026-12-21"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "news_date": "2026-12-21",
+      "creator": "learned",
+      "puzzle_mix": {
+        "headline_words": 4,
+        "ordinary_article_words": 2,
+        "article_names": 2,
+        "clue_levels": [
+          1,
+          3,
+          3,
+          1,
+          3,
+          3,
+          1,
+          1
+        ]
+      },
+      "runs": [
+        {
+          "sports_fan": 5,
+          "entertainment_fan": 5,
+          "current_affairs_fan": 8
+        },
+        {
+          "sports_fan": 7,
+          "entertainment_fan": 5,
+          "current_affairs_fan": 5
+        },
+        {
+          "sports_fan": 8,
+          "entertainment_fan": 5,
+          "current_affairs_fan": 5
+        }
+      ],
+      "puzzle": {
+        "puzzle_id": "learned-2026-12-21",
+        "news_date": "2026-12-21",
+        "grid": [
+          "########B",
+          "#ADELAIDE",
+          "#T##A###R",
+          "RAILWAY#R",
+          "#L##S###Y",
+          "#ACCOUNT#",
+          "#N##N##R#",
+          "#T#####A#",
+          "MARTI##P#"
+        ],
+        "words": [
+          {
+            "id": "1D",
+            "direction": "down",
+            "row": 1,
+            "col": 9,
+            "answer": "BERRY",
+            "clue": "This festive TV chef sprinkles common sense and seasonal countdowns across the schedules",
+            "topic": "entertainment",
+            "source": {
+              "title": "From Anthony Bourdain to Mary Berry: the seven greatest ever TV chefs",
+              "url": "https://www.theguardian.com/tv-and-radio/2026/dec/21/the-greatest-ever-tv-chefs",
+              "published_date": "2026-12-21"
+            }
+          },
+          {
+            "id": "2A",
+            "direction": "across",
+            "row": 2,
+            "col": 2,
+            "answer": "ADELAIDE",
+            "clue": "Bowling workloads during this Australian Test venue spark fierce debate among pundits",
+            "topic": "sports",
+            "source": {
+              "title": "Matthew Hayden blames Cam Green for Mitchell Starc injury amid Australia’s mounting crisis",
+              "url": "https://www.theguardian.com/sport/2026/dec/21/australia-cricket-injury-crisis-matthew-hayden-blames-starc-injury-on-green",
+              "published_date": "2026-12-21"
+            }
+          },
+          {
+            "id": "2D",
+            "direction": "down",
+            "row": 2,
+            "col": 2,
+            "answer": "ATALANTA",
+            "clue": "A fiery owner calls in to vent after his side drops points in Bergamo",
+            "topic": "sports",
+            "source": {
+              "title": "Napoli embroiled in blame game as De Laurentiis refuses to mince his words",
+              "url": "https://www.theguardian.com/football/2026/dec/21/napoli-aurelio-de-laurentiis-massimiliano-allegri-rafa-marin-noa-lang-serie-a",
+              "published_date": "2026-12-21"
+            }
+          },
+          {
+            "id": "3D",
+            "direction": "down",
+            "row": 2,
+            "col": 5,
+            "answer": "LAWSON",
+            "clue": "This acclaimed novelist writes affecting stories about small communities in remote Canada",
+            "topic": "entertainment",
+            "source": {
+              "title": "Solace in Winter by Mary Lawson review – ‘the Canadian Elizabeth Strout’",
+              "url": "https://www.theguardian.com/books/2026/dec/21/solace-in-winter-by-mary-lawson-review-the-canadian-elizabeth-strout",
+              "published_date": "2026-12-21"
+            }
+          },
+          {
+            "id": "4A",
+            "direction": "across",
+            "row": 4,
+            "col": 1,
+            "answer": "RAILWAY",
+            "clue": "Moscow suspends tracks across the Kerch Strait following targeted drone and missile strikes",
+            "topic": "current_affairs",
+            "source": {
+              "title": "Russia suspends rail traffic on Kerch bridge after Ukraine’s latest strike",
+              "url": "https://www.theguardian.com/world/2026/dec/21/russia-suspends-rail-traffic-kerch-bridge-ukraine-strike",
+              "published_date": "2026-12-21"
+            }
+          },
+          {
+            "id": "5A",
+            "direction": "across",
+            "row": 6,
+            "col": 2,
+            "answer": "ACCOUNT",
+            "clue": "Tech billionaires donate billions in shares to children through these government-backed investment portfolios",
+            "topic": "current_affairs",
+            "source": {
+              "title": "Elon Musk and SpaceX donate shares worth billions to ‘Trump accounts’ for children",
+              "url": "https://www.theguardian.com/us-news/2026/dec/21/spacex-elon-musk-trump-accounts-share-donation",
+              "published_date": "2026-12-21"
+            }
+          },
+          {
+            "id": "6D",
+            "direction": "down",
+            "row": 6,
+            "col": 8,
+            "answer": "TRAP",
+            "clue": "Identical twins concoct a clever scheme to reunite their separated parents in a feelgood 90s classic",
+            "topic": "entertainment",
+            "source": {
+              "title": "‘Still transports me back’: why The Parent Trap is my feelgood movie",
+              "url": "https://www.theguardian.com/film/2026/dec/21/the-parent-trap-feelgood-movie",
+              "published_date": "2026-12-21"
+            }
+          },
+          {
+            "id": "7A",
+            "direction": "across",
+            "row": 9,
+            "col": 1,
+            "answer": "MARTI",
+            "clue": "This Wet Wet Wet singer brings a soulful baritone to the role of a famously miserable miser",
+            "topic": "entertainment",
+            "source": {
+              "title": "Marti Pellow’s Scrooge finds love is all around in this Christmas Carol with superfluous songs",
+              "url": "https://www.theguardian.com/stage/2026/dec/21/scrooge-the-musical-review-marti-pellow-wet-wet-wet-charles-dickens-christmas-carol",
+              "published_date": "2026-12-21"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "news_date": "2026-12-22",
+      "creator": "original",
+      "puzzle_mix": {
+        "headline_words": 4,
+        "ordinary_article_words": 4,
+        "article_names": 0,
+        "clue_levels": [
+          1,
+          3,
+          2,
+          1,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "runs": [
+        {
+          "sports_fan": 4,
+          "entertainment_fan": 3,
+          "current_affairs_fan": 4
+        },
+        {
+          "sports_fan": 4,
+          "entertainment_fan": 4,
+          "current_affairs_fan": 4
+        },
+        {
+          "sports_fan": 5,
+          "entertainment_fan": 3,
+          "current_affairs_fan": 4
+        }
+      ],
+      "puzzle": {
+        "puzzle_id": "original-2026-12-22",
+        "news_date": "2026-12-22",
+        "grid": [
+          "#T#B#####",
+          "BAIL#C###",
+          "#X#A#I#S#",
+          "#P#S#T#O#",
+          "CAMPAIGN#",
+          "#Y#H#Z#G#",
+          "REFEREES#",
+          "#R#M#N###",
+          "#S#Y#SHOP"
+        ],
+        "words": [
+          {
+            "id": "1D",
+            "direction": "down",
+            "row": 1,
+            "col": 2,
+            "answer": "TAXPAYERS",
+            "clue": "Millions of people whose stolen data went unnotified by the tax office",
+            "topic": "current_affairs",
+            "source": {
+              "title": "HMRC failed to tell 8.5m taxpayers that hackers stole their data",
+              "url": "https://www.theguardian.com/politics/2026/dec/22/hmrc-taxpayers-hack-stole-data-tax-office",
+              "published_date": "2026-12-22"
+            }
+          },
+          {
+            "id": "2D",
+            "direction": "down",
+            "row": 1,
+            "col": 4,
+            "answer": "BLASPHEMY",
+            "clue": "A musical act of defiance at the Palladium during a panto",
+            "topic": "entertainment",
+            "source": {
+              "title": "French and Saunders, reunited after 17 years, playing Cinderella’s ultra-lewd ugly sisters? Oh yes it is!",
+              "url": "https://www.theguardian.com/stage/2026/dec/22/cinderella-london-palladium-review-french-and-saunders",
+              "published_date": "2026-12-22"
+            }
+          },
+          {
+            "id": "3A",
+            "direction": "across",
+            "row": 2,
+            "col": 1,
+            "answer": "BAIL",
+            "clue": "A proposed Victorian law change meant to make rule-breakers face jail",
+            "topic": "current_affairs",
+            "source": {
+              "title": "The six bills Jess Wilson wants passed in Victoria before Christmas",
+              "url": "https://www.theguardian.com/australia-news/2026/dec/22/jess-wilson-victoria-parliament-new-legislation-crime-law-order-tax",
+              "published_date": "2026-12-22"
+            }
+          },
+          {
+            "id": "4D",
+            "direction": "down",
+            "row": 2,
+            "col": 6,
+            "answer": "CITIZENS",
+            "clue": "Individuals facing high post-Brexit residency rejection rates in Sweden",
+            "topic": "current_affairs",
+            "source": {
+              "title": "Sweden has highest rate of post-Brexit residency rejections in EU, data shows",
+              "url": "https://www.theguardian.com/world/2026/dec/22/sweden-highest-rate-post-brexit-residency-rejections-eu-data",
+              "published_date": "2026-12-22"
+            }
+          },
+          {
+            "id": "5D",
+            "direction": "down",
+            "row": 3,
+            "col": 8,
+            "answer": "SONGS",
+            "clue": "Justin Anderson explores these natural acoustic wonders using QR codes",
+            "topic": "entertainment",
+            "source": {
+              "title": "Wilderness Songs by Justin Anderson review – a guide to the music of nature",
+              "url": "https://www.theguardian.com/books/2026/dec/22/wilderness-songs-by-justin-anderson-review-a-guide-to-the-music-of-nature",
+              "published_date": "2026-12-22"
+            }
+          },
+          {
+            "id": "6A",
+            "direction": "across",
+            "row": 5,
+            "col": 1,
+            "answer": "CAMPAIGN",
+            "clue": "A difficult six-week run of men's rugby matches for Wales",
+            "topic": "sports",
+            "source": {
+              "title": "The Breakdown",
+              "url": "https://www.theguardian.com/sport/2026/dec/22/rugby-union-15-defining-moments-2026-england-france-ireland-italy-wales-new-zealand-south-africa-prem-champions-cup",
+              "published_date": "2026-12-22"
+            }
+          },
+          {
+            "id": "7A",
+            "direction": "across",
+            "row": 7,
+            "col": 1,
+            "answer": "REFEREES",
+            "clue": "Elite young fitness-testing match officials benefiting from Premier League funding",
+            "topic": "sports",
+            "source": {
+              "title": "The intense FA camps turning young ‘hobby referees’ into future professionals",
+              "url": "https://www.theguardian.com/football/2026/dec/22/football-association-referees-camp-premier-league",
+              "published_date": "2026-12-22"
+            }
+          },
+          {
+            "id": "8A",
+            "direction": "across",
+            "row": 9,
+            "col": 6,
+            "answer": "SHOP",
+            "clue": "A beloved vinyl haven that moved from Shaftesbury Avenue into Foyles",
+            "topic": "entertainment",
+            "source": {
+              "title": "My Christmas ritual at this little London jazz shop has brought so much to my life",
+              "url": "https://www.theguardian.com/music/2026/dec/22/my-christmas-ritual-at-this-little-london-jazz-shop-has-brought-so-much-to-my-life",
+              "published_date": "2026-12-22"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "news_date": "2026-12-22",
+      "creator": "learned",
+      "puzzle_mix": {
+        "headline_words": 4,
+        "ordinary_article_words": 2,
+        "article_names": 2,
+        "clue_levels": [
+          1,
+          3,
+          1,
+          3,
+          3,
+          3,
+          3,
+          1
+        ]
+      },
+      "runs": [
+        {
+          "sports_fan": 8,
+          "entertainment_fan": 8,
+          "current_affairs_fan": 8
+        },
+        {
+          "sports_fan": 8,
+          "entertainment_fan": 8,
+          "current_affairs_fan": 8
+        },
+        {
+          "sports_fan": 8,
+          "entertainment_fan": 8,
+          "current_affairs_fan": 8
+        }
+      ],
+      "puzzle": {
+        "puzzle_id": "learned-2026-12-22",
+        "news_date": "2026-12-22",
+        "grid": [
+          "##JUMANJI",
+          "#C######N",
+          "COALITION",
+          "#U##R###I",
+          "#N#KERR#N",
+          "#C##L###G",
+          "#I#PANTOS",
+          "#L##N#O##",
+          "#S##D#P##"
+        ],
+        "words": [
+          {
+            "id": "1A",
+            "direction": "across",
+            "row": 1,
+            "col": 3,
+            "answer": "JUMANJI",
+            "clue": "Virtual board game console opens an adventurous jungle realm for players",
+            "topic": "entertainment",
+            "source": {
+              "title": "Jumanji: Open World review – final time around the block for Dwayne Johnson’s rumble in the jungle",
+              "url": "https://www.theguardian.com/film/2026/dec/22/jumanji-open-world-review-dwayne-johnson-rumble-in-the-jungle",
+              "published_date": "2026-12-22"
+            }
+          },
+          {
+            "id": "2D",
+            "direction": "down",
+            "row": 1,
+            "col": 9,
+            "answer": "INNINGS",
+            "clue": "Cricket segment where a batter aims to score before the bowling attack triumphs",
+            "topic": "sports",
+            "source": {
+              "title": "Australia call up Sam Konstas with Lyon overlooked again in favour of Murphy for Boxing Day Test",
+              "url": "https://www.theguardian.com/sport/2026/dec/22/australia-cricket-sam-konstas-boxing-day-test-squad-todd-murphy",
+              "published_date": "2026-12-22"
+            }
+          },
+          {
+            "id": "3D",
+            "direction": "down",
+            "row": 2,
+            "col": 2,
+            "answer": "COUNCILS",
+            "clue": "Local authorities facing new mayoral oversight regarding live music venue licenses",
+            "topic": "current_affairs",
+            "source": {
+              "title": "Sadiq Khan takes powers to overrule councils that block live music venues",
+              "url": "https://www.theguardian.com/uk-news/2026/dec/22/sadiq-khan-takes-powers-to-overrule-councils-that-block-live-music-venues",
+              "published_date": "2026-12-22"
+            }
+          },
+          {
+            "id": "4A",
+            "direction": "across",
+            "row": 3,
+            "col": 1,
+            "answer": "COALITION",
+            "clue": "Record-breaking Victorian party needs support from rivals to pass new laws",
+            "topic": "current_affairs",
+            "source": {
+              "title": "The six bills Jess Wilson wants passed in Victoria before Christmas",
+              "url": "https://www.theguardian.com/australia-news/2026/dec/22/jess-wilson-victoria-parliament-new-legislation-crime-law-order-tax",
+              "published_date": "2026-12-22"
+            }
+          },
+          {
+            "id": "5D",
+            "direction": "down",
+            "row": 3,
+            "col": 5,
+            "answer": "IRELAND",
+            "clue": "Six Nations rugby side that hosted Wales in Dublin for an early tournament clash",
+            "topic": "sports",
+            "source": {
+              "title": "The Breakdown",
+              "url": "https://www.theguardian.com/sport/2026/dec/22/rugby-union-15-defining-moments-2026-england-france-ireland-italy-wales-new-zealand-south-africa-prem-champions-cup",
+              "published_date": "2026-12-22"
+            }
+          },
+          {
+            "id": "6A",
+            "direction": "across",
+            "row": 5,
+            "col": 4,
+            "answer": "KERR",
+            "clue": "Matildas captain trading New York skyline for London Bridge once more",
+            "topic": "sports",
+            "source": {
+              "title": "Sam Kerr rejoins Chelsea from Gotham FC in shock transfer deal",
+              "url": "https://www.theguardian.com/football/2026/dec/22/sam-kerr-rejoins-chelsea-from-gotham-fc-in-shock-transfer-deal",
+              "published_date": "2026-12-22"
+            }
+          },
+          {
+            "id": "7A",
+            "direction": "across",
+            "row": 7,
+            "col": 4,
+            "answer": "PANTOS",
+            "clue": "Festive theatrical productions featuring sequined stars and fairy-tale traditions",
+            "topic": "entertainment",
+            "source": {
+              "title": "French and Saunders, reunited after 17 years, playing Cinderella’s ultra-lewd ugly sisters? Oh yes it is!",
+              "url": "https://www.theguardian.com/stage/2026/dec/22/cinderella-london-palladium-review-french-and-saunders",
+              "published_date": "2026-12-22"
+            }
+          },
+          {
+            "id": "8D",
+            "direction": "down",
+            "row": 7,
+            "col": 7,
+            "answer": "TOP",
+            "clue": "Ranking position for the finest television programmes selected by viewers this year",
+            "topic": "entertainment",
+            "source": {
+              "title": "‘Full marks from me!’ It’s your top TV of 2026",
+              "url": "https://www.theguardian.com/tv-and-radio/2026/dec/22/full-marks-from-me-its-your-top-tv-of-2026",
+              "published_date": "2026-12-22"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "news_date": "2026-12-23",
+      "creator": "original",
+      "puzzle_mix": {
+        "headline_words": 4,
+        "ordinary_article_words": 3,
+        "article_names": 1,
+        "clue_levels": [
+          2,
+          2,
+          3,
+          1,
+          1,
+          2,
+          1,
+          2
+        ]
+      },
+      "runs": [
+        {
+          "sports_fan": 5,
+          "entertainment_fan": 7,
+          "current_affairs_fan": 7
+        },
+        {
+          "sports_fan": 5,
+          "entertainment_fan": 7,
+          "current_affairs_fan": 7
+        },
+        {
+          "sports_fan": 6,
+          "entertainment_fan": 7,
+          "current_affairs_fan": 7
+        }
+      ],
+      "puzzle": {
+        "puzzle_id": "original-2026-12-23",
+        "news_date": "2026-12-23",
+        "grid": [
+          "#SOMALI#C",
+          "P####E##H",
+          "A#B##G##E",
+          "Y#ARSENAL",
+          "M#T##N##S",
+          "EXTRADITE",
+          "N#E#####A",
+          "TERRIGAL#",
+          "S########"
+        ],
+        "words": [
+          {
+            "id": "1A",
+            "direction": "across",
+            "row": 1,
+            "col": 2,
+            "answer": "SOMALI",
+            "clue": "East African refugees ordered to leave the United States or face deportation",
+            "topic": "current_affairs",
+            "source": {
+              "title": "US homeland security orders Somali refugees to leave country or be deported",
+              "url": "https://www.theguardian.com/us-news/2026/dec/22/homeland-security-somali-refugees-leave-or-be-deported",
+              "published_date": "2026-12-23"
+            }
+          },
+          {
+            "id": "2D",
+            "direction": "down",
+            "row": 1,
+            "col": 6,
+            "answer": "LEGEND",
+            "clue": "Movie icon Eastwood made his grizzled face a recognizable trademark",
+            "topic": "entertainment",
+            "source": {
+              "title": "Clint Eastwood – a monumental figure in movie-making",
+              "url": "https://www.theguardian.com/film/2026/dec/22/clint-eastwood-a-monumental-figure-in-movie-making",
+              "published_date": "2026-12-23"
+            }
+          },
+          {
+            "id": "3D",
+            "direction": "down",
+            "row": 1,
+            "col": 9,
+            "answer": "CHELSEA",
+            "clue": "Super League club where striker Sam Kerr made a shock return",
+            "topic": "sports",
+            "source": {
+              "title": "Chelsea decide the best option to replace Sam Kerr … is to sign Sam Kerr",
+              "url": "https://www.theguardian.com/football/2026/dec/23/chelsea-women-sam-kerr-re-signs-gotham-fc-womens-super-league",
+              "published_date": "2026-12-23"
+            }
+          },
+          {
+            "id": "4D",
+            "direction": "down",
+            "row": 2,
+            "col": 1,
+            "answer": "PAYMENTS",
+            "clue": "Australian jobseeker benefits reach a ten-year high for long-term recipients",
+            "topic": "current_affairs",
+            "source": {
+              "title": "The number of Australians on jobseeker payments long term is at a 10-year high. Tracey is one of them",
+              "url": "https://www.theguardian.com/australia-news/2026/dec/24/australians-on-jobseeker-long-term-anglicare",
+              "published_date": "2026-12-23"
+            }
+          },
+          {
+            "id": "5D",
+            "direction": "down",
+            "row": 3,
+            "col": 3,
+            "answer": "BATTER",
+            "clue": "Unassuming New Zealand cricketer who scored centuries against the big three",
+            "topic": "sports",
+            "source": {
+              "title": "The Spin",
+              "url": "https://www.theguardian.com/sport/2026/dec/23/mens-test-cricket-team-of-the-year-2026",
+              "published_date": "2026-12-23"
+            }
+          },
+          {
+            "id": "6A",
+            "direction": "across",
+            "row": 4,
+            "col": 3,
+            "answer": "ARSENAL",
+            "clue": "Mikel Arteta stated his Premier League club will not rush Saka back",
+            "topic": "sports",
+            "source": {
+              "title": "Premier League news: Iraola dismisses Ngumoha Bayern links; Arteta wary of rushing Saka",
+              "url": "https://www.theguardian.com/football/2026/dec/23/premier-league-news-mikel-arteta-arsenal-bukayo-saka-injury-return-date-sunderland-liverpool",
+              "published_date": "2026-12-23"
+            }
+          },
+          {
+            "id": "7A",
+            "direction": "across",
+            "row": 6,
+            "col": 1,
+            "answer": "EXTRADITE",
+            "clue": "US authorities seek to remove wealthy activist from Spain over alleged ties",
+            "topic": "current_affairs",
+            "source": {
+              "title": "Lawyers for wealthy US activist ask Irish court to rule raid on Dublin home illegal",
+              "url": "https://www.theguardian.com/world/2026/dec/23/james-fergie-chambers-dublin-raid-extradition",
+              "published_date": "2026-12-23"
+            }
+          },
+          {
+            "id": "8A",
+            "direction": "across",
+            "row": 8,
+            "col": 1,
+            "answer": "TERRIGAL",
+            "clue": "Coastal NSW hometown of ARIA-winning artist Boy Soda",
+            "topic": "entertainment",
+            "source": {
+              "title": "‘I feel like a walking miracle’: from Terrigal to Tokyo, Boy Soda closes out the year on a high",
+              "url": "https://www.theguardian.com/music/2026/dec/24/i-feel-like-a-walking-miracle-from-terrigal-to-tokyo-boy-soda-closes-out-the-year-on-a-high",
+              "published_date": "2026-12-23"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "news_date": "2026-12-23",
+      "creator": "learned",
+      "puzzle_mix": {
+        "headline_words": 3,
+        "ordinary_article_words": 5,
+        "article_names": 0,
+        "clue_levels": [
+          3,
+          1,
+          3,
+          3,
+          3,
+          1,
+          1,
+          3
+        ]
+      },
+      "runs": [
+        {
+          "sports_fan": 4,
+          "entertainment_fan": 4,
+          "current_affairs_fan": 5
+        },
+        {
+          "sports_fan": 4,
+          "entertainment_fan": 4,
+          "current_affairs_fan": 5
+        },
+        {
+          "sports_fan": 4,
+          "entertainment_fan": 4,
+          "current_affairs_fan": 5
+        }
+      ],
+      "puzzle": {
+        "puzzle_id": "learned-2026-12-23",
+        "news_date": "2026-12-23",
+        "grid": [
+          "##I##H###",
+          "##MELODY#",
+          "##M##P###",
+          "CRICKET##",
+          "H#G####G#",
+          "U#R#H##I#",
+          "R#A#E##F#",
+          "CONTRACT#",
+          "H#T#O####"
+        ],
+        "words": [
+          {
+            "id": "1D",
+            "direction": "down",
+            "row": 1,
+            "col": 3,
+            "answer": "IMMIGRANT",
+            "clue": "Newcomer whose population drop sparked White House cheers",
+            "topic": "current_affairs",
+            "source": {
+              "title": "Trump says a shrinking US population is a ‘major win’ – but it’s bad news for jobs",
+              "url": "https://www.theguardian.com/business/2026/dec/23/trump-shrinking-population-immigration-jobs",
+              "published_date": "2026-12-23"
+            }
+          },
+          {
+            "id": "2D",
+            "direction": "down",
+            "row": 1,
+            "col": 6,
+            "answer": "HOPE",
+            "clue": "Kentucky home for troubled teens offering a troubled escape",
+            "topic": "entertainment",
+            "source": {
+              "title": "Hope House by Joe Bond review – an uplifting debut of troubled teens",
+              "url": "https://www.theguardian.com/books/2026/dec/23/hope-house-by-joe-bond-review-an-uplifting-debut-of-troubled-teens",
+              "published_date": "2026-12-23"
+            }
+          },
+          {
+            "id": "3A",
+            "direction": "across",
+            "row": 2,
+            "col": 3,
+            "answer": "MELODY",
+            "clue": "Ray Smith’s festive tune dances lightly with bells",
+            "topic": "entertainment",
+            "source": {
+              "title": "‘Can’t understand why it is ignored’: readers’ favourite lesser-known Christmas songs",
+              "url": "https://www.theguardian.com/music/2026/dec/23/readers-favourite-lesser-known-christmas-songs-rare-obscure-music",
+              "published_date": "2026-12-23"
+            }
+          },
+          {
+            "id": "4A",
+            "direction": "across",
+            "row": 4,
+            "col": 1,
+            "answer": "CRICKET",
+            "clue": "Test match arena where traditional certainties are unpicked",
+            "topic": "sports",
+            "source": {
+              "title": "The Spin",
+              "url": "https://www.theguardian.com/sport/2026/dec/23/mens-test-cricket-team-of-the-year-2026",
+              "published_date": "2026-12-23"
+            }
+          },
+          {
+            "id": "4D",
+            "direction": "down",
+            "row": 4,
+            "col": 1,
+            "answer": "CHURCH",
+            "clue": "Deanshanger holy spot featured in a political holiday film",
+            "topic": "current_affairs",
+            "source": {
+              "title": "A snowy churchyard, yellow corduroys and an all-white cast – it can only be Reform UK’s Christmas advert",
+              "url": "https://www.theguardian.com/politics/2026/dec/23/reform-uk-christmas-advert",
+              "published_date": "2026-12-23"
+            }
+          },
+          {
+            "id": "5D",
+            "direction": "down",
+            "row": 5,
+            "col": 8,
+            "answer": "GIFT",
+            "clue": "A console found behind the sofa that launched a lifelong career",
+            "topic": "entertainment",
+            "source": {
+              "title": "The gift that changed me: the video games console that led to a career, a partner and a family",
+              "url": "https://www.theguardian.com/games/2026/dec/23/the-gift-that-changed-me-the-video-games-console-that-led-to-a-career-a-partner-and-a-family",
+              "published_date": "2026-12-23"
+            }
+          },
+          {
+            "id": "6D",
+            "direction": "down",
+            "row": 6,
+            "col": 5,
+            "answer": "HERO",
+            "clue": "A poncho-wearing cowboy who redefined the classic western",
+            "topic": "entertainment",
+            "source": {
+              "title": "A new kind of hero: Clint Eastwood’s reinvention of the western was his finest achievement",
+              "url": "https://www.theguardian.com/film/2026/dec/23/clint-eastwood-westerns-modern-age-christopher-frayling",
+              "published_date": "2026-12-23"
+            }
+          },
+          {
+            "id": "7A",
+            "direction": "across",
+            "row": 8,
+            "col": 1,
+            "answer": "CONTRACT",
+            "clue": "Binding paperwork under discussion for an 18-year-old Anfield winger",
+            "topic": "sports",
+            "source": {
+              "title": "Premier League news: Iraola dismisses Ngumoha Bayern links; Arteta wary of rushing Saka",
+              "url": "https://www.theguardian.com/football/2026/dec/23/premier-league-news-mikel-arteta-arsenal-bukayo-saka-injury-return-date-sunderland-liverpool",
+              "published_date": "2026-12-23"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "news_date": "2026-12-24",
+      "creator": "original",
+      "puzzle_mix": {
+        "headline_words": 6,
+        "ordinary_article_words": 1,
+        "article_names": 1,
+        "clue_levels": [
+          1,
+          2,
+          2,
+          2,
+          3,
+          2,
+          1,
+          3
+        ]
+      },
+      "runs": [
+        {
+          "sports_fan": 8,
+          "entertainment_fan": 7,
+          "current_affairs_fan": 7
+        },
+        {
+          "sports_fan": 7,
+          "entertainment_fan": 8,
+          "current_affairs_fan": 8
+        },
+        {
+          "sports_fan": 8,
+          "entertainment_fan": 8,
+          "current_affairs_fan": 7
+        }
+      ],
+      "puzzle": {
+        "puzzle_id": "original-2026-12-24",
+        "news_date": "2026-12-24",
+        "grid": [
+          "#M#S#####",
+          "REMEMBER#",
+          "#D#A####I",
+          "#ASSASSIN",
+          "#L#O####D",
+          "#SENEDD#I",
+          "##M#####A",
+          "IMITATION",
+          "##N######"
+        ],
+        "words": [
+          {
+            "id": "1D",
+            "direction": "down",
+            "row": 1,
+            "col": 2,
+            "answer": "MEDALS",
+            "clue": "Military honours stolen in a Dorset raid",
+            "topic": "current_affairs",
+            "source": {
+              "title": "Labour MP hopes ‘justice will descend’ on thieves who stole his military service medals",
+              "url": "https://www.theguardian.com/uk-news/2026/dec/24/labour-mp-al-carns-justice-thieves-who-stole-his-military-service-medals",
+              "published_date": "2026-12-24"
+            }
+          },
+          {
+            "id": "2D",
+            "direction": "down",
+            "row": 1,
+            "col": 4,
+            "answer": "SEASON",
+            "clue": "Norwich managerial tenure length for Tomasson",
+            "topic": "sports",
+            "source": {
+              "title": "Norwich appoint Tomasson until end of season after Clement’s cancer diagnosis",
+              "url": "https://www.theguardian.com/football/2026/dec/24/norwich-jon-dahl-tomasson-head-coach-philippe-clement-cancer",
+              "published_date": "2026-12-24"
+            }
+          },
+          {
+            "id": "3A",
+            "direction": "across",
+            "row": 2,
+            "col": 1,
+            "answer": "REMEMBER",
+            "clue": "Recall the events of the past year",
+            "topic": "current_affairs",
+            "source": {
+              "title": "Thursday briefing: How much of 2026 do you remember? Try our quiz",
+              "url": "https://www.theguardian.com/world/2026/dec/24/thursday-briefing-how-much-of-2026-do-you-remember-try-our-quiz",
+              "published_date": "2026-12-24"
+            }
+          },
+          {
+            "id": "4D",
+            "direction": "down",
+            "row": 3,
+            "col": 9,
+            "answer": "INDIAN",
+            "clue": "Relating to the football federation facing debts",
+            "topic": "sports",
+            "source": {
+              "title": "Brazil dream turns to nightmare for crisis-hit Indian football",
+              "url": "https://www.theguardian.com/football/2026/dec/24/india-national-team-brazil-friendly-finances-crisis",
+              "published_date": "2026-12-24"
+            }
+          },
+          {
+            "id": "5A",
+            "direction": "across",
+            "row": 4,
+            "col": 2,
+            "answer": "ASSASSIN",
+            "clue": "Vijay's past globetrotting occupation involved a bullet in his head",
+            "topic": "entertainment",
+            "source": {
+              "title": "King review – Shah Rukh Khan as funny-charming as ever in glorious festive-season dadsploitation",
+              "url": "https://www.theguardian.com/film/2026/dec/24/king-review-shah-rukh-khan-glorious-dadsploitation-suhana-khan",
+              "published_date": "2026-12-24"
+            }
+          },
+          {
+            "id": "6A",
+            "direction": "across",
+            "row": 6,
+            "col": 2,
+            "answer": "SENEDD",
+            "clue": "Welsh parliamentary body whose members received a boycott email",
+            "topic": "current_affairs",
+            "source": {
+              "title": "Reform includes children’s commissioner and Shelter on ‘anti-party’ blocklist",
+              "url": "https://www.theguardian.com/politics/2026/dec/24/reform-includes-childrens-commissioner-and-shelter-on-anti-party-blocklist",
+              "published_date": "2026-12-24"
+            }
+          },
+          {
+            "id": "7D",
+            "direction": "down",
+            "row": 6,
+            "col": 3,
+            "answer": "EMIN",
+            "clue": "Artist whose life and cancer recovery were laid bare",
+            "topic": "entertainment",
+            "source": {
+              "title": "The best art, photography and architecture of 2026 – from the Bayeux tapestry to Tracey Emin laid bare",
+              "url": "https://www.theguardian.com/artanddesign/2026/dec/24/the-best-art-photography-and-architecture-of-2026",
+              "published_date": "2026-12-24"
+            }
+          },
+          {
+            "id": "8A",
+            "direction": "across",
+            "row": 8,
+            "col": 1,
+            "answer": "IMITATION",
+            "clue": "Stage adaptation and reclamation of life",
+            "topic": "entertainment",
+            "source": {
+              "title": "‘I needed it for my own healing’: Adrienne Warren and Lynn Nottage reimagine Imitation of Life",
+              "url": "https://www.theguardian.com/stage/2026/dec/24/adrienne-warren-lynn-nottage-imitation-of-life-interview",
+              "published_date": "2026-12-24"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "news_date": "2026-12-24",
+      "creator": "learned",
+      "puzzle_mix": {
+        "headline_words": 4,
+        "ordinary_article_words": 3,
+        "article_names": 1,
+        "clue_levels": [
+          1,
+          3,
+          3,
+          3,
+          1,
+          1,
+          3,
+          1
+        ]
+      },
+      "runs": [
+        {
+          "sports_fan": 7,
+          "entertainment_fan": 7,
+          "current_affairs_fan": 7
+        },
+        {
+          "sports_fan": 7,
+          "entertainment_fan": 6,
+          "current_affairs_fan": 7
+        },
+        {
+          "sports_fan": 7,
+          "entertainment_fan": 7,
+          "current_affairs_fan": 7
+        }
+      ],
+      "puzzle": {
+        "puzzle_id": "learned-2026-12-24",
+        "news_date": "2026-12-24",
+        "grid": [
+          "MELBOURNE",
+          "#V#U##E##",
+          "RENSHAW#W",
+          "#R#H##A#A",
+          "#T#F##R#R",
+          "CORIANDER",
+          "#N#R####E",
+          "###E####N",
+          "ALASTAIR#"
+        ],
+        "words": [
+          {
+            "id": "1A",
+            "direction": "across",
+            "row": 1,
+            "col": 1,
+            "answer": "MELBOURNE",
+            "clue": "Virtual reconstruction of Australia's second-largest city created by a local developer",
+            "topic": "entertainment",
+            "source": {
+              "title": "What might Grand Theft Auto set in Australia look like? New game Second Melbourne offers a glimpse",
+              "url": "https://www.theguardian.com/games/2026/dec/25/second-melbourne-game-3d-browser-bryce-adams-australia",
+              "published_date": "2026-12-24"
+            }
+          },
+          {
+            "id": "2D",
+            "direction": "down",
+            "row": 1,
+            "col": 2,
+            "answer": "EVERTON",
+            "clue": "Premier League club whose manager criticized a 6ft 4in forward for falling down",
+            "topic": "sports",
+            "source": {
+              "title": "Premier League: 10 things to look out for this weekend",
+              "url": "https://www.theguardian.com/football/2026/dec/24/premier-league-10-things-to-look-out-for-this-weekend",
+              "published_date": "2026-12-24"
+            }
+          },
+          {
+            "id": "3D",
+            "direction": "down",
+            "row": 1,
+            "col": 4,
+            "answer": "BUSHFIRES",
+            "clue": "Hot season threats notably replaced by unseasonal snow, floods, and heavy rain",
+            "topic": "current_affairs",
+            "source": {
+              "title": "Storms, rain and hazardous surf expected for Christmas Day in south-east Australia",
+              "url": "https://www.theguardian.com/australia-news/2026/dec/24/australia-christmas-day-weather-forecast-sydney-storms-tasmania-bushfire",
+              "published_date": "2026-12-24"
+            }
+          },
+          {
+            "id": "4D",
+            "direction": "down",
+            "row": 1,
+            "col": 7,
+            "answer": "REWARD",
+            "clue": "Fifty thousand pounds offered for information leading to the recovery of stolen military medals",
+            "topic": "current_affairs",
+            "source": {
+              "title": "Labour MP hopes ‘justice will descend’ on thieves who stole his military service medals",
+              "url": "https://www.theguardian.com/uk-news/2026/dec/24/labour-mp-al-carns-justice-thieves-who-stole-his-military-service-medals",
+              "published_date": "2026-12-24"
+            }
+          },
+          {
+            "id": "5A",
+            "direction": "across",
+            "row": 3,
+            "col": 1,
+            "answer": "RENSHAW",
+            "clue": "Australian opener ruled out of the Boxing Day Test due to a hamstring injury",
+            "topic": "sports",
+            "source": {
+              "title": "Matt Renshaw ruled out of Boxing Day Test as Cummins and Hazlewood near return",
+              "url": "https://www.theguardian.com/sport/2026/dec/24/cummins-hazlewood-return-australia-boxing-day-test-cricket",
+              "published_date": "2026-12-24"
+            }
+          },
+          {
+            "id": "6D",
+            "direction": "down",
+            "row": 3,
+            "col": 9,
+            "answer": "WARREN",
+            "clue": "Actress starring in a musical adaptation reimagining the classic story Imitation of Life",
+            "topic": "entertainment",
+            "source": {
+              "title": "‘I needed it for my own healing’: Adrienne Warren and Lynn Nottage reimagine Imitation of Life",
+              "url": "https://www.theguardian.com/stage/2026/dec/24/adrienne-warren-lynn-nottage-imitation-of-life-interview",
+              "published_date": "2026-12-24"
+            }
+          },
+          {
+            "id": "7A",
+            "direction": "across",
+            "row": 6,
+            "col": 1,
+            "answer": "CORIANDER",
+            "clue": "Herb paste received in absurdly massive quantities following a major supermarket cyber-attack",
+            "topic": "current_affairs",
+            "source": {
+              "title": "‘Sixty litres of custard’: Woolworths’ ‘weird’ Christmas Eve bargains after weeks of cyber-attack drama",
+              "url": "https://www.theguardian.com/business/2026/dec/24/sixty-litres-of-custard-woolworths-weird-christmas-eve-bargains-after-weeks-of-cyber-attack-drama",
+              "published_date": "2026-12-24"
+            }
+          },
+          {
+            "id": "8A",
+            "direction": "across",
+            "row": 9,
+            "col": 1,
+            "answer": "ALASTAIR",
+            "clue": "Former England cricket great whose memorable debut was brought to mind by a newcomer's impressive performance",
+            "topic": "sports",
+            "source": {
+              "title": "Fearless Tribe’s debut reminded me of Alastair Cook and he must keep England place if fit",
+              "url": "https://www.theguardian.com/sport/2026/dec/24/asa-tribe-england-south-africa-cricket-second-test-alastair-cook",
+              "published_date": "2026-12-24"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "news_date": "2026-12-25",
+      "creator": "original",
+      "puzzle_mix": {
+        "headline_words": 8,
+        "ordinary_article_words": 0,
+        "article_names": 0,
+        "clue_levels": [
+          1,
+          1,
+          2,
+          1,
+          2,
+          2,
+          1,
+          1
+        ]
+      },
+      "runs": [
+        {
+          "sports_fan": 8,
+          "entertainment_fan": 8,
+          "current_affairs_fan": 8
+        },
+        {
+          "sports_fan": 8,
+          "entertainment_fan": 8,
+          "current_affairs_fan": 8
+        },
+        {
+          "sports_fan": 8,
+          "entertainment_fan": 8,
+          "current_affairs_fan": 8
+        }
+      ],
+      "puzzle": {
+        "puzzle_id": "original-2026-12-25",
+        "news_date": "2026-12-25",
+        "grid": [
+          "###ARTIST",
+          "###U####O",
+          "#B#S#JEST",
+          "#E#T##L#T",
+          "FAIRYTALE",
+          "#T#A##T#N",
+          "#L#L##I#H",
+          "#E#IRAOLA",
+          "#S#A##N#M"
+        ],
+        "words": [
+          {
+            "id": "1A",
+            "direction": "across",
+            "row": 1,
+            "col": 4,
+            "answer": "ARTIST",
+            "clue": "Creator whose early struggles involved thirty thousand pots and treacherous clay",
+            "topic": "entertainment",
+            "source": {
+              "title": "How to Begin by Edmund de Waal review – what does it take to become an artist?",
+              "url": "https://www.theguardian.com/books/2026/dec/25/how-to-begin-by-edmund-de-waal-review-what-does-it-take-to-become-an-artist",
+              "published_date": "2026-12-25"
+            }
+          },
+          {
+            "id": "1D",
+            "direction": "down",
+            "row": 1,
+            "col": 4,
+            "answer": "AUSTRALIA",
+            "clue": "Southern nation enduring severe wet weather and damaging surf on Christmas Day",
+            "topic": "current_affairs",
+            "source": {
+              "title": "‘People should stay well away’: strong winds, dangerous surf and high tides usher in a wet Christmas for south-east Australia",
+              "url": "https://www.theguardian.com/australia-news/2026/dec/25/christmas-day-warnings-issued-to-avoid-dangerous-surf-on-nsw-beaches-amid-windy-wet-weather",
+              "published_date": "2026-12-25"
+            }
+          },
+          {
+            "id": "2D",
+            "direction": "down",
+            "row": 1,
+            "col": 9,
+            "answer": "TOTTENHAM",
+            "clue": "Premier League club told by its boss that winter spending is essential",
+            "topic": "sports",
+            "source": {
+              "title": "De Zerbi says Tottenham must spend in January to keep up with competition",
+              "url": "https://www.theguardian.com/football/2026/dec/25/de-zerbi-says-tottenham-must-spend-in-january-to-keep-up-with-competition",
+              "published_date": "2026-12-25"
+            }
+          },
+          {
+            "id": "3D",
+            "direction": "down",
+            "row": 3,
+            "col": 2,
+            "answer": "BEATLES",
+            "clue": "Famous British band celebrated by a Brazilian carnival group alongside Queen and Bowie",
+            "topic": "current_affairs",
+            "source": {
+              "title": "Queen, Bowie and the Beatles: British invasion sweeps Brazil’s carnival groups",
+              "url": "https://www.theguardian.com/world/2026/dec/25/brazil-carnival-groups-british-invasion-queen-bowie-beatles-blocos",
+              "published_date": "2026-12-25"
+            }
+          },
+          {
+            "id": "4A",
+            "direction": "across",
+            "row": 3,
+            "col": 6,
+            "answer": "JEST",
+            "clue": "David Foster Wallace novel debated as an unlikely book club pick",
+            "topic": "entertainment",
+            "source": {
+              "title": "Give Infinite Jest a go at your book club",
+              "url": "https://www.theguardian.com/books/2026/dec/25/give-infinite-jest-a-go-at-your-book-club",
+              "published_date": "2026-12-25"
+            }
+          },
+          {
+            "id": "5D",
+            "direction": "down",
+            "row": 3,
+            "col": 7,
+            "answer": "ELATION",
+            "clue": "Pulse-racing thrill experienced alongside vomiting during gruelling Great Lakes sailing races",
+            "topic": "sports",
+            "source": {
+              "title": "Vomiting and elation: the dangerous, pulse-racing thrill of Great Lakes sailing",
+              "url": "https://www.theguardian.com/sport/2026/dec/25/dangerous-great-lakes-sailing",
+              "published_date": "2026-12-25"
+            }
+          },
+          {
+            "id": "6A",
+            "direction": "across",
+            "row": 5,
+            "col": 1,
+            "answer": "FAIRYTALE",
+            "clue": "Lowly trainer aims for a magical holiday gift with Kingofthefrontier at Aintree",
+            "topic": "sports",
+            "source": {
+              "title": "Lowly trainer aims for fairytale Christmas gift with Kingofthefrontier at Aintree",
+              "url": "https://www.theguardian.com/sport/2026/dec/25/lowly-trainer-john-dawson-fairytale-christmas-gift-kingofthefrontier-aintree-horse-racing",
+              "published_date": "2026-12-25"
+            }
+          },
+          {
+            "id": "7A",
+            "direction": "across",
+            "row": 8,
+            "col": 4,
+            "answer": "IRAOLA",
+            "clue": "Boss praising a selfless utility player",
+            "topic": "sports",
+            "source": {
+              "title": "‘No doubt’: Iraola insists Szoboszlai still has a place in Liverpool’s midfield",
+              "url": "https://www.theguardian.com/football/2026/dec/25/dominik-szoboszlai-liverpool-andoni-iraola-position-tactics-midfield",
+              "published_date": "2026-12-25"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "news_date": "2026-12-25",
+      "creator": "learned",
+      "puzzle_mix": {
+        "headline_words": 3,
+        "ordinary_article_words": 2,
+        "article_names": 3,
+        "clue_levels": [
+          1,
+          1,
+          3,
+          1,
+          3,
+          1,
+          1,
+          3
+        ]
+      },
+      "runs": [
+        {
+          "sports_fan": 7,
+          "entertainment_fan": 5,
+          "current_affairs_fan": 6
+        },
+        {
+          "sports_fan": 7,
+          "entertainment_fan": 5,
+          "current_affairs_fan": 6
+        },
+        {
+          "sports_fan": 6,
+          "entertainment_fan": 6,
+          "current_affairs_fan": 6
+        }
+      ],
+      "puzzle": {
+        "puzzle_id": "learned-2026-12-25",
+        "news_date": "2026-12-25",
+        "grid": [
+          "#A#######",
+          "#N##DISCS",
+          "#T#####H#",
+          "#I#OPENAI",
+          "#P#X#D#R#",
+          "#A#FAMILY",
+          "#T#O#U#T#",
+          "#HURON#O#",
+          "#Y#D#D#N#"
+        ],
+        "words": [
+          {
+            "id": "1D",
+            "direction": "down",
+            "row": 1,
+            "col": 2,
+            "answer": "ANTIPATHY",
+            "clue": "Widespread public discomfort regarding smart tech reveals deep-seated hostility",
+            "topic": "current_affairs",
+            "source": {
+              "title": "Most Britons uncomfortable over use of smart glasses, poll finds",
+              "url": "https://www.theguardian.com/world/2026/dec/25/most-britons-uncomfortable-over-use-of-smart-glasses-poll-finds",
+              "published_date": "2026-12-25"
+            }
+          },
+          {
+            "id": "2A",
+            "direction": "across",
+            "row": 2,
+            "col": 5,
+            "answer": "DISCS",
+            "clue": "Audio recordings chosen by castaways, soon to be hosted by Clare Balding",
+            "topic": "entertainment",
+            "source": {
+              "title": "Clare Balding will give a new lease of life to Desert Island Discs",
+              "url": "https://www.theguardian.com/tv-and-radio/2026/dec/25/clare-balding-will-give-a-new-lease-of-life-to-desert-island-discs",
+              "published_date": "2026-12-25"
+            }
+          },
+          {
+            "id": "3D",
+            "direction": "down",
+            "row": 2,
+            "col": 8,
+            "answer": "CHARLTON",
+            "clue": "Historic Addicks side affected by the great 1937 festive gloom",
+            "topic": "sports",
+            "source": {
+              "title": "How Sam Bartram was lost in the Christmas Day fog at Stamford Bridge",
+              "url": "https://www.theguardian.com/football/2026/dec/25/sam-bartram-christmas-day-football-fog-charlton-chelsea",
+              "published_date": "2026-12-25"
+            }
+          },
+          {
+            "id": "4A",
+            "direction": "across",
+            "row": 4,
+            "col": 4,
+            "answer": "OPENAI",
+            "clue": "Tech creator of a test model that produced poetry before being shut down",
+            "topic": "current_affairs",
+            "source": {
+              "title": "OpenAI’s rogue model must do better, just like me",
+              "url": "https://www.theguardian.com/technology/2026/dec/25/openais-rogue-model-must-do-better-just-like-me",
+              "published_date": "2026-12-25"
+            }
+          },
+          {
+            "id": "4D",
+            "direction": "down",
+            "row": 4,
+            "col": 4,
+            "answer": "OXFORD",
+            "clue": "League One football club managed impressively by Aaron Ramsey",
+            "topic": "sports",
+            "source": {
+              "title": "Aaron Ramsey is Bristol City’s top target after impressive start to managerial career",
+              "url": "https://www.theguardian.com/football/2026/dec/25/aaron-ramsey-bristol-city-top-target-manager-oxford",
+              "published_date": "2026-12-25"
+            }
+          },
+          {
+            "id": "5D",
+            "direction": "down",
+            "row": 4,
+            "col": 6,
+            "answer": "EDMUND",
+            "clue": "Potter and author who reviewed the art of beginning in a new book",
+            "topic": "entertainment",
+            "source": {
+              "title": "How to Begin by Edmund de Waal review – what does it take to become an artist?",
+              "url": "https://www.theguardian.com/books/2026/dec/25/how-to-begin-by-edmund-de-waal-review-what-does-it-take-to-become-an-artist",
+              "published_date": "2026-12-25"
+            }
+          },
+          {
+            "id": "6A",
+            "direction": "across",
+            "row": 6,
+            "col": 4,
+            "answer": "FAMILY",
+            "clue": "Dominik's annual gaming review reflects on loved ones and older titles",
+            "topic": "entertainment",
+            "source": {
+              "title": "Teetering on the edge of an abyss? It’s Dominik Diamond’s gaming review of 2026",
+              "url": "https://www.theguardian.com/games/2026/dec/25/dominik-diamond-gaming-review-of-2026",
+              "published_date": "2026-12-25"
+            }
+          },
+          {
+            "id": "7A",
+            "direction": "across",
+            "row": 8,
+            "col": 2,
+            "answer": "HURON",
+            "clue": "Great body of water where rough sailing and rough conditions tested crews",
+            "topic": "sports",
+            "source": {
+              "title": "Vomiting and elation: the dangerous, pulse-racing thrill of Great Lakes sailing",
+              "url": "https://www.theguardian.com/sport/2026/dec/25/dangerous-great-lakes-sailing",
+              "published_date": "2026-12-25"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
