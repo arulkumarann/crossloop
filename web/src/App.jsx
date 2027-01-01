@@ -4,19 +4,18 @@ import Generate from "./Generate.jsx";
 import { Infinity, Wordmark } from "./Logo.jsx";
 import Replay from "./Replay.jsx";
 import { Comparison, Rounds } from "./Results.jsx";
-import { layout, niceDate } from "./puzzle.js";
+import { niceDate } from "./puzzle.js";
 
-function HeroBoard({ puzzle }) {
-  const cells = layout(puzzle);
-  const order = Object.keys(cells);
+// Decorative only, so the front page never gives away a real puzzle.
+const HERO = ["T#####W##", "R#####I##", "ALBUM#C##", "I#U#E#K#M", "L#D#D#E#E", "E#G#ACTOR", "R#E#L###G", "##T#####E", "###SINGER"].join("");
+
+function HeroBoard() {
+  let n = 0;
   return (
     <div className="heroboard" aria-hidden="true">
       <div className="slab">
-        {Array.from({ length: 81 }, (_, i) => {
-          const key = `${Math.floor(i / 9)},${i % 9}`;
-          const n = order.indexOf(key);
-          return <span key={key} className={n < 0 ? "well" : `block b${(i * 7) % 4}`} style={{ "--n": n }}>{n < 0 ? "" : <b>{cells[key].answer}</b>}</span>;
-        })}
+        {[...HERO].map((letter, i) => (letter === "#" ? <span key={i} className="well" />
+          : <span key={i} className={`block b${(i * 7) % 4}`} style={{ "--n": n++ }}><b>{letter}</b></span>))}
       </div>
     </div>
   );
@@ -72,7 +71,7 @@ export default function App() {
               <a className="btn big pale" href="#watch">Watch the agents</a>
             </div>
           </div>
-          <HeroBoard puzzle={data.puzzles[0]} />
+          <HeroBoard />
         </section>
 
         <section id="play" className="green">

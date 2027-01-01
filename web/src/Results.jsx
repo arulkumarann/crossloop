@@ -8,7 +8,7 @@ export function Rounds({ log }) {
   return (
     <div className="rounds">
       <div className="chart" role="group" aria-label="Words solved in each round">
-        <div className="band" aria-hidden="true"><span>Target: 5 or 6</span></div>
+        <div className="band" aria-hidden="true" />
         {log.map((e, i) => (
           <button key={e.round} className={`round ${i === open ? "on" : ""}`} aria-pressed={i === open} onClick={() => setOpen(i)}>
             <span className="bars">
@@ -23,6 +23,7 @@ export function Rounds({ log }) {
       </div>
       <ul className="key">
         {Object.values(PERSONAS).map((p) => <li key={p.name}><i className={p.tone} />{p.name}</li>)}
+        <li><i className="goal" />Target: 5 or 6 words</li>
       </ul>
       <div className="lesson" aria-live="polite">
         <div>
@@ -32,7 +33,7 @@ export function Rounds({ log }) {
         </div>
         <div>
           <h4>What it changed</h4>
-          <ul>{entry.belief_changes.slice(0, 4).map((c) => <li key={c}>{c}</li>)}</ul>
+          <ul>{entry.belief_changes.slice(0, 4).map((c) => <li key={c}>{c.replaceAll(" -> ", " to ")}</li>)}</ul>
         </div>
       </div>
     </div>

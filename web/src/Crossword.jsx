@@ -15,6 +15,7 @@ export default function Crossword({ puzzle }) {
   const [checked, setChecked] = useState(false);
   const [revealed, setRevealed] = useState([]);
   const inputs = useRef({});
+  const moving = useRef(false); // true while we move the focus ourselves, so the chosen word is kept
 
   useEffect(() => {
     try { localStorage.setItem(store, JSON.stringify(letters)); } catch { /* private mode: play without saving */ }
@@ -29,7 +30,9 @@ export default function Crossword({ puzzle }) {
 
   const go = (key, id) => {
     setActive({ word: id, key });
+    moving.current = true;
     inputs.current[key]?.focus();
+    moving.current = false;
   };
   const pick = (w) => go(cellsOf(w).find((k) => !letters[k]) || cellsOf(w)[0], w.id);
 
@@ -113,7 +116,7 @@ export default function Crossword({ puzzle }) {
                   value={letter} inputMode="text" autoComplete="off" autoCapitalize="characters" spellCheck="false"
                   aria-label={`Row ${Math.floor(i / 9) + 1}, column ${(i % 9) + 1}, part of ${ids.join(" and ")}`}
                   onMouseDown={(e) => { e.preventDefault(); tap(key); }}
-                  onFocus={() => { if (key !== active.key) setActive({ word: ids.includes(active.word) ? active.word : ids[0], key }); }}
+                  onFocus={() => { if (!moving.current && key !== active.key) setActive({ word: ids.includes(active.word) ? active.word : ids[0], key }); }}
                   onChange={(e) => type(key, e.target.value)} onKeyDown={(e) => press(e, key)}
                 />
               </label>
