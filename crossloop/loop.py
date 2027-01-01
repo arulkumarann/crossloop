@@ -1,0 +1,168 @@
+"""Runs rounds end to end: create, play, learn, log."""
+import json
+import sys
+from concurrent.futures import ThreadPoolExecutor
+
+from check_puzzle import check
+
+from . import creator, llm, player
+from .config import LEARNING_DAYS, PERSONAS, RUNS, TARGET
+from .news import load_day
+from .policy import Policy, beliefs, forecast, level_effect
+
+NAMES = {"sports_fan": "Sports fan", "entertainment_fan": "Entertainment fan",
+         "current_affairs_fan": "Current affairs fan"}
+
+
+def save(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = data if isinstance(data, str) else json.dumps(data, indent=2, ensure_ascii=False)
+    path.write_text(text + "\n", encoding="utf-8", newline="\n")
+
+
+def scores(plays: list) -> dict:
+    return {p["persona"]: p["words_solved"] for p in plays}
+
+
+def on_target(result: dict) -> int:
+    return sum(TARGET[0] <= n <= TARGET[1] for n in result.values())
+
+
+def make_and_play(date: str, policy: Policy, puzzle_id: str, salt: str):
+    articles = load_day(date)
+    puzzle, plan = creator.create(articles, policy, puzzle_id, date, salt)
+    puzzle["plays"] = player.play_all(puzzle, articles, salt)
+    problems = check(puzzle)
+    if problems:
+        raise RuntimeError(f"{puzzle_id} fails check_puzzle.py: {problems}")
+    return puzzle, plan
+
+
+def mix(words: list) -> dict:
+    return {"headline_words": sum(w["depth"] == "headline" for w in words),
+            "article_only_words": sum(w["depth"] == "body" for w in words),
+            "clue_levels": [w["level"] for w in words]}
+
+
+def changes(before: Policy, after: Policy, top: int = 5) -> list:
+    """The biggest shifts in what the creator believes, in plain words."""
+    old, new = beliefs(before.weights), beliefs(after.weights)
+    moved = sorted(new, key=lambda k: -abs(new[k] - old[k]))[:top]
+    lines = []
+    for key in moved:
+        who, topic, depth = key.split(" / ")
+        kind = "in the headline" if depth == "headline" else "only in the article"
+        lines.append(f"{NAMES[who]}, {topic.replace('_', ' ')} word {kind}: "
+                     f"{old[key]:.0%} -> {new[key]:.0%} chance of solving")
+    a, b = level_effect(before.weights), level_effect(after.weights)
+    lines.append(f"Tricky clues instead of direct ones change the chance from {b[0]:.0%} to {b[2]:.0%} "
+                 f"(before: {a[0]:.0%} to {a[2]:.0%})")
+    return lines
+
+
+def write_log(folder, entries: list):
+    save(folder / "improvement_log.json", entries)
+    out = ["# Improvement log", "", "Written by the code after each round. Target: every persona solves 5 or 6 of 8 words.",
+           "", "| Round | News day | Sports | Entertainment | Current affairs | On target |", "|---|---|---|---|---|---|"]
+    for e in entries:
+        s = e["words_solved"]
+        out.append(f"| {e['round']} | {e['news_date']} | {s['sports_fan']} | {s['entertainment_fan']} | "
+                   f"{s['current_affairs_fan']} | {e['personas_on_target']}/3 |")
+    for e in entries:
+        m = e["puzzle_mix"]
+        out += ["", f"## Round {e['round']}: {e['news_date']}", "",
+                f"**Puzzle:** {m['headline_words']} headline words, {m['article_only_words']} article-only words, "
+                f"clue levels {m['clue_levels']}", "",
+                "**Solved:** " + ", ".join(f"{NAMES[p]} {n}/8 (creator expected {e['creator_expected'][p]})"
+                                           for p, n in e["words_solved"].items()), "",
+                f"**What went wrong or right, in the creator's words:** {e['diagnosis']}", "",
+                "**What the creator changed about word choice and difficulty:**", ""]
+        out += [f"- {c}" for c in e["belief_changes"]]
+        out += ["", "**Clue rules for the next puzzle:**", ""] + [f"- {r}" for r in e["rules_after"]]
+    save(folder / "improvement_log.md", "\n".join(out))
+
+
+def learn(days=None, folder=RUNS / "learning", salt="learn"):
+    """All rounds in one go. Each round starts from the policy the previous round produced."""
+    policy, entries = Policy(), []
+    save(folder / "policy_round_0.json", policy.dump())
+    for n, date in enumerate(days or LEARNING_DAYS, 1):
+        puzzle, plan = make_and_play(date, policy, f"round-{n}", salt)
+        result = scores(puzzle["plays"])
+        after, diagnosis = creator.learn(policy, puzzle, plan, puzzle["plays"], salt)
+        entries.append({
+            "round": n, "news_date": date, "words_solved": result, "personas_on_target": on_target(result),
+            "puzzle_mix": mix(plan["words"]), "creator_expected": plan["forecast"], "diagnosis": diagnosis,
+            "belief_changes": changes(policy, after), "rules_before": policy.rules, "rules_after": after.rules})
+        save(folder / f"puzzle_round_{n}.json", puzzle)
+        save(folder / f"policy_round_{n}.json", after.dump())
+        write_log(folder, entries)
+        print(f"Round {n} {date}: {result}  expected {plan['forecast']}", flush=True)
+        policy = after
+    return policy
+
+
+def final_policy() -> Policy:
+    path = RUNS / "learning" / f"policy_round_{len(LEARNING_DAYS)}.json"
+    if not path.exists():
+        raise SystemExit("Run `python -m crossloop learn` first.")
+    return Policy.parse(path.read_text(encoding="utf-8"))
+
+
+def compare(days: list, plays: int = 3, folder=RUNS / "comparison"):
+    """Original creator against learned creator on days neither has seen, each puzzle played several times."""
+    creators = {"original": Policy(), "learned": final_policy()}
+    if set(days) & set(LEARNING_DAYS):
+        raise SystemExit("Comparison days must not be learning days.")
+
+    def one(job):
+        date, name = job
+        articles = load_day(date)
+        puzzle, plan = creator.create(articles, creators[name], f"{name}-{date}", date, f"compare/{name}")
+        runs = [scores(player.play_all(puzzle, articles, f"compare/{name}/{i}")) for i in range(plays)]
+        return {"news_date": date, "creator": name, "puzzle_mix": mix(plan["words"]), "runs": runs, "puzzle": puzzle}
+    with ThreadPoolExecutor(4) as pool:
+        rows = list(pool.map(one, [(d, c) for d in days for c in creators]))
+    summary = {}
+    for name in creators:
+        mine = [n for r in rows if r["creator"] == name for run in r["runs"] for n in run.values()]
+        puzzles = [run for r in rows if r["creator"] == name for run in r["runs"]]
+        summary[name] = {
+            "persona_plays": len(mine), "on_target": round(sum(TARGET[0] <= n <= TARGET[1] for n in mine) / len(mine), 3),
+            "all_three_on_target": round(sum(on_target(run) == 3 for run in puzzles) / len(puzzles), 3),
+            "average_distance_from_target": round(
+                sum(max(TARGET[0] - n, 0, n - TARGET[1]) for n in mine) / len(mine), 3),
+            "average_solved": {p: round(sum(run[p] for run in puzzles) / len(puzzles), 2) for p in PERSONAS}}
+    save(folder / "comparison.json", {"days": days, "plays_per_puzzle": plays, "summary": summary, "results": rows})
+    print(json.dumps(summary, indent=2))
+    return summary
+
+
+def final(days: list, folder=RUNS / "final"):
+    """The puzzles to send. One attempt per day: no re-rolling until the scores look good."""
+    policy = final_policy()
+    used = set(LEARNING_DAYS)
+    if len(days) != 3 or used & set(days):
+        raise SystemExit("Give exactly 3 days that were not used for learning.")
+    for n, date in enumerate(sorted(days), 1):
+        puzzle, _ = make_and_play(date, policy, f"final-{n}", "final")
+        save(folder / f"final-{n}.json", puzzle)
+        print(f"final-{n} {date}: {scores(puzzle['plays'])}", flush=True)
+
+
+def main(argv=None):
+    args = sys.argv[1:] if argv is None else argv
+    command, rest = (args[0], args[1:]) if args else ("help", [])
+    try:
+        if command == "learn":
+            learn()
+        elif command == "compare" and rest:
+            compare(rest)
+        elif command == "final" and rest:
+            final(rest)
+        else:
+            raise SystemExit("Usage:\n  python -m crossloop learn\n  python -m crossloop compare DATE [DATE ...]\n"
+                             "  python -m crossloop final DATE DATE DATE")
+    except llm.QuotaExhausted as e:
+        raise SystemExit(str(e))
+    print("Gemini calls:", llm.calls)
