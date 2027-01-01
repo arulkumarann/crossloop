@@ -7,8 +7,8 @@
 }
 * { box-sizing: border-box; min-width: 0; margin: 0; }
 html { background: var(--bg); }
-body { min-height: 100dvh; color: var(--paper); font: 16px/1.5 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; background: radial-gradient(90vw 60vh at 50% 112%, rgba(150, 26, 18, .34), transparent 70%) fixed, var(--bg); }
-#root { min-height: 100dvh; display: flex; flex-direction: column; }
+body { min-height: 100dvh; color: var(--paper); font: 16px/1.5 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; background: var(--bg); }
+#root { min-height: 100dvh; display: flex; flex-direction: column; background: radial-gradient(90vw 60vh at 50% calc(100% + 7vh), rgba(150, 26, 18, .34), transparent 70%); }
 main { flex: 1; width: 100%; }
 button, select, input { font: inherit; color: inherit; }
 button { background: none; border: 0; cursor: pointer; padding: 0; }

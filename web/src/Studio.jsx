@@ -317,8 +317,8 @@ export default function Studio({ puzzles, chosen, recordings, live, liveOn, onPi
         <NewRun live={live} onLive={onLive} />
       </div>
       <nav className="runs" aria-label="Runs">
-        {live.run && <button aria-pressed={liveOn} onClick={() => onPick("live")}><i className="beat" />Live<small>{niceDate(live.run.date)}</small></button>}
-        {puzzles.map((p) => <button key={p.puzzle_id} aria-pressed={!liveOn && p === puzzle} onClick={() => onPick(p.puzzle_id)}>{label(p.puzzle_id)}<small>{niceDate(p.news_date)}</small></button>)}
+        {live.run && <button aria-pressed={liveOn || puzzle.news_date === live.run.date} onClick={() => onPick("live")}><i className="beat" />Live<small>{niceDate(live.run.date)}</small></button>}
+        {puzzles.filter((p) => p.news_date !== live.run?.date).map((p) => <button key={p.puzzle_id} aria-pressed={!liveOn && p === puzzle} onClick={() => onPick(p.puzzle_id)}>{label(p.puzzle_id)}<small>{niceDate(p.news_date)}</small></button>)}
       </nav>
       {liveOn && live.run.lost && <p className="banner" role="status">Lost touch with the server. Checking whether this run was finished.</p>}
       {liveOn && live.run.status === "queued" && <p className="banner" role="status">Waiting for {live.run.ahead} other {live.run.ahead === 1 ? "run" : "runs"} to finish.</p>}
