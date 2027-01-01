@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-1",
+  "news_date": "2026-12-17",
+  "grid": [
+    "#V##WILDE",
+    "#E####E##",
+    "#T####A##",
+    "HOUSING##",
+    "U##E##U##",
+    "M##ACRES#",
+    "O##S#####",
+    "U##O#####",
+    "R##NEEDLE"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "VETO",
+      "clue": "Presidential rejection overridden by US politicians on a transparency act",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Morning Mail: One Nation candidate’s $400k splurge; stockpiling dilemma; Trump veto overridden",
+        "url": "https://www.theguardian.com/australia-news/2026/dec/18/morning-mail-thursday-ntwnfb",
+        "published_date": "2026-12-17"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 1,
+      "col": 5,
+      "answer": "WILDE",
+      "clue": "Director celebrating seven Golden Globe nominations for her film The Invite",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Four people in a room was not an easy sell’: Olivia Wilde on The Invite, the Guardian’s No 2 film of 2026",
+        "url": "https://www.theguardian.com/film/2026/dec/17/four-people-in-a-room-was-not-an-easy-sell-olivia-wilde-on-the-invite-the-guardians-no-2-film-of-2026",
+        "published_date": "2026-12-17"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "LEAGUE",
+      "clue": "Brad Friedel committed to a lower-tier English football club",
+      "topic": "sports",
+      "source": {
+        "title": "‘Football was the one that I was willing to take all the risks for’: Brad Friedel on his long path to Shrewsbury",
+        "url": "https://www.theguardian.com/football/2026/dec/17/brad-friedel-shrewsbury-career-interview",
+        "published_date": "2026-12-17"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "HOUSING",
+      "clue": "Plan promises billions for green council properties and energy efficiency",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Burnham to offer free travel for teenagers and bring England’s buses under public control",
+        "url": "https://www.theguardian.com/politics/2026/dec/17/price-cap-long-distance-train-fares-burnham-10-year-plan",
+        "published_date": "2026-12-17"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 4,
+      "col": 1,
+      "answer": "HUMOUR",
+      "clue": "Director notes a subtle playfulness in the eyes of the new 007",
+      "topic": "entertainment",
+      "source": {
+        "title": "Robert Pattinson will be a ‘rock star James Bond’, says director Denis Villeneuve",
+        "url": "https://www.theguardian.com/film/2026/dec/17/robert-pattinson-rock-star-james-bond-director-denis-villeneuve",
+        "published_date": "2026-12-17"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 4,
+      "answer": "SEASON",
+      "clue": "German club insists their winger will remain through the winter period",
+      "topic": "sports",
+      "source": {
+        "title": "RB Leipzig ready to block January move by Arsenal for Antonio Nusa",
+        "url": "https://www.theguardian.com/football/2026/dec/17/rb-leipzig-ready-block-january-move-arsenal-antonio-nusa",
+        "published_date": "2026-12-17"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 4,
+      "answer": "ACRES",
+      "clue": "Thousands of protected Lake Tahoe land units secured in a landmark deal",
+      "topic": "current_affairs",
+      "source": {
+        "title": "US Forest Service buys vast Lake Tahoe plot in ‘landmark’ conservation deal",
+        "url": "https://www.theguardian.com/us-news/2026/dec/17/us-forest-service-lake-tahoe-conservation-deal",
+        "published_date": "2026-12-17"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 4,
+      "answer": "NEEDLE",
+      "clue": "Tiny metallic object hidden inside a simulated haystack of millions of strands",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘It’s a little bit scary’: AI clones are flooding the gaming market – and developers can’t keep up",
+        "url": "https://www.theguardian.com/games/2026/dec/18/ai-coding-video-game-clones-flooding-gaming-market-roblox-steam",
+        "published_date": "2026-12-17"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "2A",
+          "guess": "WILDE"
+        },
+        {
+          "word": "1D",
+          "guess": "VETO"
+        },
+        {
+          "word": "7A",
+          "guess": "NEEDLE"
+        },
+        {
+          "word": "6A",
+          "guess": "ACRES"
+        },
+        {
+          "word": "4D",
+          "guess": "VILLEN"
+        },
+        {
+          "word": "3D",
+          "guess": "LEAGUE"
+        },
+        {
+          "word": "4A",
+          "guess": "HOUSING"
+        },
+        {
+          "word": "5D",
+          "guess": "STAYIN"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "2A",
+          "guess": "WILDE"
+        },
+        {
+          "word": "7A",
+          "guess": "NEEDLE"
+        },
+        {
+          "word": "1D",
+          "guess": "VETO"
+        },
+        {
+          "word": "6A",
+          "guess": "ACRES"
+        },
+        {
+          "word": "4D",
+          "guess": "VILLEN"
+        },
+        {
+          "word": "3D",
+          "guess": "LEAGUE"
+        },
+        {
+          "word": "4A",
+          "guess": "HOUSING"
+        },
+        {
+          "word": "5D",
+          "guess": "STAYIN"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "VETO"
+        },
+        {
+          "word": "2A",
+          "guess": "WILDE"
+        },
+        {
+          "word": "6A",
+          "guess": "ACRES"
+        },
+        {
+          "word": "7A",
+          "guess": "NEEDLE"
+        },
+        {
+          "word": "4A",
+          "guess": "HOUSING"
+        },
+        {
+          "word": "5D",
+          "guess": "SEASON"
+        },
+        {
+          "word": "3D",
+          "guess": "LEAGUE"
+        },
+        {
+          "word": "4D",
+          "guess": "HINTED"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    }
+  ]
+}

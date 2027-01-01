@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-2",
+  "news_date": "2026-12-18",
+  "grid": [
+    "##C#SOUTH",
+    "##A#P#K##",
+    "##M#A#R#S",
+    "##PODCAST",
+    "##A#E#I#A",
+    "#GIBSON#G",
+    "##G###E#E",
+    "LONDON##S",
+    "#########"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "CAMPAIGN",
+      "clue": "Model legislation rollout forms part of a concerted effort to contest corporate power",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Lina Khan on the ‘cowardice and complicity’ of corporate America",
+        "url": "https://www.theguardian.com/us-news/2026/dec/18/lina-khan-blue-wave-consumer-protections",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 1,
+      "col": 5,
+      "answer": "SOUTH",
+      "clue": "Proteas batting side acknowledges being well and truly outplayed by England in Test",
+      "topic": "sports",
+      "source": {
+        "title": "South Africa admit they were ‘well and truly outplayed’ by Baker and England",
+        "url": "https://www.theguardian.com/sport/2026/dec/18/cricket-first-test-day-two-south-africa-admit-they-were-well-and-truly-outplayed-by-baker-and-england",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "SPADES",
+      "clue": "Excavating tools or card suits demanded by Reeves for Leeds transport?",
+      "topic": "current_affairs",
+      "source": {
+        "title": "‘Get on with’ delivering £5bn Leeds tram, Rachel Reeves tells ministers",
+        "url": "https://www.theguardian.com/uk-news/2026/dec/18/leeds-tram-delivery-rachel-reeves",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "UKRAINE",
+      "clue": "Drones launched from this nation target the strategic rail crossing linking Crimea to Russia",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Ukraine attacks Kerch rail bridge linking annexed Crimea to Russia",
+        "url": "https://www.theguardian.com/world/2026/dec/18/ukraine-fresh-drone-strike-kerch-bridge-annexed-crimea-russia",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "STAGES",
+      "clue": "USMNT negotiations for hiring their next head coach are nearing their conclusion",
+      "topic": "sports",
+      "source": {
+        "title": "USMNT in final stages of hiring Roberto Martínez as next coach",
+        "url": "https://www.theguardian.com/football/2026/dec/18/usmnt-roberto-martinez-coach-hiring",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 3,
+      "answer": "PODCAST",
+      "clue": "Audio broadcast source tied to a law professor's scrutinized YouTube channel",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Hundreds of files related to Joanna Howe are being investigated by Adelaide University, court told",
+        "url": "https://www.theguardian.com/australia-news/2026/dec/18/joanna-howe-adelaide-university-abortion-legal-action-fair-work-academic-freedom-ntwnfb",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 2,
+      "answer": "GIBSON",
+      "clue": "Actor starring as a younger, rougher 007 in a sequel currently in development",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘We found an amazing Bond’: a sequel to 007 First Light is in development",
+        "url": "https://www.theguardian.com/games/2026/dec/18/we-found-an-amazing-bond-a-sequel-to-007-first-light-is-in-development",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "LONDON",
+      "clue": "British capital where a rare Copernicus first edition surfaced after thirty years missing",
+      "topic": "entertainment",
+      "source": {
+        "title": "First-edition copy of Copernicus’s landmark 1543 book found 30 years after being stolen",
+        "url": "https://www.theguardian.com/books/2026/dec/18/copernicus-first-edition-book-found",
+        "published_date": "2026-12-18"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "UKRAINE"
+        },
+        {
+          "word": "2A",
+          "guess": "SOUTH"
+        },
+        {
+          "word": "4D",
+          "guess": "FINALS"
+        },
+        {
+          "word": "2D",
+          "guess": "SPADES"
+        },
+        {
+          "word": "1D",
+          "guess": "STATUTES"
+        },
+        {
+          "word": "7A",
+          "guess": "LONDON"
+        },
+        {
+          "word": "5A",
+          "guess": "PODCAST"
+        },
+        {
+          "word": "6A",
+          "guess": "HUDSON"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "7A",
+          "guess": "LONDON"
+        },
+        {
+          "word": "3D",
+          "guess": "UKRAINE"
+        },
+        {
+          "word": "6A",
+          "guess": "GIBSON"
+        },
+        {
+          "word": "2A",
+          "guess": "SOUTH"
+        },
+        {
+          "word": "4D",
+          "guess": "FINALS"
+        },
+        {
+          "word": "2D",
+          "guess": "SPADES"
+        },
+        {
+          "word": "5A",
+          "guess": "PODCAST"
+        },
+        {
+          "word": "1D",
+          "guess": "ADOPTION"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "2A",
+          "guess": "BAKER"
+        },
+        {
+          "word": "3D",
+          "guess": "UKRAINE"
+        },
+        {
+          "word": "4D",
+          "guess": "HIRING"
+        },
+        {
+          "word": "7A",
+          "guess": "LONDON"
+        },
+        {
+          "word": "5A",
+          "guess": "PODCAST"
+        },
+        {
+          "word": "2D",
+          "guess": "SPADES"
+        },
+        {
+          "word": "1D",
+          "guess": "ADOPTION"
+        },
+        {
+          "word": "6A",
+          "guess": "HUDSON"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    }
+  ]
+}

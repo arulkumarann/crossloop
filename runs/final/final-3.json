@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-3",
+  "news_date": "2026-12-31",
+  "grid": [
+    "#CRISIS#B",
+    "####C###O",
+    "PROFESSOR",
+    "####P#H#D",
+    "#MORTGAGE",
+    "####I#M#R",
+    "#TEACHER#",
+    "####A####",
+    "#ENGLAND#"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "CRISIS",
+      "clue": "High cost dilemma targeted by Burnham for 2027 plans",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Tackling cost of living crisis at heart of plans for 2027, says Burnham",
+        "url": "https://www.theguardian.com/politics/2026/dec/31/cost-of-living-plans-2027-andy-burnham-new-year-message",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "SCEPTICAL",
+      "clue": "Darts trailblazer Greaves had doubts about reaching the same level",
+      "topic": "sports",
+      "source": {
+        "title": "‘I don’t feel any different’: Beau Greaves on becoming a female darts trailblazer",
+        "url": "https://www.theguardian.com/sport/2026/dec/31/beau-greaves-on-becoming-female-darts-trailblazer",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "BORDER",
+      "clue": "Crossing line fled by tens of thousands of minority Arabs",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Tens of thousands of minority Arabs flee Niger ahead of mass expulsion order",
+        "url": "https://www.theguardian.com/world/2026/dec/31/minority-arabs-flee-niger-ahead-of-expulsion-order",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "PROFESSOR",
+      "clue": "Academic freed from ICE custody after months away from students",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Beloved nurse and professor released after spending three months in ICE custody",
+        "url": "https://www.theguardian.com/us-news/2026/dec/31/ann-lawani-nurse-released-immigration-detention",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "SHAME",
+      "clue": "Booker-longlisted debut title portraying a woman's inner life",
+      "topic": "entertainment",
+      "source": {
+        "title": "The Shame by Makenna Goodman review – a profound portrait of a woman’s inner life",
+        "url": "https://www.theguardian.com/books/2026/dec/31/the-shame-by-makenna-goodman-review-a-profound-portrait-of-a-womans-inner-life",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "MORTGAGE",
+      "clue": "Property loan payment trapping sellers in a stagnant housing market",
+      "topic": "current_affairs",
+      "source": {
+        "title": "‘There are just no buyers out there’: the homeowners trapped by the stagnant UK housing market",
+        "url": "https://www.theguardian.com/business/2026/dec/31/buyers-uk-housing-market-interest-rates",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 2,
+      "answer": "TEACHER",
+      "clue": "Junior school educator who inspired Ahangarani before losing her job",
+      "topic": "entertainment",
+      "source": {
+        "title": "Rehearsals for a Revolution review – powerfully personal picture of Iranian history",
+        "url": "https://www.theguardian.com/film/2026/dec/31/rehearsals-for-a-revolution-review-pegah-ahangarani-iran",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "ENGLAND",
+      "clue": "Visiting Test cricket side left looking for answers after defeat",
+      "topic": "sports",
+      "source": {
+        "title": "South Africa learn lessons and leave England looking for answers before decider",
+        "url": "https://www.theguardian.com/sport/2026/dec/31/south-africa-learn-lessons-and-leave-england-looking-for-answers-before-decider",
+        "published_date": "2026-12-31"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "4A",
+          "guess": "PROFESSOR"
+        },
+        {
+          "word": "5D",
+          "guess": "SHAME"
+        },
+        {
+          "word": "8A",
+          "guess": "ENGLAND"
+        },
+        {
+          "word": "1A",
+          "guess": "LIVING"
+        },
+        {
+          "word": "6A",
+          "guess": "MORTGAGE"
+        },
+        {
+          "word": "7A",
+          "guess": "TEACHER"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "LIVING"
+        },
+        {
+          "word": "5D",
+          "guess": "SHAME"
+        },
+        {
+          "word": "2D",
+          "guess": "DIFFERENT"
+        },
+        {
+          "word": "6A",
+          "guess": "MORTGAGE"
+        },
+        {
+          "word": "4A",
+          "guess": "PROFESSOR"
+        },
+        {
+          "word": "8A",
+          "guess": "AFRICAN"
+        },
+        {
+          "word": "3D",
+          "guess": "BORDER"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "LIVING"
+        },
+        {
+          "word": "5D",
+          "guess": "SHAME"
+        },
+        {
+          "word": "6A",
+          "guess": "MORTGAGE"
+        },
+        {
+          "word": "8A",
+          "guess": "ENGLAND"
+        },
+        {
+          "word": "4A",
+          "guess": "PROFESSOR"
+        },
+        {
+          "word": "7A",
+          "guess": "TEACHER"
+        },
+        {
+          "word": "3D",
+          "guess": "BORDER"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

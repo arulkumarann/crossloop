@@ -17,7 +17,7 @@ Then, with the trained creator:
 
 ```
 python -m crossloop compare 2026-12-21 2026-12-22 2026-12-23 2026-12-24 2026-12-25
-python -m crossloop final 2026-12-31 2027-01-01 2027-01-02
+python -m crossloop final 2026-12-17 2026-12-18 2026-12-31
 python check_puzzle.py runs/final/final-1.json runs/final/final-2.json runs/final/final-3.json
 ```
 
@@ -54,6 +54,9 @@ news ─> creator ─> puzzle ─> player (3 fans) ─> learn ─┐
 
 ## Results
 
+On five days neither creator had seen, 38% of the trained creator's plays landed on 5 or 6 words, against 9% for the untrained one. The average miss fell from 1.47 words to 0.87. The [one-page write-up](docs/one_page.md) covers the choices, limits and lessons.
+
+- [Final puzzles](runs/final), made in one attempt each
 - [Improvement log](runs/learning/improvement_log.md), written by the code
 - [Comparison with the untrained creator](runs/comparison/comparison.json) on five days neither had seen
 - [First attempt](runs/first_attempt/improvement_log.md), kept because it did not improve. It always picked what looked best and never tested its beliefs. Fixing that led to the version here.
