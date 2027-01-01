@@ -18,8 +18,9 @@ def days(count):
     return [d for d in options if d not in server.LEARNING_DAYS][:count]
 
 
-def quick(day, progress):
-    progress("news")
+def quick(day, emit):
+    emit("stage", stage="news")
+    emit("news", date=day, articles=[])
     return {"puzzle_id": f"live-{day}", "news_date": day}
 
 
@@ -61,6 +62,39 @@ def test_makes_saves_and_reuses_a_puzzle(client):
     assert {"date": day, "ready": True} in info["days"]
 
 
+def test_agent_events_can_be_followed_live_and_are_kept(client):
+    gate = threading.Event()
+
+    def slow(day, emit):
+        puzzle = quick(day, emit)
+        gate.wait(5)
+        emit("stage", stage="learn")
+        return puzzle
+    c, day = client(slow), days(1)[0]
+    job = ask(c, day).json()
+    for _ in range(200):
+        early = c.get(f"/api/jobs/{job['id']}").json()
+        if len(early["events"]) == 2:
+            break
+        time.sleep(0.02)
+    assert early["status"] == "running" and [e["kind"] for e in early["events"]] == ["stage", "news"]
+    gate.set()
+    finish(c, job)
+    rest = c.get(f"/api/jobs/{job['id']}?after=2").json()
+    assert rest["events"] == [{"kind": "stage", "stage": "learn"}]
+    assert ask(c, day).json()["events"] == early["events"] + rest["events"]
+
+
+def test_a_live_run_shows_a_lesson_but_never_keeps_it(monkeypatch):
+    policy, seen = server.loop.Policy(), []
+    monkeypatch.setattr(server.loop, "final_policy", lambda: policy)
+    monkeypatch.setattr(server.loop, "make_and_play", lambda *a, **k: ({"plays": []}, {}))
+    monkeypatch.setattr(server.creator, "learn", lambda *a: seen.append(a))
+    before = policy.dump()
+    assert server.generate("2026-12-31", lambda kind, **d: None) == {"plays": []}
+    assert seen and policy.dump() == before
+
+
 def test_visitor_limit(client):
     c = client()
     picked = days(server.PER_VISITOR + 1)
@@ -82,10 +116,10 @@ def test_site_wide_limit_stops_everyone(client, monkeypatch):
 def test_same_day_requested_twice_is_built_once(client):
     gate, built = threading.Event(), []
 
-    def slow(day, progress):
+    def slow(day, emit):
         built.append(day)
         gate.wait(5)
-        return quick(day, progress)
+        return quick(day, emit)
     c, day = client(slow), days(1)[0]
     first, second = ask(c, day).json(), ask(c, day).json()
     gate.set()
@@ -95,7 +129,7 @@ def test_same_day_requested_twice_is_built_once(client):
 
 @pytest.mark.parametrize("error", [RuntimeError("secret detail"), QuotaExhausted("x"), SystemExit("x")])
 def test_failures_are_refunded_and_explained_without_details(client, error):
-    def broken(day, progress):
+    def broken(day, emit):
         raise error
     c, day = client(broken), days(1)[0]
     state = finish(c, ask(c, day).json())

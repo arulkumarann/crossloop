@@ -1,8 +1,8 @@
-// Pure puzzle helpers, shared by the playable board and the replay.
+// Pure puzzle helpers, shared by every page.
 export const PERSONAS = {
-  sports_fan: { name: "Sports fan", reads: "cricket, football and other sports", limit: 3, tone: "green" },
-  entertainment_fan: { name: "Entertainment fan", reads: "films, music and celebrities", limit: 4, tone: "orange" },
-  current_affairs_fan: { name: "Current affairs fan", reads: "politics, business and tech", limit: 6, tone: "blue" },
+  sports_fan: { name: "Sports fan", reads: "cricket, football and other sports", limit: 3 },
+  entertainment_fan: { name: "Entertainment fan", reads: "films, music and celebrities", limit: 4 },
+  current_affairs_fan: { name: "Current affairs fan", reads: "politics, business and tech", limit: 6 },
 };
 
 export const keyOf = (r, c) => `${r},${c}`;
@@ -32,25 +32,6 @@ export function wordState(word, letters) {
   const typed = cellsOf(word).map((k) => letters[k] || "");
   if (typed.some((l) => !l)) return "open";
   return typed.join("") === word.answer ? "right" : "wrong";
-}
-
-// Everything a viewer sees after `step` attempts of one persona's play.
-export function replayAt(puzzle, play, step) {
-  const byId = Object.fromEntries(puzzle.words.map((w) => [w.id, w]));
-  const letters = {};
-  let solved = 0;
-  let streak = 0;
-  const done = play.attempts.slice(0, step).map((a) => {
-    const word = byId[a.word];
-    const right = a.guess === word.answer;
-    if (right) {
-      solved += 1;
-      streak = 0;
-      cellsOf(word).forEach((k, i) => { letters[k] = word.answer[i]; });
-    } else streak += 1;
-    return { ...a, right };
-  });
-  return { letters, solved, streak, done, last: done.at(-1) };
 }
 
 export const niceDate = (iso, options = { day: "numeric", month: "short" }) =>

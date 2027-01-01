@@ -71,7 +71,15 @@ cd web && npm test
 
 ## Website and live backend
 
-`web/` is a React site: play the puzzles, replay how each fan played, see what was learned. `server/` is a FastAPI service that lets visitors make a puzzle with the trained creator, with limits per visitor and per day.
+`web/` is a React site with three parts:
+
+- **Agents:** watch both agents work, step by step: words kept and thrown out, grids tried, clues rejected and rewritten, what each fan remembers, and every guess with its confidence.
+- **Play:** solve the puzzles yourself.
+- **Learning:** each round's scores, what the creator changed, and the before and after comparison.
+
+`server/` is a FastAPI service that runs the trained creator and the player live, with limits per visitor and per day.
+
+Nothing on the Agents page is scripted. The agents report each step through `crossloop/events.py`, and the page shows those events as they arrive. Quick steps are spaced out so they can be read. The saved runs come from `python -m crossloop record`, which repeats the original steps on the cached Gemini replies and stops if any puzzle differs from the one in `runs/`. It therefore needs the original `.cache`.
 
 Run both locally:
 
@@ -81,7 +89,7 @@ python -m uvicorn server.app:app --port 8000
 cd web && npm install && npm run dev
 ```
 
-Set `VITE_API_URL=http://localhost:8000` in `web/.env.local` to connect them. After new runs, `python -m crossloop export` refreshes the site's data.
+Set `VITE_API_URL=http://localhost:8000` in `web/.env.local` to connect them. After new runs, `python -m crossloop export` and then `python -m crossloop record` refresh the site's data.
 
 ### Deploy
 

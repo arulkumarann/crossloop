@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Icon } from "./Bits.jsx";
 import { PERSONAS, cellsOf, layout, niceDate, sortWords, wordState } from "./puzzle.js";
 
+const clock = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`;
 const read = (key) => {
   try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; }
 };
@@ -14,6 +16,7 @@ export default function Crossword({ puzzle }) {
   const [active, setActive] = useState({ word: words[0].id, key: cellsOf(words[0])[0] });
   const [checked, setChecked] = useState(false);
   const [revealed, setRevealed] = useState([]);
+  const [seconds, setSeconds] = useState(0);
   const inputs = useRef({});
   const moving = useRef(false); // true while we move the focus ourselves, so the chosen word is kept
 
@@ -27,6 +30,12 @@ export default function Crossword({ puzzle }) {
   const right = words.filter((w) => states[w.id] === "right").length;
   const own = words.filter((w) => states[w.id] === "right" && !revealed.includes(w.id)).length;
   const complete = right === words.length;
+
+  useEffect(() => {
+    if (complete) return undefined;
+    const timer = setInterval(() => { if (!document.hidden) setSeconds((n) => n + 1); }, 1000);
+    return () => clearInterval(timer);
+  }, [complete]);
 
   const go = (key, id) => {
     setActive({ word: id, key });
@@ -76,40 +85,39 @@ export default function Crossword({ puzzle }) {
     setRevealed((list) => [...new Set([...list, word.id])]);
     setLetters((l) => ({ ...l, ...Object.fromEntries(path.map((k, i) => [k, word.answer[i]])) }));
   };
-  const clear = () => { setLetters({}); setRevealed([]); setChecked(false); };
+  const clear = () => { setLetters({}); setRevealed([]); setChecked(false); setSeconds(0); };
 
+  const wrong = Object.keys(letters).filter((k) => cells[k] && letters[k] !== cells[k].answer).length;
   const clues = (direction) => (
-    <div>
-      <h4>{direction === "across" ? "Across" : "Down"}</h4>
+    <section>
+      <h2>{direction === "across" ? "Across" : "Down"}</h2>
       <ul className="clues">
         {words.filter((w) => w.direction === direction).map((w) => (
-          <li key={w.id}>
-            <button className={`clue ${w.id === word.id ? "on" : ""} ${states[w.id] === "right" ? "done" : ""}`} onClick={() => pick(w)}>
-              <b>{parseInt(w.id, 10)}</b>
-              <span>{w.clue} <i>({w.answer.length})</i></span>
+          <li key={w.id} className={states[w.id] === "right" ? "done" : ""}>
+            <button aria-current={w.id === word.id || undefined} onClick={() => pick(w)}>
+              <b>{parseInt(w.id, 10)}</b><span>{w.clue}</span><small>{states[w.id] === "right" ? <Icon name="check" /> : w.answer.length}</small>
             </button>
-            {states[w.id] === "right" && (
-              <a className="source" href={w.source.url} target="_blank" rel="noreferrer">Read the story: {w.source.title}</a>
-            )}
+            {states[w.id] === "right" && <a href={w.source.url} target="_blank" rel="noreferrer">{w.source.title}</a>}
           </li>
         ))}
       </ul>
-    </div>
+    </section>
   );
 
   return (
     <div className="play">
       <div className="boardwrap">
-        <div className="board" role="group" aria-label="Crossword grid">
+        <p className="nowclue" aria-live="polite"><b>{word.id}</b><span>{word.clue}</span></p>
+        <div className={`board ${complete ? "won" : ""}`} role="group" aria-label="Crossword grid">
           {Array.from({ length: 81 }, (_, i) => {
             const key = `${Math.floor(i / 9)},${i % 9}`;
             const cell = cells[key];
-            if (!cell) return <span key={key} className="gap" />;
+            if (!cell) return <span key={key} className="off" />;
             const letter = letters[key] || "";
             const ids = Object.values(cell.words);
             const tone = ids.some((id) => states[id] === "right") ? "right" : checked && letter && letter !== cell.answer ? "wrong" : "";
             return (
-              <label key={key} className={`cell ${path.includes(key) ? "lit" : ""} ${key === active.key ? "now" : ""} ${tone}`}>
+              <label key={key} style={{ "--n": Math.floor(i / 9) + (i % 9) }} className={`cell ${path.includes(key) ? "lit" : ""} ${key === active.key ? "now" : ""} ${tone}`}>
                 {cell.number && <small>{cell.number}</small>}
                 <input
                   ref={(el) => { inputs.current[key] = el; }}
@@ -124,23 +132,23 @@ export default function Crossword({ puzzle }) {
           })}
         </div>
         <div className="tools">
-          <button className="btn small" onClick={() => setChecked(true)}>Check</button>
-          <button className="btn small pale" onClick={reveal}>Reveal word</button>
-          <button className="btn small pale" onClick={clear}>Start over</button>
+          <button className="btn" onClick={() => setChecked(true)}>Check</button>
+          <button className="btn quiet" onClick={reveal}>Reveal word</button>
+          <button className="btn quiet" onClick={clear}>Start over</button>
+          <span className="clock" aria-label="Time">{clock(seconds)}</span>
         </div>
       </div>
       <div className="side">
-        <p className="nowclue" aria-live="polite"><b>{word.id}</b> {word.clue}</p>
-        <p className="tally"><strong>{right}</strong> of 8 solved{checked && !complete && ". Coral squares are wrong."}</p>
+        <p className="tally" role="status"><strong>{right}</strong> of 8 solved{checked && !complete ? `. ${wrong ? `${wrong} ${wrong === 1 ? "letter is" : "letters are"} wrong.` : "No mistakes so far."}` : ""}</p>
         {complete && (
           <div className="finish" role="status">
-            <h4>{own === 8 ? "All 8 on your own!" : `Finished, with ${own} on your own.`}</h4>
-            <p>{Object.entries(PERSONAS).map(([id, p]) =>
-              `${p.name} got ${puzzle.plays.find((x) => x.persona === id)?.words_solved ?? 0}`).join(", ")}.</p>
+            <h2>{own === 8 ? "All eight, all yours." : `Done, with ${own} on your own.`}</h2>
+            <ul>{Object.entries(PERSONAS).map(([id, p]) => <li key={id}><Icon name={id} />{p.name}<b>{puzzle.plays.find((x) => x.persona === id)?.words_solved ?? 0}</b></li>)}</ul>
+            <a className="btn" href={`#/agents/${puzzle.puzzle_id}`}>See how the agents did it</a>
           </div>
         )}
-        <div className="cluecols">{clues("across")}{clues("down")}</div>
-        <p className="fine">Every clue comes from news published on {niceDate(puzzle.news_date, { day: "numeric", month: "long", year: "numeric" })}.</p>
+        {clues("across")}{clues("down")}
+        <p className="soft">Every clue comes from news published on {niceDate(puzzle.news_date, { day: "numeric", month: "long", year: "numeric" })}. Clues are written by AI and can contain mistakes.</p>
       </div>
     </div>
   );

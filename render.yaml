@@ -22,6 +22,6 @@ services:
       - key: VISITOR_SALT
         generateValue: true
       - key: PER_VISITOR
-        value: "2"
+        value: "4"
       - key: PER_DAY
         value: "10"

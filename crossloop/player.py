@@ -5,6 +5,7 @@ that view, and a `Referee` holds the answers and says just "right" or "wrong", l
 Like a person, each persona reads the news first and then plays from what it remembers.
 """
 from .config import PERSONAS, PLAYER_MODEL
+from .events import quiet
 from .grid import Placement, crossing_map
 from .llm import ask
 
@@ -34,16 +35,18 @@ class Referee:
         return guess == self._answers[word]
 
 
-def read_news(persona: str, articles: list) -> str:
+def read_news(persona: str, articles: list, emit=quiet) -> str:
     """Headlines of everything, plus a reader's memory of the full articles on the persona's topic."""
     info = PERSONAS[persona]
     full = [a for a in articles if a.topic == info["topic"]]
+    emit("asking", agent="player", task="read", persona=persona, full=len(full), headlines=len(articles))
     notes = ask(PLAYER_MODEL, f"""You are an ordinary reader who loves {info['about']}. You read these articles this morning.
 For each one, write what you would still remember in the evening: the gist and the two or three most striking
 details, names or words. At most 45 words each. You are not preparing for any test.
 
 """ + "\n\n".join(f"[{a.id}] {a.title}\n{a.body}" for a in full), NOTES_SCHEMA, 0.3)
     memory = {n["article"]: " ".join(n["memory"].split()[:60]) for n in notes}
+    emit("memory", persona=persona, notes=[{"title": a.title, "memory": memory[a.id]} for a in full if a.id in memory])
     headlines = "\n".join(f"- {a.title}" for a in articles)
     return f"Headlines you saw today:\n{headlines}\n\nWhat you remember from the articles you read in full:\n" + \
         "\n".join(f"- {memory[a.id]}" for a in full if a.id in memory)
@@ -75,7 +78,7 @@ def fits(guess: str, pattern: list) -> bool:
             and all(p in ("_", g) for g, p in zip(guess, pattern)))
 
 
-def play(persona: str, words: dict, memory: str, referee: Referee, salt: str) -> dict:
+def play(persona: str, words: dict, memory: str, referee: Referee, salt: str, emit=quiet) -> dict:
     """Try each word once, surest first, until done or fed up."""
     limit = PERSONAS[persona]["limit"]
     known = {k: ["_"] * w["length"] for k, w in words.items()}
@@ -83,7 +86,12 @@ def play(persona: str, words: dict, memory: str, referee: Referee, salt: str) ->
     guesses, new_letters = None, False
     while waiting and streak < limit:
         if guesses is None:
+            emit("asking", agent="player", task="think", persona=persona, words=list(waiting),
+                 known={k: "".join(known[k]) for k in waiting})
             guesses, new_letters = _think(persona, memory, words, known, waiting, salt), False
+            emit("ideas", persona=persona, ideas=[
+                {"word": k, "guess": guesses.get(k, ("", 0))[0][:24], "confidence": guesses.get(k, ("", 0))[1],
+                 "fits": fits(guesses.get(k, ("", 0))[0], known[k])} for k in waiting])
 
         def sure(key):
             guess, confidence = guesses.get(key, ("", 0))
@@ -95,7 +103,10 @@ def play(persona: str, words: dict, memory: str, referee: Referee, salt: str) ->
         guess = guesses[word][0] if sure(word) >= 0 else ""
         waiting.remove(word)
         attempts.append({"word": word, "guess": guess})
-        if guess and referee.check(word, guess):
+        right = bool(guess) and referee.check(word, guess)
+        emit("guess", persona=persona, word=word, guess=guess, confidence=max(0, sure(word)) if guess else 0,
+             right=right, streak=0 if right else streak + 1, solved=solved + right)
+        if right:
             streak, solved = 0, solved + 1
             for i, (other, j) in words[word]["crossings"].items():
                 if other in waiting and known[other][j] == "_":
@@ -104,12 +115,13 @@ def play(persona: str, words: dict, memory: str, referee: Referee, salt: str) ->
             known[word] = list(guess)
         else:
             streak += 1
+    emit("finished", persona=persona, solved=solved, gave_up=streak >= limit)
     return {"persona": persona, "attempts": attempts, "gave_up": streak >= limit, "words_solved": solved}
 
 
-def play_all(puzzle: dict, articles: list, salt: str, progress=lambda stage: None) -> list:
+def play_all(puzzle: dict, articles: list, salt: str, emit=quiet) -> list:
     words, referee, plays = view(puzzle), Referee(puzzle), []
     for persona in PERSONAS:
-        progress(persona)
-        plays.append(play(persona, words, read_news(persona, articles), referee, salt))
+        emit("stage", stage=persona)
+        plays.append(play(persona, words, read_news(persona, articles, emit), referee, salt, emit))
     return plays

@@ -8,6 +8,7 @@ import pytest
 from check_puzzle import check
 from crossloop import creator, loop, player
 from crossloop.config import TOPICS
+from crossloop.events import quiet
 from crossloop.news import Article
 from test_grid import WORDS
 
@@ -41,7 +42,7 @@ def stand_ins(monkeypatch):
     monkeypatch.setattr(creator, "ask", fake_ask)
     monkeypatch.setattr(player, "ask", fake_ask)
     monkeypatch.setattr(loop, "load_day", fake_day)
-    monkeypatch.setattr(creator.arrange, "__defaults__", (250, False))  # a smaller grid search keeps the test quick
+    monkeypatch.setattr(creator.arrange, "__defaults__", (250, False, quiet))  # a smaller grid search keeps the test quick
 
 
 def test_five_rounds_run_in_one_go_and_are_logged(stand_ins, tmp_path):

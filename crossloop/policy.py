@@ -120,6 +120,13 @@ def beliefs(weights: dict) -> dict:
         for p in PERSONAS for t in TOPICS for kind, (depth, name) in KINDS.items()}
 
 
+def shifts(before: dict, after: dict, top: int = 5) -> list:
+    """The biggest changes of mind about who can solve what."""
+    old, new = beliefs(before), beliefs(after)
+    return [{**dict(zip(("persona", "topic", "kind"), key.split(" / "))), "before": old[key], "after": new[key]}
+            for key in sorted(new, key=lambda k: -abs(new[k] - old[k]))[:top]]
+
+
 def level_effect(weights: dict) -> list:
     """Chance at clue levels 1, 2 and 3 for a word that is otherwise average."""
     return [round(1 / (1 + math.exp(-(START + weights.get("level|", 0.0) * step))), 2) for step in (-1, 0, 1)]

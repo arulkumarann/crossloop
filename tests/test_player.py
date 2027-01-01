@@ -6,6 +6,7 @@ import pytest
 from check_puzzle import check
 from crossloop import player
 from crossloop.config import PERSONAS
+from crossloop.events import Recorder
 from crossloop.news import Article
 
 SAMPLE = json.loads((Path(__file__).parent.parent / "sample_puzzle.json").read_text(encoding="utf-8"))
@@ -50,6 +51,15 @@ def test_answers_never_reach_a_prompt_before_being_solved(monkeypatch):
     prompts = scripted(monkeypatch, lambda k: ("", 0))
     player.play_all(SAMPLE, NEWS, "t")
     assert not any(a in p for a in ANSWERS.values() for p in prompts)
+
+
+def test_watching_never_changes_the_play_or_shows_an_unsolved_answer(monkeypatch):
+    scripted(monkeypatch, lambda k: (ANSWERS[k], 90) if k in ("1D", "3A") else ("", 0))
+    watch = Recorder()
+    assert player.play_all(SAMPLE, NEWS, "t", watch) == player.play_all(SAMPLE, NEWS, "t")
+    assert {"memory", "ideas", "guess", "finished"} <= {e["kind"] for e in watch.events}
+    text = json.dumps(watch.events)
+    assert not any(a in text for k, a in ANSWERS.items() if k not in ("1D", "3A"))
 
 
 def test_each_persona_reads_full_text_only_on_its_topic(monkeypatch):

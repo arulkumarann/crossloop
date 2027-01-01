@@ -1,6 +1,7 @@
 """Live puzzle generation for the website, with hard usage limits.
 
-One worker thread builds one puzzle at a time using the trained creator. Visitors cannot change what it learned.
+One worker thread builds one puzzle at a time using the trained creator. The page polls for what the agents just did.
+Visitors cannot change what the creator learned.
 """
 import hashlib
 import json
@@ -17,8 +18,8 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from crossloop import loop
-from crossloop.config import LEARNING_DAYS, RUNS
+from crossloop import creator, loop
+from crossloop.config import LEARNING_DAYS, ROOT, RUNS
 from crossloop.llm import QuotaExhausted
 
 from .store import Store
@@ -34,8 +35,14 @@ def today() -> date:
     return datetime.now(timezone.utc).date()
 
 
-def generate(day: str, progress) -> dict:
-    puzzle, _ = loop.make_and_play(day, loop.final_policy(), f"live-{day}", "live", progress=progress)
+def generate(day: str, emit) -> dict:
+    policy = loop.final_policy()
+    puzzle, plan = loop.make_and_play(day, policy, f"live-{day}", "live", emit=emit)
+    try:  # show what the creator would learn from this, but never keep it: the trained creator stays as submitted
+        emit("stage", stage="learn")
+        creator.learn(policy, puzzle, plan, puzzle["plays"], "live", emit)
+    except Exception:
+        log.exception("Lesson for %s failed", day)
     return puzzle
 
 
@@ -47,7 +54,9 @@ class Maker:
         self.jobs, self.lock, self.line = {}, threading.Lock(), queue.Queue()
         for path in sorted((RUNS / "final").glob("final-*.json")):
             puzzle = json.loads(path.read_text(encoding="utf-8"))
-            self.store.save(puzzle["news_date"], puzzle)
+            recording = ROOT / "web" / "public" / "data" / "runs" / path.name
+            events = json.loads(recording.read_text(encoding="utf-8")) if recording.exists() else []
+            self.store.save(puzzle["news_date"], puzzle, events)
         threading.Thread(target=self._work, daemon=True).start()
 
     def days(self) -> list:
@@ -66,7 +75,7 @@ class Maker:
                 raise HTTPException(422, "That day is not available. Please pick one from the list.")
             saved = self.store.load(day)
             if saved:
-                return {"id": None, "status": "done", "puzzle": saved}
+                return {"id": None, "status": "done", "puzzle": saved, "events": self.store.load_events(day)}
             running = next((j for j in self.jobs.values() if j["day"] == day and j["status"] in ("queued", "running")), None)
             if running:
                 return self._public(running)
@@ -79,7 +88,7 @@ class Maker:
             self.store.add(spent, "all", 1)
             self.store.add(spent, who, 1)
             job = {"id": uuid.uuid4().hex, "day": day, "who": who, "spent": spent, "status": "queued", "stage": "",
-                   "message": "", "puzzle": None, "made": time.time()}
+                   "message": "", "puzzle": None, "events": [], "made": time.time()}
             finished = [k for k, j in self.jobs.items() if j["status"] in ("done", "failed")]
             for key in finished[:max(0, len(self.jobs) - MAX_JOBS_KEPT)]:
                 del self.jobs[key]
@@ -87,23 +96,30 @@ class Maker:
             self.line.put(job["id"])
             return self._public(job)
 
-    def status(self, job_id: str) -> dict:
+    def status(self, job_id: str, after: int = 0) -> dict:
         with self.lock:
             if job_id not in self.jobs:
                 raise HTTPException(404, "That puzzle was interrupted. Please try again.")
-            return self._public(self.jobs[job_id])
+            return self._public(self.jobs[job_id], after)
 
-    def _public(self, job: dict) -> dict:
+    def _public(self, job: dict, after: int = 0) -> dict:
         ahead = sum(j["status"] in ("queued", "running") and j["made"] < job["made"] for j in self.jobs.values())
-        return {k: job[k] for k in ("id", "status", "stage", "message", "puzzle")} | {"ahead": ahead}
+        return {k: job[k] for k in ("id", "status", "stage", "message", "puzzle")} | {
+            "ahead": ahead, "events": job["events"][max(0, after):]}
 
     def _work(self):
         while True:
             job = self.jobs[self.line.get()]
             job["status"] = "running"
+
+            def emit(kind, job=job, **data):
+                with self.lock:
+                    job["events"].append({"kind": kind, **data})
+                    if kind == "stage":
+                        job["stage"] = data["stage"]
             try:
-                puzzle = self.build(job["day"], lambda stage: job.update(stage=stage))
-                self.store.save(job["day"], puzzle)
+                puzzle = self.build(job["day"], emit)
+                self.store.save(job["day"], puzzle, job["events"])
                 job.update(status="done", puzzle=puzzle)
             except BaseException as error:  # the worker must survive anything, including SystemExit
                 log.exception("Puzzle for %s failed", job["day"])
@@ -153,8 +169,8 @@ def make_app(build=generate, store: Store = None) -> FastAPI:
         return app.state.maker.request(wanted.date.isoformat(), visitor(request))
 
     @app.get("/api/jobs/{job_id}")
-    def job(job_id: str):
-        return app.state.maker.status(job_id)
+    def job(job_id: str, after: int = 0):
+        return app.state.maker.status(job_id, after)
 
     return app
 

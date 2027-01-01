@@ -3,7 +3,8 @@ import random
 import re
 
 from . import grid, policy as pol
-from .config import CREATOR_MODEL, TOPICS, WORDS
+from .config import CREATOR_MODEL, PERSONAS, TOPICS, WORDS
+from .events import quiet
 from .llm import ask
 from .news import GRIM
 
@@ -41,10 +42,26 @@ def _related(a: str, b: str) -> bool:
     return long.startswith(short[:max(4, len(short) - 2)]) if len(short) >= 4 else long.startswith(short)
 
 
-def propose(articles: list, salt: str) -> list:
+def _why_dropped(answer, article, topic, kept) -> str:
+    """The reason a suggested answer cannot be used, or an empty string."""
+    if not article or article.topic != topic:
+        return "no matching story"
+    if not re.fullmatch(r"[A-Z]{3,9}", answer):
+        return "not one word of 3 to 9 letters"
+    if answer in DULL:
+        return "too dull"
+    if answer in kept:
+        return "already chosen"
+    if not appears(answer, article.title + " " + article.body):
+        return "not in the story"
+    return ""
+
+
+def propose(articles: list, salt: str, emit=quiet) -> list:
     """Ask for candidate answers, then keep only those that really are in the article."""
     kept, by_id = {}, {a.id: a for a in articles}
     for topic in TOPICS:
+        emit("asking", agent="creator", task="words", topic=topic)
         text = "\n\n".join(f"[{a.id}] {a.title}\n{a.body}" for a in articles if a.topic == topic)
         reply = ask(CREATOR_MODEL, f"""You choose answers for a friendly daily news crossword.
 For every article below give 6 possible answers: 3 words that appear in its headline and 3 that appear only in its text.
@@ -53,17 +70,21 @@ Pick words that are central to the story and fun to solve. Mix well-known names 
 Avoid filler words, obscure surnames, abbreviations, and anything about violence, illness or tragedy.
 
 {text}""", WORD_SCHEMA, 0.7, salt)
+        ideas = []
         for item in reply:
             article, answer = by_id.get(item["article"]), item["answer"].strip().upper()
-            if (article and article.topic == topic and re.fullmatch(r"[A-Z]{3,9}", answer) and answer not in DULL
-                    and answer not in kept and appears(answer, article.title + " " + article.body)):
+            dropped = _why_dropped(answer, article, topic, kept)
+            if not dropped:
                 depth = "headline" if appears(answer, article.title) else "body"
                 kept[answer] = {"answer": answer, "article": article.id, "topic": topic, "depth": depth,
                                 "name": is_name(answer, article.title + " " + article.body)}
+            ideas.append({"answer": answer[:24], "article": item["article"], "dropped": dropped})
+        emit("words", topic=topic, ideas=ideas)
     return list(kept.values())
 
 
-def arrange(candidates: list, policy: pol.Policy, seed: str, tries: int = GRID_TRIES, learning: bool = False):
+def arrange(candidates: list, policy: pol.Policy, seed: str, tries: int = GRID_TRIES, learning: bool = False,
+            emit=quiet):
     """Build many valid grids and keep the best. While learning, trying new kinds of word also counts."""
     rng, info = random.Random(seed), {c["answer"]: c for c in candidates}
     explore = pol.CURIOSITY / (1 + policy.rounds) if learning else 0.0
@@ -77,8 +98,10 @@ def arrange(candidates: list, policy: pol.Policy, seed: str, tries: int = GRID_T
         return (pol.score(policy.weights, words) + explore * pol.curiosity(policy.seen, words)
                 + 0.002 * sum(w["crossings"] for w in words))
 
-    options = []
-    for _ in range(tries):
+    options, top = [], None
+    for tried in range(1, tries + 1):
+        if tried % 250 == 0:
+            emit("searching", tried=tried, tries=tries, valid=len(options))
         placed = grid.build(list(info), rng, conflicts)
         if not placed:
             continue
@@ -88,6 +111,9 @@ def arrange(candidates: list, policy: pol.Policy, seed: str, tries: int = GRID_T
                  for k, p in numbered.items()]
         if all(sum(w["topic"] == t for w in words) >= 2 for t in TOPICS):
             options.append((value(words), len(options), placed, words))
+            if top is None or options[-1][0] > top:
+                top = options[-1][0]
+                emit("grid", tried=tried, tries=tries, valid=len(options), rows=grid.rows(placed))
     if not options:
         raise RuntimeError("No valid grid found. Try another day or more candidates.")
 
@@ -127,11 +153,12 @@ def clue_problem(answer: str, clue: str) -> str:
     return ""
 
 
-def write_clues(words: list, articles: list, policy: pol.Policy, salt: str) -> dict:
+def write_clues(words: list, articles: list, policy: pol.Policy, salt: str, emit=quiet) -> dict:
     """Write, check and, where needed, rewrite clues."""
     by_id, clues, todo = {a.id: a for a in articles}, {}, {w["answer"]: "" for w in words}
     info = {w["answer"]: w for w in words}
     for attempt in range(4):
+        emit("asking", agent="creator", task="clues", answers=list(todo), attempt=attempt + 1)
         blocks = []
         for answer, problem in todo.items():
             w, a = info[answer], by_id[info[answer]["article"]]
@@ -149,8 +176,14 @@ House rules:
             if item["answer"].upper() in todo:
                 clues[item["answer"].upper()] = item["clue"].strip().rstrip(".")
         failed = {a: clue_problem(a, clues.get(a, "")) for a in todo}
+        for a in todo:
+            emit("clue", answer=a, clue=clues.get(a, ""), attempt=attempt + 1)
+        for a in todo:
+            if failed[a]:
+                emit("verdict", answer=a, ok=False, problem=failed[a], by="code")
         fine = [a for a in todo if not failed[a]]
         if fine and attempt < 3:
+            emit("asking", agent="creator", task="review", answers=fine)
             review = ask(CREATOR_MODEL, """You check crossword clues against their news stories.
 Mark ok=false if the clue is factually wrong, garbled, does not fit the answer grammatically, or is so vague that
 even someone who remembers the story well could not tell which word is wanted. Being tricky is not a problem. Give the problem in a few words, or an empty string.
@@ -160,6 +193,8 @@ even someone who remembers the story well could not tell which word is wanted. B
                 f"{by_id[info[a]['article']].body[:2500]}" for a in fine), CRITIC_SCHEMA, 0.0, salt)
             failed.update({r["answer"].upper(): r["problem"] or "it is inaccurate"
                            for r in review if not r["ok"] and r["answer"].upper() in fine})
+        for a in fine:
+            emit("verdict", answer=a, ok=not failed[a], problem=failed[a], by="review")
         todo = {a: p for a, p in failed.items() if p}
         if not todo:
             return clues
@@ -167,15 +202,20 @@ even someone who remembers the story well could not tell which word is wanted. B
 
 
 def create(articles: list, policy: pol.Policy, puzzle_id: str, date: str, salt: str, learning: bool = False,
-           progress=lambda stage: None):
+           emit=quiet):
     """Returns (puzzle without plays, per-word notes the creator learns from)."""
-    progress("words")
-    candidates = propose(articles, salt)
-    progress("grid")
-    placed, words, built = arrange(candidates, policy, f"{salt}/{date}", learning=learning)
-    progress("clues")
-    clues = write_clues(words, articles, policy, salt)
+    emit("stage", stage="words")
+    candidates = propose(articles, salt, emit)
+    emit("stage", stage="grid")
+    placed, words, built = arrange(candidates, policy, f"{salt}/{date}", learning=learning, emit=emit)
     by_id, numbered = {a.id: a for a in articles}, grid.number(placed)
+    emit("chosen", valid=built, rows=grid.rows(placed), forecast=pol.forecast(policy.weights, words), words=[{
+        "id": w["id"], "answer": w["answer"], "topic": w["topic"], "depth": w["depth"], "name": w["name"],
+        "level": w["level"], "direction": "down" if numbered[w["id"]].down else "across",
+        "row": numbered[w["id"]].row + 1, "col": numbered[w["id"]].col + 1,
+        "chances": {p: round(pol.chance(policy.weights, p, w), 2) for p in PERSONAS}} for w in words])
+    emit("stage", stage="clues")
+    clues = write_clues(words, articles, policy, salt, emit)
     puzzle = {"puzzle_id": puzzle_id, "news_date": date, "grid": grid.rows(placed), "words": [{
         "id": w["id"], "direction": "down" if numbered[w["id"]].down else "across",
         "row": numbered[w["id"]].row + 1, "col": numbered[w["id"]].col + 1,
@@ -188,7 +228,7 @@ def create(articles: list, policy: pol.Policy, puzzle_id: str, date: str, salt: 
     return puzzle, plan
 
 
-def learn(policy: pol.Policy, puzzle: dict, plan: dict, plays: list, salt: str):
+def learn(policy: pol.Policy, puzzle: dict, plan: dict, plays: list, salt: str, emit=quiet):
     """Update the creator from one round of plays. Returns (new policy, its own explanation)."""
     latest = policy.rounds + 1
     solved = {p["persona"]: {a["word"] for a in p["attempts"]
@@ -210,6 +250,7 @@ def learn(policy: pol.Policy, puzzle: dict, plan: dict, plays: list, salt: str):
         lines.append(f"{w['answer']} ({w['topic']}, {notes['depth']} word, difficulty {notes['level']} of 3) "
                      f"- {w['clue']}\n  {'; '.join(results)}")
     answers = [w["answer"] for w in puzzle["words"]]
+    emit("asking", agent="creator", task="lesson")
     lesson = ask(CREATOR_MODEL, f"""You write news crosswords and improve by studying how three players did.
 Goal: every player solves 5 or 6 of 8 words. Fewer is too hard, more is too easy.
 Scores this round: {', '.join(f"{p['persona']} {p['words_solved']}/8" for p in plays)}
@@ -234,4 +275,6 @@ Which words are chosen is handled separately, so write only about how clues are 
     guides = {k: lesson[name].strip() if usable(lesson[name]) else policy.guides[k]
               for k, name in (("1", "direct"), ("2", "balanced"), ("3", "tricky"))}
     new = pol.Policy(rules or policy.rules, guides, pol.fit(seen, latest), seen, latest)
+    emit("learned", diagnosis=lesson["diagnosis"], shifts=pol.shifts(policy.weights, new.weights),
+         rules_before=policy.rules, rules_after=new.rules, guides_before=policy.guides, guides_after=new.guides)
     return new, lesson["diagnosis"]

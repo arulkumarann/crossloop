@@ -7,8 +7,9 @@ from check_puzzle import check
 
 from . import creator, llm, player
 from .config import LEARNING_DAYS, PERSONAS, ROOT, RUNS, TARGET
+from .events import Recorder, quiet
 from .news import load_day
-from .policy import Policy, beliefs, forecast, level_effect
+from .policy import Policy, level_effect, shifts
 
 NAMES = {"sports_fan": "Sports fan", "entertainment_fan": "Entertainment fan",
          "current_affairs_fan": "Current affairs fan"}
@@ -29,11 +30,12 @@ def on_target(result: dict) -> int:
 
 
 def make_and_play(date: str, policy: Policy, puzzle_id: str, salt: str, learning: bool = False,
-                  progress=lambda stage: None):
-    progress("news")
+                  emit=quiet):
+    emit("stage", stage="news")
     articles = load_day(date)
-    puzzle, plan = creator.create(articles, policy, puzzle_id, date, salt, learning, progress)
-    puzzle["plays"] = player.play_all(puzzle, articles, salt, progress)
+    emit("news", date=date, articles=[{"id": a.id, "topic": a.topic, "title": a.title} for a in articles])
+    puzzle, plan = creator.create(articles, policy, puzzle_id, date, salt, learning, emit)
+    puzzle["plays"] = player.play_all(puzzle, articles, salt, emit)
     problems = check(puzzle)
     if problems:
         raise RuntimeError(f"{puzzle_id} fails check_puzzle.py: {problems}")
@@ -49,13 +51,9 @@ def mix(words: list) -> dict:
 
 def changes(before: Policy, after: Policy, top: int = 5) -> list:
     """The biggest shifts in what the creator believes, in plain words."""
-    old, new = beliefs(before.weights), beliefs(after.weights)
-    moved = sorted(new, key=lambda k: -abs(new[k] - old[k]))[:top]
-    lines = []
-    for key in moved:
-        who, topic, kind = key.split(" / ")
-        lines.append(f"{NAMES[who]}, {topic.replace('_', ' ')}, {kind}: "
-                     f"{old[key]:.0%} -> {new[key]:.0%} chance of solving")
+    lines = [f"{NAMES[s['persona']]}, {s['topic'].replace('_', ' ')}, {s['kind']}: "
+             f"{s['before']:.0%} -> {s['after']:.0%} chance of solving"
+             for s in shifts(before.weights, after.weights, top)]
     a, b = level_effect(before.weights), level_effect(after.weights)
     lines.append(f"Tricky clues instead of direct ones change the chance from {b[0]:.0%} to {b[2]:.0%} "
                  f"(before: {a[0]:.0%} to {a[2]:.0%})")
@@ -170,6 +168,30 @@ def export(out=ROOT / "web" / "public" / "data" / "site.json"):
     print(f"Wrote {len(data['puzzles'])} puzzles to {out.relative_to(ROOT)}")
 
 
+def record(out=ROOT / "web" / "public" / "data" / "runs"):
+    """Write down how the saved puzzles were made, by running the same steps again on the saved Gemini replies.
+    Stops if anything differs from the puzzles in `runs`, so the recordings are always the real thing."""
+    def same(puzzle, path):
+        if puzzle != json.loads(path.read_text(encoding="utf-8")):
+            raise SystemExit(f"{path.name} came out differently. Nothing was changed.")
+    policy, recordings = Policy(), {}
+    for n, date in enumerate(LEARNING_DAYS, 1):
+        emit = Recorder()
+        puzzle, plan = make_and_play(date, policy, f"round-{n}", "learn", learning=True, emit=emit)
+        same(puzzle, RUNS / "learning" / f"puzzle_round_{n}.json")
+        emit("stage", stage="learn")
+        policy, _ = creator.learn(policy, puzzle, plan, puzzle["plays"], "learn", emit)
+        recordings[f"round-{n}"] = emit.events
+    for path in sorted((RUNS / "final").glob("final-*.json")):
+        emit = Recorder()
+        date = json.loads(path.read_text(encoding="utf-8"))["news_date"]
+        same(make_and_play(date, final_policy(), path.stem, "final", emit=emit)[0], path)
+        recordings[path.stem] = emit.events
+    for name, events in recordings.items():
+        save(out / f"{name}.json", json.dumps(events, ensure_ascii=False))
+        print(f"{name}: {len(events)} events")
+
+
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
     command, rest = (args[0], args[1:]) if args else ("help", [])
@@ -182,10 +204,12 @@ def main(argv=None):
             final(rest)
         elif command == "export":
             export()
+        elif command == "record":
+            record()
         else:
             raise SystemExit("Usage:\n  python -m crossloop learn\n  python -m crossloop compare DATE [DATE ...]\n"
                              "  python -m crossloop final DATE DATE DATE\n"
-                             "  python -m crossloop export")
+                             "  python -m crossloop export\n  python -m crossloop record")
     except llm.QuotaExhausted as e:
         raise SystemExit(str(e))
     print("Gemini calls:", llm.calls)

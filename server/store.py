@@ -15,6 +15,7 @@ class Store:
             self.path.parent.mkdir(parents=True, exist_ok=True)
         with self._open() as db:
             db.execute("CREATE TABLE IF NOT EXISTS puzzles (day TEXT PRIMARY KEY, data TEXT NOT NULL)")
+            db.execute("CREATE TABLE IF NOT EXISTS recordings (day TEXT PRIMARY KEY, data TEXT NOT NULL)")
             db.execute("CREATE TABLE IF NOT EXISTS usage (day TEXT, who TEXT, count INTEGER NOT NULL, "
                        "PRIMARY KEY (day, who))")
 
@@ -44,9 +45,16 @@ class Store:
         rows = self._run("SELECT data FROM puzzles WHERE day = ?", (day,), fetch=True)
         return json.loads(rows[0][0]) if rows else None
 
-    def save(self, day: str, puzzle: dict):
-        self._run("INSERT INTO puzzles (day, data) VALUES (?, ?) ON CONFLICT (day) DO UPDATE SET data = excluded.data",
-                  (day, json.dumps(puzzle, ensure_ascii=False)))
+    def load_events(self, day: str) -> list:
+        """How the puzzle was made, step by step. Empty for puzzles saved before this was recorded."""
+        rows = self._run("SELECT data FROM recordings WHERE day = ?", (day,), fetch=True)
+        return json.loads(rows[0][0]) if rows else []
+
+    def save(self, day: str, puzzle: dict, events=()):
+        for table, data in (("recordings", list(events)), ("puzzles", puzzle)):
+            self._run(f"INSERT INTO {table} (day, data) VALUES (?, ?) "
+                      "ON CONFLICT (day) DO UPDATE SET data = excluded.data",
+                      (day, json.dumps(data, ensure_ascii=False)))
 
     def used(self, day: str, who: str) -> int:
         rows = self._run("SELECT count FROM usage WHERE day = ? AND who = ?", (day, who), fetch=True)
