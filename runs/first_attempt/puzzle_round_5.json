@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-5",
+  "news_date": "2026-12-30",
+  "grid": [
+    "GUITARS##",
+    "#N#R###B#",
+    "DISASTER#",
+    "#T#I#R#A#",
+    "#E#TZOLIS",
+    "#D#O#U#N#",
+    "###R#B###",
+    "MISSILES#",
+    "#####E###"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "GUITARS",
+      "clue": "Autumnal melancholy instruments chiming on a vintage midwest record",
+      "topic": "entertainment",
+      "source": {
+        "title": "Midwest emo, jazz manouche and innards-wobbling metal: the best old music we discovered in 2026",
+        "url": "https://www.theguardian.com/music/2026/dec/30/the-best-old-music-we-discovered-in-2026",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "UNITED",
+      "clue": "Club lifted to fifteenth place after an early opener and a vital win",
+      "topic": "sports",
+      "source": {
+        "title": "Rashford ‘always plays with joy’, Fernandes says after vital win for Manchester United",
+        "url": "https://www.theguardian.com/football/2026/dec/30/marcus-rashford-bruno-fernandes-mauricio-pochettino-manchester-united-sunderland",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "TRAITORS",
+      "clue": "Knotty science behind a BBC reality format explored by Hannah Fry",
+      "topic": "entertainment",
+      "source": {
+        "title": "TV tonight: Hannah Fry reveals the knotty science behind The Traitors",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/30/tv-tonight-hannah-fry-reveals-the-knotty-science-behind-the-traitors",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 8,
+      "answer": "BRAIN",
+      "clue": "Petri dish containing two hundred thousand human cells plays Doom",
+      "topic": "entertainment",
+      "source": {
+        "title": "From GTA to gamer brain to retro C64s: our most popular gaming articles of the year",
+        "url": "https://www.theguardian.com/games/2026/dec/29/from-gta-to-gamer-brain-to-retro-c64s-our-most-popular-gaming-articles-of-the-year",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "DISASTER",
+      "clue": "Public relations crisis sparked by remarks about milking top customers like cows",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Gucci battles PR disaster after boss says top customers ‘milked like cows’",
+        "url": "https://www.theguardian.com/business/2026/dec/30/boss-of-gucci-owner-kering-top-customers-milk-like-cows-in-leaked-video",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 3,
+      "col": 6,
+      "answer": "TROUBLE",
+      "clue": "Crystal Palace pushed deeper into difficulty following a damaging defeat",
+      "topic": "sports",
+      "source": {
+        "title": "Bournemouth end winless run to push Crystal Palace deeper into trouble",
+        "url": "https://www.theguardian.com/football/2026/dec/30/crystal-palace-bournemouth-premier-league-match-report",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 5,
+      "col": 4,
+      "answer": "TZOLIS",
+      "clue": "Forward partnering Madueke in the capital club's attacking lineup",
+      "topic": "sports",
+      "source": {
+        "title": "Tzolis seals comeback as scattergun Arsenal edge out battling Fulham",
+        "url": "https://www.theguardian.com/football/2026/dec/30/fulham-arsenal-premier-league-match-report",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "MISSILES",
+      "clue": "Projectiles used in the US strike on Havana",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Badenoch and Farage criticised for silence over US attack on Cuba",
+        "url": "https://www.theguardian.com/politics/2026/dec/30/badenoch-farage-criticised-for-silence-us-attack-on-cuba",
+        "published_date": "2026-12-30"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "TRAITORS"
+        },
+        {
+          "word": "8A",
+          "guess": "MISSILES"
+        },
+        {
+          "word": "2D",
+          "guess": "UNITED"
+        },
+        {
+          "word": "4D",
+          "guess": "GAMER"
+        },
+        {
+          "word": "7A",
+          "guess": "TZOLIS"
+        },
+        {
+          "word": "6D",
+          "guess": "TROUBLE"
+        },
+        {
+          "word": "1A",
+          "guess": "GUITARS"
+        },
+        {
+          "word": "5A",
+          "guess": "DIBACTLE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "TRAITORS"
+        },
+        {
+          "word": "4D",
+          "guess": "BRAIN"
+        },
+        {
+          "word": "8A",
+          "guess": "MISSILES"
+        },
+        {
+          "word": "2D",
+          "guess": "UNITED"
+        },
+        {
+          "word": "1A",
+          "guess": "GUITARS"
+        },
+        {
+          "word": "7A",
+          "guess": "TZOLIS"
+        },
+        {
+          "word": "6D",
+          "guess": "TROUBLE"
+        },
+        {
+          "word": "5A",
+          "guess": "DISASTER"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "TRAITORS"
+        },
+        {
+          "word": "8A",
+          "guess": "MISSILES"
+        },
+        {
+          "word": "6D",
+          "guess": "TROUBLE"
+        },
+        {
+          "word": "2D",
+          "guess": "UNITED"
+        },
+        {
+          "word": "4D",
+          "guess": "GAMER"
+        },
+        {
+          "word": "1A",
+          "guess": "GUITARS"
+        },
+        {
+          "word": "7A",
+          "guess": "TZOLIS"
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

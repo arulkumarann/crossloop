@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-2",
+  "news_date": "2026-12-27",
+  "grid": [
+    "#S###I###",
+    "#O###N#A#",
+    "#U#REFORM",
+    "#T###L#S#",
+    "WHITTAKER",
+    "O####T#N#",
+    "R#HOLIDAY",
+    "L####O#L#",
+    "DICKENS##"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "SOUTH",
+      "clue": "Hemisphere region where a bat flew into a fan",
+      "topic": "sports",
+      "source": {
+        "title": "South Africa apologise after Aiden Markram’s bat hits fan in ‘freakish accident’",
+        "url": "https://www.theguardian.com/sport/2026/dec/27/south-africa-apologise-aiden-markram-bat-hits-england-fan-second-test-day-two-cricket",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "INFLATION",
+      "clue": "Economic pressure expected to ease below three percent",
+      "topic": "current_affairs",
+      "source": {
+        "title": "There were dark clouds over Australia’s economy this year. Will the sun finally break through in 2027?",
+        "url": "https://www.theguardian.com/business/2026/dec/28/dark-clouds-australian-economy-questions-2027-outlook",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 8,
+      "answer": "ARSENAL",
+      "clue": "Title contenders who failed to secure a clean sheet",
+      "topic": "sports",
+      "source": {
+        "title": "Mikel Arteta says Arsenal ‘need to look in the mirror’ after Crystal Palace draw",
+        "url": "https://www.theguardian.com/football/2026/dec/27/mikel-arteta-thomas-frank-crystal-palace-arsenal-premier-league",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 4,
+      "answer": "REFORM",
+      "clue": "Political party reported over petition data gathering",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Reform UK reported to watchdog amid claims it harvested data from petitions",
+        "url": "https://www.theguardian.com/politics/2026/dec/27/reform-uk-reported-to-watchdog-amid-claims-of-data-harvesting-from-petitions",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "WHITTAKER",
+      "clue": "Actor who shared an honest, eclectic musical playlist",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘There’s nothing wrong with jazz – I’m just not clever enough to understand it’: Jodie Whittaker’s honest playlist",
+        "url": "https://www.theguardian.com/music/2026/dec/27/jodie-whittaker-honest-playlist-kylie-minogue-alanis-morissette-rihanna",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 5,
+      "col": 1,
+      "answer": "WORLD",
+      "clue": "Historic PDC championship reached by Beau Greaves",
+      "topic": "sports",
+      "source": {
+        "title": "Beau Greaves makes history as first woman to reach PDC World Championship last 16",
+        "url": "https://www.theguardian.com/sport/2026/dec/27/beau-graves-jack-drayton-luke-littler-pdc-world-championship-darts-history",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 3,
+      "answer": "HOLIDAY",
+      "clue": "Trip requiring cyber-attack safety checks for overseas travellers",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Your holiday cyber-attack safety checklist: what to do before, during and after your trip",
+        "url": "https://www.theguardian.com/technology/2026/dec/27/your-holiday-cyber-attack-safety-checklist-what-to-do-before-during-and-after-your-trip",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "DICKENS",
+      "clue": "Author whose Tale of Two Cities received a dire adaptation",
+      "topic": "entertainment",
+      "source": {
+        "title": "A Tale of Two Cities review – there are no best of times in this dire Dickens adaptation",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/27/a-tale-of-two-cities-review-bbc-kit-harrington-dickens-adaptation",
+        "published_date": "2026-12-27"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "SOUTH"
+        },
+        {
+          "word": "4A",
+          "guess": "REFORM"
+        },
+        {
+          "word": "5A",
+          "guess": "WHITTAKER"
+        },
+        {
+          "word": "7A",
+          "guess": "DICKENS"
+        },
+        {
+          "word": "3D",
+          "guess": "ARSENAL"
+        },
+        {
+          "word": "6A",
+          "guess": "HOLIDAY"
+        },
+        {
+          "word": "5D",
+          "guess": "WORLD"
+        },
+        {
+          "word": "2D",
+          "guess": "INFLATION"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "4A",
+          "guess": "REFORM"
+        },
+        {
+          "word": "5A",
+          "guess": "WHITTAKER"
+        },
+        {
+          "word": "7A",
+          "guess": "DICKENS"
+        },
+        {
+          "word": "1D",
+          "guess": "SOUTH"
+        },
+        {
+          "word": "6A",
+          "guess": "HOLIDAY"
+        },
+        {
+          "word": "5D",
+          "guess": "WORLD"
+        },
+        {
+          "word": "2D",
+          "guess": "INFLATION"
+        },
+        {
+          "word": "3D",
+          "guess": "ARSENAL"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "4A",
+          "guess": "REFORM"
+        },
+        {
+          "word": "7A",
+          "guess": "DICKENS"
+        },
+        {
+          "word": "1D",
+          "guess": "SOUTH"
+        },
+        {
+          "word": "5A",
+          "guess": "WHITTAKER"
+        },
+        {
+          "word": "2D",
+          "guess": "INFLATION"
+        },
+        {
+          "word": "6A",
+          "guess": "HOLIDAY"
+        },
+        {
+          "word": "3D",
+          "guess": "ARSENAL"
+        },
+        {
+          "word": "5D",
+          "guess": "WORLD"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    }
+  ]
+}

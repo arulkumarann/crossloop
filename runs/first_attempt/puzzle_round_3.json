@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-3",
+  "news_date": "2026-12-28",
+  "grid": [
+    "##A##T###",
+    "#FLASH###",
+    "##B##R###",
+    "##U##I#P#",
+    "##M#BLAIR",
+    "###J#L#A#",
+    "###OCEAN#",
+    "###B#R#O#",
+    "CHASE####"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "ALBUM",
+      "clue": "Collector's holiday reissue brings Crosby a record-breaking US top spot",
+      "topic": "entertainment",
+      "source": {
+        "title": "Bing Crosby has US No 1 album for first time in 69 years, breaking chart record",
+        "url": "https://www.theguardian.com/music/2026/dec/28/bing-crosby-us-no-1-album-ultimate-christmas-chart-record",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "THRILLER",
+      "clue": "Teenage full-back seals a frantic festive rugby triumph at Twickenham",
+      "topic": "sports",
+      "source": {
+        "title": "Teenager Pater steers Northampton past Harlequins in Twickenham thriller",
+        "url": "https://www.theguardian.com/sport/2026/dec/28/harlequins-northampton-prem-rugby-union-match-report",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "FLASH",
+      "clue": "Pioneer of hip-hop's quick-mix theory compared his decks to a mad scientist's lab",
+      "topic": "entertainment",
+      "source": {
+        "title": "Birth of a Culture by Grandmaster Flash and Scoop Jackson review – hip-hop’s origin story",
+        "url": "https://www.theguardian.com/books/2026/dec/28/birth-of-a-culture-by-grandmaster-flash-and-scoop-jackson-review-hip-hops-origin-story",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 4,
+      "col": 8,
+      "answer": "PIANO",
+      "clue": "Festive station singalong welcomes back talented celebrity tinklers",
+      "topic": "entertainment",
+      "source": {
+        "title": "TV tonight: Charlotte Church joins The Piano for a festive singalong",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/28/tv-tonight-charlotte-church-claudia-winkleman-the-piano",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 5,
+      "answer": "BLAIR",
+      "clue": "Former premier believed republicans knew all about a major Belfast bank heist",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Tony Blair believed Sinn Féin knew about 2004 Northern Bank robbery, Irish archives reveal",
+        "url": "https://www.theguardian.com/uk-news/2026/dec/28/tony-blair-sinn-fein-northern-bank-robbery-irish-archives-reveal",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 6,
+      "col": 4,
+      "answer": "JOBS",
+      "clue": "Labour MP calls for a wholesale overhaul of parliament's rules on outside earnings",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Parliament’s rules on lobbying and second jobs still fail ‘sniff test’, says top Labour MP",
+        "url": "https://www.theguardian.com/politics/2026/dec/28/parliaments-rules-on-lobbying-and-second-jobs-still-fail-sniff-test-says-top-labour-mp",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 4,
+      "answer": "OCEAN",
+      "clue": "Reclusive R&B singer returns after years away with a melancholy Christmas acoustic track",
+      "topic": "entertainment",
+      "source": {
+        "title": "Frank Ocean’s first song in six years stunningly evokes Christmas heartache – and new year’s resolve",
+        "url": "https://www.theguardian.com/music/2026/dec/28/frank-ocean-first-song-in-six-years-untitled-review",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "CHASE",
+      "clue": "Tourists face a record-breaking fourth-innings target after Bedingham's brilliant knock",
+      "topic": "sports",
+      "source": {
+        "title": "Bedingham’s brilliant 182 leaves England facing record run chase to beat South Africa",
+        "url": "https://www.theguardian.com/sport/2026/dec/28/south-africa-england-second-test-day-three-match-report-cricket",
+        "published_date": "2026-12-28"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "3A",
+          "guess": "FLASH"
+        },
+        {
+          "word": "5A",
+          "guess": "BLAIR"
+        },
+        {
+          "word": "7A",
+          "guess": "OCEAN"
+        },
+        {
+          "word": "8A",
+          "guess": "CHASE"
+        },
+        {
+          "word": "4D",
+          "guess": "PIANO"
+        },
+        {
+          "word": "1D",
+          "guess": "ALBUM"
+        },
+        {
+          "word": "6D",
+          "guess": "JOBS"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "3A",
+          "guess": "FLASH"
+        },
+        {
+          "word": "4D",
+          "guess": "PIANO"
+        },
+        {
+          "word": "5A",
+          "guess": "BLAIR"
+        },
+        {
+          "word": "7A",
+          "guess": "OCEAN"
+        },
+        {
+          "word": "8A",
+          "guess": "SOUTH"
+        },
+        {
+          "word": "1D",
+          "guess": "ALBUM"
+        },
+        {
+          "word": "6D",
+          "guess": "JOBS"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "3A",
+          "guess": "FLASH"
+        },
+        {
+          "word": "4D",
+          "guess": "PIANO"
+        },
+        {
+          "word": "5A",
+          "guess": "BLAIR"
+        },
+        {
+          "word": "7A",
+          "guess": "OCEAN"
+        },
+        {
+          "word": "1D",
+          "guess": "ALBUM"
+        },
+        {
+          "word": "8A",
+          "guess": "CHASE"
+        },
+        {
+          "word": "6D",
+          "guess": "JOBS"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    }
+  ]
+}

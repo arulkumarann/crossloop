@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-1",
+  "news_date": "2026-12-26",
+  "grid": [
+    "##C######",
+    "##H#FILMS",
+    "S#E#E####",
+    "U#MIST#H#",
+    "C#I#T##U#",
+    "HOSPITAL#",
+    "E#T#V##L#",
+    "THREATS##",
+    "##Y#L####"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "CHEMISTRY",
+      "clue": "Idris Elba and King Charles share this surprising dynamic in a documentary",
+      "topic": "entertainment",
+      "source": {
+        "title": "The Trust review – longtime friends Idris Elba and King Charles have brilliant chemistry",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/26/the-trust-review-netflix-idris-elba-king-charles-brilliant-chemistry",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 2,
+      "col": 5,
+      "answer": "FILMS",
+      "clue": "A guide suggests forty of these and TV shows to binge on",
+      "topic": "entertainment",
+      "source": {
+        "title": "The ultimate slobbing-out guide: 40 old and new films and TV shows to binge on",
+        "url": "https://www.theguardian.com/film/2026/dec/26/films-tv-for-christmas-holiday-best-2026-family-favourites-classics",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 2,
+      "col": 5,
+      "answer": "FESTIVAL",
+      "clue": "London recently hosted its first major pickling and fermentation celebration called Big Brine",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Pass the brine! Pickle juice drinks prove popular this Christmas",
+        "url": "https://www.theguardian.com/business/2026/dec/26/pickle-juice-brine-soft-drinks-christmas",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "SUCHET",
+      "clue": "Cosy-whodunnit royalty guest starring in a festive TV special",
+      "topic": "entertainment",
+      "source": {
+        "title": "Ludwig Christmas special review – not even David Suchet can save this weak, will-this-do festive aside",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/26/ludwig-christmas-special-review-not-even-david-suchet-can-save-it",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 4,
+      "col": 3,
+      "answer": "MIST",
+      "clue": "Red variety descended on Sale during a torrential rugby match",
+      "topic": "sports",
+      "source": {
+        "title": "Gloucester roar into Prem top four after red mist descends on Sale",
+        "url": "https://www.theguardian.com/sport/2026/dec/26/sale-gloucester-prem-rugby-union-match-report",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 8,
+      "answer": "HULL",
+      "clue": "East Yorkshire team earning a controversial point against Liverpool",
+      "topic": "sports",
+      "source": {
+        "title": "Liverpool’s Iraola left fuming as Egan earns Hull point with controversial goal",
+        "url": "https://www.theguardian.com/football/2026/dec/26/hull-liverpool-premier-league-match-report",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "HOSPITAL",
+      "clue": "Joe Root was taken here for a scan after falling on a boundary stake",
+      "topic": "sports",
+      "source": {
+        "title": "Ground staff remove boundary stakes after injury to England captain Joe Root",
+        "url": "https://www.theguardian.com/sport/2026/dec/26/ground-staff-remove-boundary-stakes-injury-england-captain-joe-root-south-africa-cricket-second-test",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "THREATS",
+      "clue": "Texas Muslims faced persistent ones alongside mosque arson attacks",
+      "topic": "current_affairs",
+      "source": {
+        "title": "‘They spew hate’: Texas Muslims on edge after mosque attacks and Islamophobic threats",
+        "url": "https://www.theguardian.com/us-news/2026/dec/26/texas-muslims-islamphobia",
+        "published_date": "2026-12-26"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "2A",
+          "guess": "FILMS"
+        },
+        {
+          "word": "4A",
+          "guess": "MIST"
+        },
+        {
+          "word": "5D",
+          "guess": "HULL"
+        },
+        {
+          "word": "6A",
+          "guess": "HOSPITAL"
+        },
+        {
+          "word": "7A",
+          "guess": "THREATS"
+        },
+        {
+          "word": "3D",
+          "guess": "SUCHET"
+        },
+        {
+          "word": "2D",
+          "guess": "FESTIVAL"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "2A",
+          "guess": "FILMS"
+        },
+        {
+          "word": "4A",
+          "guess": "MIST"
+        },
+        {
+          "word": "5D",
+          "guess": "HULL"
+        },
+        {
+          "word": "7A",
+          "guess": "THREATS"
+        },
+        {
+          "word": "1D",
+          "guess": "CHEMISTRY"
+        },
+        {
+          "word": "3D",
+          "guess": "SUCHET"
+        },
+        {
+          "word": "6A",
+          "guess": "HOSPITAL"
+        },
+        {
+          "word": "2D",
+          "guess": "FESTIVAL"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "2A",
+          "guess": "FILMS"
+        },
+        {
+          "word": "4A",
+          "guess": "MIST"
+        },
+        {
+          "word": "5D",
+          "guess": "HULL"
+        },
+        {
+          "word": "7A",
+          "guess": "THREATS"
+        },
+        {
+          "word": "3D",
+          "guess": "SUCHET"
+        },
+        {
+          "word": "6A",
+          "guess": "HOSPITAL"
+        },
+        {
+          "word": "2D",
+          "guess": "FESTIVAL"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    }
+  ]
+}

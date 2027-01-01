@@ -1,0 +1,897 @@
+{
+  "rules": [
+    "Keep clues short and lively.",
+    "Introduce more obscure synonyms and highly indirect phrasing to increase difficulty.",
+    "Avoid giving away the answer with overly obvious contextual markers or direct proper noun placement."
+  ],
+  "weights": {
+    "body_topic|current_affairs_fan|current_affairs": 0.2851,
+    "body_topic|current_affairs_fan|sports": 0.1312,
+    "body_topic|entertainment_fan|current_affairs": 0.1009,
+    "body_topic|entertainment_fan|sports": 0.202,
+    "body_topic|sports_fan|current_affairs": 0.102,
+    "body_topic|sports_fan|sports": 0.1226,
+    "body|": 0.9437,
+    "cross|": -0.3384,
+    "fan|current_affairs_fan": 0.9331,
+    "fan|entertainment_fan": 1.2621,
+    "fan|sports_fan": 1.2392,
+    "level|": 0.1254,
+    "topic|current_affairs_fan|current_affairs": 0.163,
+    "topic|current_affairs_fan|entertainment": 0.8726,
+    "topic|current_affairs_fan|sports": 0.5068,
+    "topic|entertainment_fan|current_affairs": 1.101,
+    "topic|entertainment_fan|entertainment": 1.3487,
+    "topic|entertainment_fan|sports": -0.3634,
+    "topic|sports_fan|current_affairs": 1.1127,
+    "topic|sports_fan|entertainment": 0.6538,
+    "topic|sports_fan|sports": 0.282
+  },
+  "seen": [
+    {
+      "round": 1,
+      "persona": "sports_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 3,
+      "solved": false
+    },
+    {
+      "round": 1,
+      "persona": "sports_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 1,
+      "solved": true
+    },
+    {
+      "round": 1,
+      "persona": "sports_fan",
+      "topic": "current_affairs",
+      "depth": "body",
+      "level": 2,
+      "crossings": 4,
+      "solved": true
+    },
+    {
+      "round": 1,
+      "persona": "sports_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 1,
+      "persona": "sports_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 1,
+      "persona": "sports_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 1,
+      "solved": true
+    },
+    {
+      "round": 1,
+      "persona": "sports_fan",
+      "topic": "sports",
+      "depth": "body",
+      "level": 1,
+      "crossings": 4,
+      "solved": true
+    },
+    {
+      "round": 1,
+      "persona": "sports_fan",
+      "topic": "current_affairs",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 3,
+      "solved": true
+    },
+    {
+      "round": 1,
+      "persona": "entertainment_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 3,
+      "solved": true
+    },
+    {
+      "round": 1,
+      "persona": "entertainment_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 1,
+      "solved": true
+    },
+    {
+      "round": 1,
+      "persona": "entertainment_fan",
+      "topic": "current_affairs",
+      "depth": "body",
+      "level": 2,
+      "crossings": 4,
+      "solved": true
+    },
+    {
+      "round": 1,
+      "persona": "entertainment_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 1,
+      "persona": "entertainment_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 1,
+      "persona": "entertainment_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 1,
+      "solved": true
+    },
+    {
+      "round": 1,
+      "persona": "entertainment_fan",
+      "topic": "sports",
+      "depth": "body",
+      "level": 1,
+      "crossings": 4,
+      "solved": true
+    },
+    {
+      "round": 1,
+      "persona": "entertainment_fan",
+      "topic": "current_affairs",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 3,
+      "solved": true
+    },
+    {
+      "round": 1,
+      "persona": "current_affairs_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 3,
+      "solved": false
+    },
+    {
+      "round": 1,
+      "persona": "current_affairs_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 1,
+      "solved": true
+    },
+    {
+      "round": 1,
+      "persona": "current_affairs_fan",
+      "topic": "current_affairs",
+      "depth": "body",
+      "level": 2,
+      "crossings": 4,
+      "solved": true
+    },
+    {
+      "round": 1,
+      "persona": "current_affairs_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 1,
+      "persona": "current_affairs_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 1,
+      "persona": "current_affairs_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 1,
+      "solved": true
+    },
+    {
+      "round": 1,
+      "persona": "current_affairs_fan",
+      "topic": "sports",
+      "depth": "body",
+      "level": 1,
+      "crossings": 4,
+      "solved": true
+    },
+    {
+      "round": 1,
+      "persona": "current_affairs_fan",
+      "topic": "current_affairs",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 3,
+      "solved": true
+    },
+    {
+      "round": 2,
+      "persona": "sports_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 1,
+      "solved": true
+    },
+    {
+      "round": 2,
+      "persona": "sports_fan",
+      "topic": "current_affairs",
+      "depth": "body",
+      "level": 3,
+      "crossings": 4,
+      "solved": true
+    },
+    {
+      "round": 2,
+      "persona": "sports_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 3,
+      "solved": true
+    },
+    {
+      "round": 2,
+      "persona": "sports_fan",
+      "topic": "current_affairs",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 2,
+      "persona": "sports_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 4,
+      "solved": true
+    },
+    {
+      "round": 2,
+      "persona": "sports_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 2,
+      "persona": "sports_fan",
+      "topic": "current_affairs",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 2,
+      "persona": "sports_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 2,
+      "persona": "entertainment_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 1,
+      "solved": true
+    },
+    {
+      "round": 2,
+      "persona": "entertainment_fan",
+      "topic": "current_affairs",
+      "depth": "body",
+      "level": 3,
+      "crossings": 4,
+      "solved": true
+    },
+    {
+      "round": 2,
+      "persona": "entertainment_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 3,
+      "solved": true
+    },
+    {
+      "round": 2,
+      "persona": "entertainment_fan",
+      "topic": "current_affairs",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 2,
+      "persona": "entertainment_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 4,
+      "solved": true
+    },
+    {
+      "round": 2,
+      "persona": "entertainment_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 2,
+      "persona": "entertainment_fan",
+      "topic": "current_affairs",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 2,
+      "persona": "entertainment_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 2,
+      "persona": "current_affairs_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 1,
+      "solved": true
+    },
+    {
+      "round": 2,
+      "persona": "current_affairs_fan",
+      "topic": "current_affairs",
+      "depth": "body",
+      "level": 3,
+      "crossings": 4,
+      "solved": true
+    },
+    {
+      "round": 2,
+      "persona": "current_affairs_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 3,
+      "solved": true
+    },
+    {
+      "round": 2,
+      "persona": "current_affairs_fan",
+      "topic": "current_affairs",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 2,
+      "persona": "current_affairs_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 4,
+      "solved": true
+    },
+    {
+      "round": 2,
+      "persona": "current_affairs_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 2,
+      "persona": "current_affairs_fan",
+      "topic": "current_affairs",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 2,
+      "persona": "current_affairs_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 3,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 3,
+      "persona": "sports_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 1,
+      "solved": true
+    },
+    {
+      "round": 3,
+      "persona": "sports_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 3,
+      "solved": false
+    },
+    {
+      "round": 3,
+      "persona": "sports_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 3,
+      "persona": "sports_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 3,
+      "persona": "sports_fan",
+      "topic": "current_affairs",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 3,
+      "persona": "sports_fan",
+      "topic": "current_affairs",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 3,
+      "persona": "sports_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 3,
+      "solved": true
+    },
+    {
+      "round": 3,
+      "persona": "sports_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 1,
+      "solved": true
+    },
+    {
+      "round": 3,
+      "persona": "entertainment_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 1,
+      "solved": true
+    },
+    {
+      "round": 3,
+      "persona": "entertainment_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 3,
+      "solved": false
+    },
+    {
+      "round": 3,
+      "persona": "entertainment_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 3,
+      "persona": "entertainment_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 3,
+      "persona": "entertainment_fan",
+      "topic": "current_affairs",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 3,
+      "persona": "entertainment_fan",
+      "topic": "current_affairs",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 3,
+      "persona": "entertainment_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 3,
+      "solved": true
+    },
+    {
+      "round": 3,
+      "persona": "entertainment_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 1,
+      "solved": false
+    },
+    {
+      "round": 3,
+      "persona": "current_affairs_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 1,
+      "solved": true
+    },
+    {
+      "round": 3,
+      "persona": "current_affairs_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 3,
+      "solved": false
+    },
+    {
+      "round": 3,
+      "persona": "current_affairs_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 3,
+      "persona": "current_affairs_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 3,
+      "persona": "current_affairs_fan",
+      "topic": "current_affairs",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 3,
+      "persona": "current_affairs_fan",
+      "topic": "current_affairs",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 3,
+      "persona": "current_affairs_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 3,
+      "solved": true
+    },
+    {
+      "round": 3,
+      "persona": "current_affairs_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 1,
+      "solved": true
+    },
+    {
+      "round": 4,
+      "persona": "sports_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 4,
+      "persona": "sports_fan",
+      "topic": "current_affairs",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 4,
+      "persona": "sports_fan",
+      "topic": "current_affairs",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 3,
+      "solved": true
+    },
+    {
+      "round": 4,
+      "persona": "sports_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 4,
+      "persona": "sports_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 4,
+      "persona": "sports_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 3,
+      "solved": true
+    },
+    {
+      "round": 4,
+      "persona": "sports_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 3,
+      "solved": true
+    },
+    {
+      "round": 4,
+      "persona": "sports_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 1,
+      "solved": true
+    },
+    {
+      "round": 4,
+      "persona": "entertainment_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 4,
+      "persona": "entertainment_fan",
+      "topic": "current_affairs",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 4,
+      "persona": "entertainment_fan",
+      "topic": "current_affairs",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 3,
+      "solved": true
+    },
+    {
+      "round": 4,
+      "persona": "entertainment_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 4,
+      "persona": "entertainment_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 4,
+      "persona": "entertainment_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 3,
+      "solved": true
+    },
+    {
+      "round": 4,
+      "persona": "entertainment_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 3,
+      "solved": true
+    },
+    {
+      "round": 4,
+      "persona": "entertainment_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 1,
+      "solved": true
+    },
+    {
+      "round": 4,
+      "persona": "current_affairs_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 4,
+      "persona": "current_affairs_fan",
+      "topic": "current_affairs",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": false
+    },
+    {
+      "round": 4,
+      "persona": "current_affairs_fan",
+      "topic": "current_affairs",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 3,
+      "solved": true
+    },
+    {
+      "round": 4,
+      "persona": "current_affairs_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 4,
+      "persona": "current_affairs_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 2,
+      "solved": true
+    },
+    {
+      "round": 4,
+      "persona": "current_affairs_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 3,
+      "solved": true
+    },
+    {
+      "round": 4,
+      "persona": "current_affairs_fan",
+      "topic": "entertainment",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 3,
+      "solved": true
+    },
+    {
+      "round": 4,
+      "persona": "current_affairs_fan",
+      "topic": "sports",
+      "depth": "headline",
+      "level": 1,
+      "crossings": 1,
+      "solved": true
+    }
+  ],
+  "rounds": 4
+}

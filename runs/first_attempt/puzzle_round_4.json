@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-4",
+  "news_date": "2026-12-29",
+  "grid": [
+    "DEBUT###G",
+    "#N#N#S##O",
+    "#E#ARTETA",
+    "#R#R#O##L",
+    "#GAMER##P",
+    "#Y#E#Y##O",
+    "###D####S",
+    "########T",
+    "###GIANTS"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "DEBUT",
+      "clue": "First appearance featuring a savage novel about surrogacy",
+      "topic": "entertainment",
+      "source": {
+        "title": "Compensation by Augustine Cerf review – a savagely funny debut about surrogacy",
+        "url": "https://www.theguardian.com/books/2026/dec/29/compensation-by-augustine-cerf-review-a-savagely-funny-debut-about-surrogacy",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "ENERGY",
+      "clue": "Minister seeks to break reliance on fossil sources",
+      "topic": "current_affairs",
+      "source": {
+        "title": "UK determined to ‘break link’ with fossil fuels, energy minister says as Rosebank decision looms",
+        "url": "https://www.theguardian.com/uk-news/2026/dec/29/uk-must-break-rosebank-oilfield-reliance-on-fossil-fuels-says-energy-minister",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "UNARMED",
+      "clue": "Woman fatally shot by officer carried no weapon",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Woman fatally shot by Oregon police officer was unarmed, authorities say",
+        "url": "https://www.theguardian.com/us-news/2026/dec/29/woman-fatally-shot-oregon-police-unarmed",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "GOALPOSTS",
+      "clue": "Moving boundaries mentioned in the piece's title",
+      "topic": "sports",
+      "source": {
+        "title": "Moving the Goalposts",
+        "url": "https://www.theguardian.com/football/2026/dec/29/chukwu-yohannes-best-young-players-2027-womens-world-cup-football",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 2,
+      "col": 6,
+      "answer": "STORY",
+      "clue": "Touching Parkinson’s tale starring Rhys Ifans",
+      "topic": "entertainment",
+      "source": {
+        "title": "TV tonight: Rhys Ifans and Laura Linney star in a deeply touching Parkinson’s story",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/29/tv-tonight-rhys-ifans-and-laura-linney-star-in-a-deeply-touching-parkinsons-story",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 3,
+      "col": 4,
+      "answer": "ARTETA",
+      "clue": "Manager hints at increased playing time for Dowman",
+      "topic": "sports",
+      "source": {
+        "title": "Premier League news: Arteta hints at playing Dowman more, Pochettino avoids the table",
+        "url": "https://www.theguardian.com/football/2026/dec/29/premier-league-news-mauricio-pochettino-premier-league-table-anoni-iraola-liverpool-finishing",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "GAMER",
+      "clue": "Cinema enthusiast enjoying controller-based cinematic adaptations",
+      "topic": "entertainment",
+      "source": {
+        "title": "Why 2026 was the best year for gamer cinema yet",
+        "url": "https://www.theguardian.com/film/2026/dec/29/why-2026-was-the-best-year-for-gamer-cinema-yet",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 4,
+      "answer": "GIANTS",
+      "clue": "New York quarterback faces tests on injured thumb",
+      "topic": "sports",
+      "source": {
+        "title": "JJ McCarthy set for tests on injured thumb after exiting Giants’ loss to Lions",
+        "url": "https://www.theguardian.com/sport/2026/dec/28/detroit-lions-new-york-giants-jahmyr-gibbs-monday-night-football",
+        "published_date": "2026-12-29"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "UNARMED"
+        },
+        {
+          "word": "4D",
+          "guess": "GOALPOSTS"
+        },
+        {
+          "word": "6A",
+          "guess": "ARTETA"
+        },
+        {
+          "word": "2D",
+          "guess": "ENERGY"
+        },
+        {
+          "word": "7A",
+          "guess": "GAMER"
+        },
+        {
+          "word": "5D",
+          "guess": "STORY"
+        },
+        {
+          "word": "1A",
+          "guess": "DEBUT"
+        },
+        {
+          "word": "8A",
+          "guess": "GIANTS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "UNARMED"
+        },
+        {
+          "word": "4D",
+          "guess": "GOALPOSTS"
+        },
+        {
+          "word": "6A",
+          "guess": "ARTETA"
+        },
+        {
+          "word": "2D",
+          "guess": "ENERGY"
+        },
+        {
+          "word": "7A",
+          "guess": "GAMER"
+        },
+        {
+          "word": "1A",
+          "guess": "DEBUT"
+        },
+        {
+          "word": "8A",
+          "guess": "GIANTS"
+        },
+        {
+          "word": "5D",
+          "guess": "STORY"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "SHANKS"
+        },
+        {
+          "word": "3D",
+          "guess": "UNARMED"
+        },
+        {
+          "word": "4D",
+          "guess": "GOALPOSTS"
+        },
+        {
+          "word": "6A",
+          "guess": "ARTETA"
+        },
+        {
+          "word": "7A",
+          "guess": "GAMER"
+        },
+        {
+          "word": "1A",
+          "guess": "DEBUT"
+        },
+        {
+          "word": "8A",
+          "guess": "GIANTS"
+        },
+        {
+          "word": "5D",
+          "guess": "STORY"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    }
+  ]
+}
